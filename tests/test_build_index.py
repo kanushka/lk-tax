@@ -236,6 +236,28 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(first, build_index.render_index(mf, {"a.pdf": meta()}, EMPTY_FORMS))
         self.assertNotIn("2026-11-27T07", first)
 
+    def test_render_legislation_links_and_amends(self):
+        legislation = {"entries": [
+            {"id": "base", "title": "Base Act, No. 1 of 2021", "certified_date": "2021-05-27", "amends": [],
+             "source_url": "https://example.test/base.pdf", "local_path": "2021/base.pdf", "status": "downloaded"},
+            {"id": "amd", "title": "Base (Amendment) Act", "certified_date": "2026-01-20",
+             "amends": ["base", "Other Act, No. 24 of 2017"],
+             "source_url": "https://example.test/amd.pdf", "local_path": "2026/amd.pdf", "status": "downloaded"},
+            {"id": "gone", "title": "Missing Act", "amends": [],
+             "source_url": "https://example.test/gone.pdf", "local_path": "2026/gone.pdf", "status": "failed"},
+        ]}
+        out = build_index.render_index(manifest(), {}, EMPTY_FORMS, legislation)
+        self.assertIn("## Legislation", out)
+        self.assertIn("[text](legislation/2021/base.pdf.md)", out)
+        self.assertIn("| Base (Amendment) Act | 2026-01-20 | Base Act, No. 1 of 2021, Other Act, No. 24 of 2017 |", out)
+        gone = next(line for line in out.splitlines() if line.startswith("| Missing Act"))
+        self.assertIn("download failed", gone)
+        self.assertNotIn("legislation/2026/gone.pdf", out)
+
+    def test_render_without_legislation_has_empty_section(self):
+        out = build_index.render_index(manifest(), {}, EMPTY_FORMS)
+        self.assertTrue(out.rstrip().endswith("| --- | --- | --- | --- | --- | --- |"))
+
 
 class MainTests(unittest.TestCase):
     def test_check_fails_on_invalid_metadata(self):
@@ -286,6 +308,18 @@ class MainTests(unittest.TestCase):
                              ["- New \\| one: `circulars/a.pdf`", "- Replaced: `circulars/c.pdf`"])
             self.assertEqual((root / "circulars" / "metadata.json").read_text(encoding="utf-8"), before)
             self.assertFalse((root / "INDEX.md").exists())
+
+    def test_main_reads_legislation_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "legislation").mkdir()
+            (root / "legislation" / "manifest.json").write_text(json.dumps({"entries": [
+                {"id": "a", "title": "An Act", "amends": [], "source_url": "https://example.test/a.pdf",
+                 "local_path": "2026/a.pdf", "status": "downloaded"}]}), encoding="utf-8")
+            (root / "circulars").mkdir()
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(build_index.main(["--data-root", str(root)]), 0)
+            self.assertIn("[pdf](legislation/2026/a.pdf)", (root / "INDEX.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

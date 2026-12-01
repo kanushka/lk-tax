@@ -91,6 +91,20 @@ def make_root(tmp, circular_name="c.pdf", form_name="f.pdf", extra_entries=()):
     return root
 
 
+def add_legislation(root, name="act.pdf"):
+    (root / "legislation" / "2026").mkdir(parents=True)
+    (root / "legislation" / "2026" / name).write_bytes(b"%PDF")
+    legislation = {
+        "entries": [
+            {"id": "act", "title": "Act", "source_url": "https://example.test/act.pdf",
+             "local_path": f"2026/{name}", "status": "downloaded", "sha256": SHA_A},
+            {"id": "gone", "title": "Gone", "source_url": "https://example.test/gone.pdf",
+             "local_path": "2026/gone.pdf", "status": "failed"},
+        ]
+    }
+    (root / "legislation" / "manifest.json").write_text(json.dumps(legislation))
+
+
 def run_main(argv, run):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
@@ -116,6 +130,31 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(
             form.pdf_path, root / "forms" / "individual" / "2025-2026" / "return-pack" / "f.pdf"
         )
+
+    def test_iter_documents_reads_legislation_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            add_legislation(root)
+            docs = [d for d in corpus.iter_documents(root) if d.collection == "legislation"]
+        self.assertEqual(len(docs), 1)
+        self.assertEqual(docs[0].pdf_path, root / "legislation" / "2026" / "act.pdf")
+        self.assertEqual(docs[0].local_path, "2026/act.pdf")
+        self.assertEqual(docs[0].source_url, "https://example.test/act.pdf")
+        self.assertIsNone(docs[0].assessment_year)
+
+    def test_main_writes_legislation_sidecar_and_check_covers_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_root(tmp)
+            add_legislation(root)
+            fake = FakeRun(pages=1, texts={1: LONG_TEXT})
+            self.assertEqual(run_main(["--data-root", str(root)], fake)[0], 0)
+            sidecar = root / "legislation" / "2026" / "act.pdf.md"
+            self.assertIn("source_url: https://example.test/act.pdf", sidecar.read_text())
+            self.assertEqual(run_main(["--data-root", str(root), "--check"], FakeRun())[0], 0)
+            sidecar.unlink()
+            code, out = run_main(["--data-root", str(root), "--check"], FakeRun())
+            self.assertEqual(code, 1)
+            self.assertIn("act.pdf.md", out)
 
     def test_sidecar_path_appends_md(self):
         self.assertEqual(corpus.sidecar_path(Path("a/X.pdf")), Path("a/X.pdf.md"))

@@ -1,0 +1,56 @@
+{
+  "collection": "Sri Lanka primary legislation relevant to individual income tax",
+  "note": "Acts of Parliament from official government sites. Check for later amending Acts before relying on a section.",
+  "entry_count": 3,
+  "downloaded_count": 3,
+  "failed_count": 0,
+  "entries": [
+    {
+      "id": "port_city_act_2021",
+      "title": "Colombo Port City Economic Commission Act, No. 11 of 2021",
+      "act_no": "11 of 2021",
+      "certified_date": "2021-05-27",
+      "amends": [],
+      "publisher": "Parliament of Sri Lanka",
+      "source_url": "https://www.parliament.lk/uploads/acts/gbills/english/6218.pdf",
+      "local_path": "2021/Colombo_Port_City_Economic_Commission_Act_No_11_of_2021.pdf",
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-11-30T07:24:55.186379+00:00",
+      "bytes": 245256,
+      "sha256": "e120cefa4050d07f1719d57ca48b517ea9c7c7b38c68c4ad9b347dbd12c5d4a2"
+    },
+    {
+      "id": "port_city_amendment_act_2026",
+      "title": "Colombo Port City Economic Commission (Amendment) Act, No. 1 of 2026",
+      "act_no": "1 of 2026",
+      "certified_date": "2026-01-20",
+      "amends": [
+        "port_city_act_2021"
+      ],
+      "publisher": "Parliament of Sri Lanka",
+      "source_url": "https://www.parliament.lk/uploads/bills/gbills/english/6411.pdf",
+      "local_path": "2026/Colombo_Port_City_Economic_Commission_Amendment_Act_No_1_of_2026.pdf",
+      "source_note": "Certified Act text (gazette supplement of 23 January 2026) served from the Parliament bills path; documents.gov.lk was unreachable at retrieval.",
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-11-30T07:24:55.340178+00:00",
+      "bytes": 253853,
+      "sha256": "10cce8943e6cf0a2f5d8f2f2ad5d866fb365011bfe40ee0e3170fab79dd191d5"
+    },
+    {
+      "id": "inland_revenue_amendment_act_11_2026",
+      "title": "Inland Revenue (Amendment) Act, No. 11 of 2026",
+      "act_no": "11 of 2026",
+      "certified_date": "2026-06-03",
+      "amends": [
+        "Inland Revenue Act, No. 24 of 2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+      "local_path": "2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-11-30T07:24:55.465548+00:00",
+      "bytes": 551918,
+      "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e"
+    }
+  ]
+}
