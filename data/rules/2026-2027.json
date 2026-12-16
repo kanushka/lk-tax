@@ -220,6 +220,12 @@
         }
       ]
     },
+    "instalment_a_special_components": {
+      "status": "unconfirmed",
+      "description": "Whether 'A' includes tax on investment-asset gains, concessionary terminal-benefit tax and unpaid final WHT of the preceding year.",
+      "value": null,
+      "note": "SEC/2026/E/06 (p.2) defines A as the tax on taxable income under section 2(1)(a) before credits; its examples have no such items, and section 2 of the principal Act is not in the corpus (crew 1). The 2025/2026 SET guide (p.8) excluded investment-asset gains under the old method."
+    },
     "return_due_date": {
       "status": "unconfirmed",
       "description": "Due date for filing the 2026/2027 return.",

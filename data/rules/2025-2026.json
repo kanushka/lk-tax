@@ -432,6 +432,12 @@
       "value": null,
       "note": "The guide's worked examples allocate relief only between local and foreign income. Section 52 and the Fifth Schedule of the Inland Revenue Act (crew 1) would settle it; until then the calculator refuses special-rate income."
     },
+    "qualifying_payments_against_investment_asset_gains": {
+      "status": "unconfirmed",
+      "description": "Whether qualifying payments and reliefs other than personal relief may be set against gains from realising investment assets.",
+      "value": null,
+      "note": "The guide bars only the personal relief from those gains (Annexure 1, p.29). Section 52 and the Fifth Schedule of the Act (crew 1) would settle the rest; the calculator refuses when deductions exceed other income and such gains exist."
+    },
     "terminal_benefits_concessionary_bands": {
       "status": "confirmed",
       "description": "Concessionary rates on terminal benefits listed in Annexure 5 (commuted pension, retiring gratuity, approved compensation for loss of office, ETF on retirement).",
