@@ -33,7 +33,9 @@ INCOME_TYPES = set(ORDINARY_TYPES) | set(FINAL_WHT_TYPES) | {
 SOURCES = {"local", "foreign_remitted", "foreign_not_remitted"}
 TOP_KEYS = {"assessment_year", "residency", "citizen", "senior_citizen", "income", "reliefs",
             "qualifying_payments", "instalments_paid", "next_year", "disputed_facts"}
-ITEM_KEYS = {"label", "amount", "tax_withheld", "source", "foreign_tax_paid", "claim_rent_relief"}
+ITEM_KEYS = {"label", "amount", "tax_withheld", "source", "foreign_tax_paid", "claim_rent_relief",
+             "employment_type", "remitted_amount", "category"}
+EXEMPT_CATEGORIES = {"employment", "business", "investment", "other"}
 RELIEF_KEYS = {"solar_panel_unrelieved_cost"}
 QP_KEYS = {"approved_charity", "government_donation", "samurdhi_shop"}
 NEXT_YEAR_KEYS = {"expected_apit", "expected_ait_wht", "expected_foreign_tax_credit"}
@@ -179,6 +181,15 @@ def parse_facts(raw: dict) -> Facts:
                 raise InputError(f"{where}: foreign_tax_paid needs a foreign source")
             if "claim_rent_relief" in e and (kind != "rent" or not isinstance(e["claim_rent_relief"], bool)):
                 raise InputError(f"{where}: claim_rent_relief is a true/false field of rent items")
+            if "employment_type" in e and (kind not in {"employment", "terminal_benefits"}
+                                           or e["employment_type"] not in {"primary", "secondary"}):
+                raise InputError(f"{where}: employment_type is \"primary\" or \"secondary\" on employment and terminal_benefits items")
+            if "remitted_amount" in e:
+                if source != "foreign_remitted":
+                    raise InputError(f"{where}: remitted_amount needs source foreign_remitted")
+                money(e["remitted_amount"], f"{where}.remitted_amount")
+            if "category" in e and (kind != "exempt" or e["category"] not in EXEMPT_CATEGORIES):
+                raise InputError(f"{where}: category is one of {sorted(EXEMPT_CATEGORIES)} on exempt items")
             items.append(Item(kind, str(e.get("label", f"{kind} {i + 1}")), money(e["amount"], f"{where}.amount"),
                               money(e.get("tax_withheld", 0), f"{where}.tax_withheld"), source,
                               money(e.get("foreign_tax_paid", 0), f"{where}.foreign_tax_paid"),

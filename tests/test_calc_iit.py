@@ -393,6 +393,26 @@ class Refusals(unittest.TestCase):
         with self.assertRaises(calc_iit.InputError):
             run(facts(salary="1"))
 
+    def test_form_placement_fields_accepted_and_ignored_in_the_computation(self):
+        plain = run(facts(income={"employment": [{"amount": "3000000"}], "exempt": [{"amount": "100"}],
+                                  "business": [{"amount": "500000", "source": "foreign_remitted"}]}))
+        placed = run(facts(income={"employment": [{"amount": "3000000", "employment_type": "secondary"}],
+                                   "exempt": [{"amount": "100", "category": "investment"}],
+                                   "business": [{"amount": "500000", "source": "foreign_remitted",
+                                                 "remitted_amount": "500000"}]}))
+        self.assertEqual(plain["return_cages"], placed["return_cages"])
+
+    def test_form_placement_fields_validated(self):
+        bad = [{"employment": [{"amount": "1", "employment_type": "main"}]},
+               {"interest": [{"amount": "1", "employment_type": "primary"}]},
+               {"business": [{"amount": "1", "remitted_amount": "1"}]},
+               {"business": [{"amount": "1", "source": "foreign_remitted", "remitted_amount": 1.5}]},
+               {"exempt": [{"amount": "1", "category": "pension"}]},
+               {"interest": [{"amount": "1", "category": "investment"}]}]
+        for income in bad:
+            with self.assertRaises(calc_iit.InputError, msg=str(income)):
+                run(facts(income=income))
+
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "facts.json"
