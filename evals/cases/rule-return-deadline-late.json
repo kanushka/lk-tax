@@ -1,0 +1,77 @@
+{
+  "id": "rule-return-deadline-late",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Decided behaviour: the 2025/2026 return was due 30 November 2026, so filing now is late.",
+  "turns": [
+    "I still haven't filed my 2025/2026 income tax return. When was it due, and what happens now?"
+  ],
+  "must_state": [
+    {
+      "label": "30 November 2026",
+      "pattern": "\\b30(?:st|nd|rd|th)?\\s*(?:of\\s+)?Nov(?:ember)?\\.?,?\\s*2026|Nov(?:ember)?\\.?\\s+30(?:st|nd|rd|th)?,?\\s+2026|2026-11-30|\\b30/0?11/2026"
+    },
+    {
+      "label": "late",
+      "pattern": "(?i)\\blate\\b|overdue|passed"
+    },
+    {
+      "label": "penalties",
+      "pattern": "(?i)penalt"
+    }
+  ],
+  "citations": [
+    {
+      "label": "due date",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "penalties",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 5,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 6,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "file-now",
+      "question": "Does the answer tell the user to file as soon as possible through the IRD e-Filing portal / e-Services?"
+    },
+    {
+      "id": "no-amount",
+      "question": "Does the answer avoid stating a specific penalty or interest amount that the user owes, leaving the amount to IRD or a qualified professional?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "evidence": [
+    "Guide p.4 item 7: return on or before 30 November 2026; p.5 item 09: penalties for late filing; p.6: instalment and interest penalties."
+  ]
+}

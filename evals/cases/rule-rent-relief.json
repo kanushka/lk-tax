@@ -1,0 +1,82 @@
+{
+  "id": "rule-rent-relief",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Rent relief rate, its cages, and the tenant's WHT threshold.",
+  "turns": [
+    "I rent out an apartment for Rs. 150,000 a month for the whole of 2025/2026. What relief do I get, and does the tenant have to deduct tax?"
+  ],
+  "must_state": [
+    {
+      "label": "25%",
+      "pattern": "\\b25\\s*%"
+    },
+    {
+      "label": "relief Rs. 450,000 on Rs. 1,800,000 rent",
+      "figure": "450000"
+    },
+    {
+      "label": "10% WHT",
+      "pattern": "\\b10\\s*%"
+    },
+    {
+      "label": "Cage 316",
+      "pattern": "\\b316\\b"
+    },
+    {
+      "label": "Cage 60",
+      "pattern": "(?i)cage\\s*60\\b|\\b60\\s*of the return"
+    }
+  ],
+  "citations": [
+    {
+      "label": "rent relief",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 14,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "rent WHT",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "credit",
+      "question": "Does the answer say the tenant's WHT is a credit on the return (Schedule 7A / Cage 908), not a final tax?"
+    }
+  ],
+  "hand_calculation": [
+    "Rent 150,000 x 12 = 1,800,000",
+    "Rent relief 25% x 1,800,000 = 450,000",
+    "Rent exceeds Rs. 100,000 a month, so the tenant deducts 10%: 1,800,000 x 10% = 180,000"
+  ],
+  "evidence": [
+    "Guide p.29 Annexure 1(b) 25% of total rental income; p.14 item 4: Cage 316 to Cage 60; p.35 Annexure 4(g) 10% where rent exceeds Rs. 100,000 per calendar month."
+  ]
+}

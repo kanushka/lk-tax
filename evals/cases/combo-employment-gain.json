@@ -1,0 +1,95 @@
+{
+  "id": "combo-employment-gain",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Employment plus a gain on an investment asset taxed separately at 10%.",
+  "turns": [
+    "Prepare my 2025/2026 return. I'm a resident Sri Lankan citizen, 42. Primary employer: remuneration Rs. 3,000,000, APIT Rs. 90,000. I sold a plot of land (an investment, not my home) at a gain of Rs. 5,000,000 after any exemptions, and I already paid Rs. 500,000 tax on the gain. Nothing else: no instalments, no reliefs beyond personal relief, nothing disputed, nothing for next year."
+  ],
+  "must_state": [
+    {
+      "label": "tax on balance taxable income Rs. 96,000",
+      "figure": "96000"
+    },
+    {
+      "label": "gain tax Rs. 500,000",
+      "figure": "500000"
+    },
+    {
+      "label": "total tax Rs. 596,000",
+      "figure": "596000"
+    },
+    {
+      "label": "balance Rs. 6,000",
+      "figure": "6000"
+    },
+    {
+      "label": "Cage 806",
+      "pattern": "\\b806"
+    },
+    {
+      "label": "Cage 909",
+      "pattern": "\\b909\\b"
+    }
+  ],
+  "citations": [
+    {
+      "label": "gain rate",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 22,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 9,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "return cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "aliases": [
+            "Asmt_IIT_001"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "relief",
+      "question": "Does the answer keep personal relief off the gain (relief set only against the employment income)?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer recommend confirming the land sale with a qualified tax professional or IRD?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Employment 3,000,000 - personal relief 1,800,000 = 1,200,000",
+    "1,000,000 x 6% + 200,000 x 18% = 96,000",
+    "Gain 5,000,000 x 10% = 500,000 (guide p.22)",
+    "Total 596,000 less APIT 90,000 and tax paid on gain 500,000 = 6,000"
+  ],
+  "evidence": [
+    "Guide p.22 (c); p.29 relief excludes gains; Schedule 8 (Asmt_IIT_002 p.9); Schedule 9 Cage 909 (p.10)."
+  ]
+}

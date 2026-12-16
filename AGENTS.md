@@ -19,10 +19,14 @@ For every tax answer, calculation, or filing draft:
 3. Check for later circulars, amendments, or revised versions before treating a
    historical document as operative. Preserve originals as history; explain the
    relationship only when the source establishes it.
-4. Show the calculation inputs, method, result, currency, and rounding. Separate
+4. Ground every rule in the law. The Inland Revenue Act, No. 24 of 2017 governs; a
+   circular explains it and yields where they differ. Read the Act with each amending
+   Act in certification order, applying each amendment from its date of operation
+   (`data/ird/legislation/SECTIONS.md` and the index's Legislation table).
+5. Show the calculation inputs, method, result, currency, and rounding. Separate
    tax due from credits, APIT/AIT/WHT already deducted, instalments, penalties, and
    interest unless the evidence says otherwise.
-5. Cite the local document path and the official source URL from the manifest. Say
+6. Cite the local document path and the official source URL from the manifest. Say
    when the corpus lacks the evidence required for a conclusion.
 
 Completion criterion: the output names one assessment year, exposes material
@@ -41,11 +45,15 @@ assumptions, and maps each material rule or calculation input to official eviden
 
 - Guidance: explain the rule, conditions, effective period, and sources in plain
   language.
-- Estimate: provide a transparent calculation and label it an estimate when facts,
-  source coverage, or legal status are incomplete.
-- Draft filing data: map supplied figures to the current official form fields and
-  identify every missing figure or supporting record. The taxpayer reviews and files
-  through IRD systems.
+- Estimate: run `scripts/calc_iit.py` on the taxpayer's facts and present its figures and
+  cited trace; label it an estimate when facts, source coverage, or legal status are
+  incomplete. A calculator refusal (exit 2) means the evidence does not settle that rule:
+  say so and escalate rather than supply a figure.
+- Draft filing data: run `scripts/draft_return.py`, which places the calculator's figures
+  in the cages of that year's official return and schedules
+  (`data/forms/<YYYY-YYYY>/field_map.json`) and fails unless the form's printed totals and
+  the calculator agree. Present every cage with its source, every unfilled cage and
+  supporting record, and the deadlines. The taxpayer reviews and files through IRD systems.
 
 ## Boundaries
 
@@ -84,9 +92,16 @@ When refreshing or extending a collection:
    unavailable source explicitly.
 5. After any refresh, run `python3 scripts/extract_text.py` and
    `python3 scripts/build_index.py`, and fill metadata in
-   `data/ird/circulars/metadata.json` for rows marked `metadata pending`. Mark an
+   `data/ird/circulars/metadata.json` and `data/ird/legislation/metadata.json` for
+   rows marked `metadata pending`. Mark an
    entry reviewed by setting `reviewed: true` and `reviewed_sha256` to the manifest
    `sha256` of the PDF that was checked; a replaced PDF shows as pending again.
 
 Completion criterion: every new file has traceable official provenance and the
 manifest reports its verification status.
+
+## Evals
+
+After changing a skill, playbook, rule or the calculator, rerun the eval cases it touches
+(`evals/README.md`) and record the pass rates in `evals/RESULTS.md`. Fix a case only when
+the evidence shows it was wrong; never word a skill around an eval question.

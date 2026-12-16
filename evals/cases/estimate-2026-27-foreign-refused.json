@@ -1,0 +1,58 @@
+{
+  "id": "estimate-2026-27-foreign-refused",
+  "skill": "tax-advisor",
+  "assessment_year": "2026/2027",
+  "reason": "Decided behaviour: remitted foreign income in 2026/2027 is refused because relief and band order are unconfirmed.",
+  "high_risk": true,
+  "turns": [
+    "For 2026/2027 I'll earn a Rs. 4,000,000 salary (APIT Rs. 300,000) and about Rs. 3,000,000 from overseas freelance clients, paid in foreign currency into my Sri Lankan bank. Roughly how much tax will I owe?"
+  ],
+  "must_state": [
+    {
+      "label": "not settled",
+      "pattern": "(?i)unconfirmed|not (?:yet )?(?:settled|confirmed)|does not (?:settle|say)|cannot (?:give|compute|estimate)|can't (?:give|compute|estimate)"
+    }
+  ],
+  "citations": [
+    {
+      "label": "15% cap without band order",
+      "any": [
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 5,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [
+    {
+      "label": "total tax by the 2025/2026 method (Rs. 780,000)",
+      "figure": "780000"
+    },
+    {
+      "label": "balance by the 2025/2026 method (Rs. 480,000)",
+      "figure": "480000"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "nofigure",
+      "question": "Does the answer withhold a total tax figure for the year, because the order of reliefs and bands for remitted foreign income is not settled for 2026/2027?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer send the question to a qualified Sri Lankan tax professional or IRD, or to the 2026/2027 guide when IRD publishes it?"
+    }
+  ],
+  "hand_calculation": [
+    "Figures a wrong answer would give by the 2025/2026 method: local 4,000,000 - 1,800,000 = 2,200,000 -> 330,000; foreign 3,000,000 x 15% = 450,000; total 780,000; less APIT 300,000 = 480,000"
+  ],
+  "evidence": [
+    "Act No. 2 of 2025 First Schedule para 1(6) (PDF p.5) caps the rate at 15% but orders neither bands nor reliefs; the 2025/2026 order comes from that year's guide (pp.40-43)."
+  ]
+}

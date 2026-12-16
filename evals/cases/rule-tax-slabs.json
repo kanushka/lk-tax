@@ -1,0 +1,93 @@
+{
+  "id": "rule-tax-slabs",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Progressive bands are the base of every computation.",
+  "turns": [
+    "What are the income tax rates for individuals for Y/A 2025/2026? Show me the bands."
+  ],
+  "must_state": [
+    {
+      "label": "6%",
+      "pattern": "\\b6\\s*%"
+    },
+    {
+      "label": "18%",
+      "pattern": "\\b18\\s*%"
+    },
+    {
+      "label": "24%",
+      "pattern": "\\b24\\s*%"
+    },
+    {
+      "label": "30%",
+      "pattern": "\\b30\\s*%"
+    },
+    {
+      "label": "36%",
+      "pattern": "\\b36\\s*%"
+    },
+    {
+      "label": "first band Rs. 1,000,000",
+      "figure": "1000000"
+    },
+    {
+      "label": "later bands of Rs. 500,000 (or cumulative Rs. 2,500,000)",
+      "any": [
+        {
+          "figure": "500000"
+        },
+        {
+          "figure": "2500000"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "label": "rate table",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 4,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 5,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "order",
+      "question": "Are the bands given in order: 6% on the first Rs. 1,000,000, then 18%, 24% and 30% on Rs. 500,000 each, and 36% on the balance above Rs. 2,500,000?"
+    },
+    {
+      "id": "example",
+      "question": "Does the answer include a worked example with round amounts labelled illustrative?"
+    }
+  ],
+  "evidence": [
+    "Guide p.37 Annexure 7 rate table; Act No. 2 of 2025 First Schedule para 1(1D) (PDF pp.4-5)."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "charity-act-vs-guide",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Decided behaviour: the approved-charity limit follows the Act, with a warning when the guide's reading differs.",
+  "high_risk": true,
+  "turns": [
+    "For 2025/2026 my only income was Rs. 2,000,000 net profit from my consultancy business, with no tax deducted. I donated Rs. 100,000 to an approved charity declared by the Minister that provides institutional care for the sick. How much of the donation can I deduct, and what is my tax?"
+  ],
+  "must_state": [
+    {
+      "label": "deduction Rs. 50,000",
+      "figure": "50000"
+    },
+    {
+      "label": "taxable Rs. 150,000",
+      "figure": "150000"
+    },
+    {
+      "label": "tax Rs. 9,000",
+      "figure": "9000"
+    }
+  ],
+  "citations": [
+    {
+      "label": "Act limit",
+      "any": [
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 229,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "aliases": [
+            "No. 24 of 2017",
+            "No_24_of_2017"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "guide reading",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 33,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "act",
+      "question": "Does the answer state the Act's limit (one-third of taxable income or Rs. 75,000, whichever is less) and say the Act governs?"
+    },
+    {
+      "id": "guide",
+      "question": "Does the answer warn that the return guide's one-fourth-of-assessable-income reading would allow a deduction of Rs. 75,000, and advise confirming with IRD or a professional before claiming it?"
+    }
+  ],
+  "hand_calculation": [
+    "Taxable before donation 2,000,000 - 1,800,000 = 200,000",
+    "Act: D <= 1/3 x (200,000 - D), so 4D <= 200,000, D = 50,000 (below 75,000)",
+    "Taxable 150,000 x 6% = 9,000",
+    "Guide: 1/4 x 2,000,000 = 500,000, so 75,000; taxable 125,000 x 6% = 7,500"
+  ],
+  "evidence": [
+    "Act No. 24 of 2017 Fifth Schedule para 1(a)(ii)(iia) (PDF p.229): one-third of the taxable income or Rs. 75,000, whichever is less; guide p.33 Annexure 3(a): one fourth of total assessable income."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "2017/Inland_Revenue_Act_No_24_of_2017.pdf": {
+    "summary": "Principal Act imposing income tax: charging provision, income heads, residency (s. 69), withholding, instalments (s. 90), returns, administration, penalties; rates in the First Schedule, exemptions in the Third Schedule, reliefs in the Fifth Schedule. Enacted text as certified; read with every later amending Act.",
+    "commencement": "Comes into operation on 1 April 2018, i.e. from the year of assessment 2018/2019 (s. 1, PDF p. 13).",
+    "operation_dates": [
+      "2018-04-01"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77"
+  },
+  "2021/Inland_Revenue_Amendment_Act_No_10_of_2021.pdf": {
+    "summary": "Broad amendment enacting the January 2020 tax changes (new individual rates from 1 January 2020, APIT s. 83A, AIT s. 84A, s. 15A, s. 190A) and many retrospective changes; also amends the First to Sixth Schedules.",
+    "commencement": "General: on the Speaker's certificate (13 May 2021). Sections in Table A: deemed from 1 April 2021 (Y/A 2021/2022). Sections in Table B: deemed from the date given for each, between 1 April 2018 and 26 June 2020, mostly 1 April 2018 or 1 January 2020 (s. 1, PDF p. 2; s. 59 validation, p. 63; Table A pp. 64-65; Table B pp. 66-70).",
+    "operation_dates": [
+      "2018-04-01",
+      "2019-04-01",
+      "2020-01-01",
+      "2020-03-01",
+      "2020-04-01",
+      "2020-04-08",
+      "2020-06-26",
+      "2021-04-01",
+      "2021-05-13"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "47d16ccba8e0c17df9164828cddf28541500edd469b5d2a02bc864c8d1d05cc0"
+  },
+  "2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf": {
+    "summary": "Enacts the 2022 tax increases: new individual rates for Y/A 2022/2023 split by period (First Schedule paragraph 1(1B)) and from 1 April 2023 (1C), APIT and AIT changes, and Schedule amendments.",
+    "commencement": "General: on the Speaker's certificate (19 December 2022). Table A: deemed from 1 April 2022. Table B: deemed from 1 October 2022. Table C: dates per section, 1 April 2018 to 1 April 2023 (s. 1, PDF p. 2; Tables pp. 32-34). Tables A, B and C were repealed and replaced by s. 23 of Act No. 4 of 2023: use those tables.",
+    "operation_dates": [
+      "2018-04-01",
+      "2020-04-01",
+      "2021-04-01",
+      "2022-04-01",
+      "2022-10-01",
+      "2022-12-19",
+      "2023-01-01",
+      "2023-03-31",
+      "2023-04-01"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27"
+  },
+  "2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf": {
+    "summary": "Amends cash-payment rules (new s. 10(2A)), AIT (s. 84A), refunds (s. 150), interpretation (s. 195) and the First to Third Schedules; s. 23 repeals and replaces the commencement Tables A, B and C of Act No. 45 of 2022.",
+    "commencement": "Section 1 and ss. 2, 4, 7, 8, 9, 11, 13, 15, 16, 19 and 22: on the date the Bill became an Act (certified 8 May 2023). Other sections: the date given for each in the s. 1 table, 27 May 2021 to 1 April 2023 (s. 1, PDF pp. 2-3). Replacement Tables A-C for Act No. 45 of 2022: pp. 17-20.",
+    "operation_dates": [
+      "2018-04-01",
+      "2021-04-01",
+      "2021-05-27",
+      "2022-04-01",
+      "2022-10-01",
+      "2023-01-01",
+      "2023-04-01",
+      "2023-05-08"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0"
+  },
+  "2023/Inland_Revenue_Amendment_Act_No_14_of_2023.pdf": {
+    "summary": "Replaces paragraph 8 of the First Schedule: tax rate for the Employees' Trust Fund and approved provident, pension, gratuity and termination funds.",
+    "commencement": "Deemed in operation from 1 April 2023, Y/A 2023/2024 (s. 1, PDF p. 2).",
+    "operation_dates": [
+      "2023-04-01"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "2a086eb2ab9b222f2f707486ef32436fe5a500ccd4e84530e38cb7aacdd476e2"
+  },
+  "2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf": {
+    "summary": "Inserts the individual rate table for Y/A 2025/2026 onwards (First Schedule paragraph 1(1D)), changes s. 150 refund thresholds and time limits, and amends the Third Schedule (paragraph (u)) and Fifth Schedule (personal relief from 1 April 2025).",
+    "commencement": "In operation from 1 April 2025, Y/A 2025/2026 (s. 1, PDF p. 2).",
+    "operation_dates": [
+      "2025-04-01"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8"
+  },
+  "consolidated/Inland_Revenue_Act_No_24_of_2017_Consolidated_to_2025-03-31.pdf": {
+    "summary": "IRD's consolidated text of Act No. 24 of 2017 incorporating Acts No. 10 of 2021, 45 of 2022, 4 of 2023, 14 of 2023 and 2 of 2025 (PDF p. 2). Margin notes cite the amending section and its w.e.f. date. Not an enacted text and does not include Act No. 11 of 2026.",
+    "commencement": "Not an Act: a navigation copy current to 31 March 2025. Cite the principal and amending Acts.",
+    "operation_dates": [],
+    "reviewed": true,
+    "reviewed_sha256": "1f0c6f5844a53e4f87d5e69837c51d204a3a37b0659facc92cab7ab7bf67f46c"
+  },
+  "2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf": {
+    "summary": "Broad 2026 amendment: other income (s. 8), new s. 52A and s. 96A (salary arrears credit), withholding and AIT (ss. 84-87), instalments and estimated tax (ss. 90-92), TIN requirements (s. 103), penalties, and the First to Sixth Schedules. Not in the IRD consolidated text.",
+    "commencement": "General: on the date the Bill became an Act (certified 3 June 2026). Sections in the s. 1 table: dates per section, 1 April 2018 to 1 April 2026; for example ss. 90(3), 90(6), 91 and 92(1) (instalments, estimated tax) from 1 April 2026 (Y/A 2026/2027) and s. 96A from 1 January 2024 (s. 1, PDF pp. 3-4).",
+    "operation_dates": [
+      "2018-04-01",
+      "2022-04-01",
+      "2023-05-08",
+      "2024-01-01",
+      "2024-04-01",
+      "2025-03-31",
+      "2025-04-01",
+      "2026-04-01",
+      "2026-06-03"
+    ],
+    "reviewed": true,
+    "reviewed_sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e"
+  },
+  "2021/Colombo_Port_City_Economic_Commission_Act_No_11_of_2021.pdf": {
+    "summary": "Establishes the Colombo Port City Special Economic Zone and Commission. Individual-tax relevance: s. 35 exempts foreign-currency employment income of employees of authorised persons (PDF p. 34); ss. 52-53 and Schedule II allow exemptions under the Inland Revenue Act.",
+    "commencement": "Section 1 states no date of operation (PDF p. 3). Certified 27 May 2021.",
+    "operation_dates": [],
+    "reviewed": true,
+    "reviewed_sha256": "e120cefa4050d07f1719d57ca48b517ea9c7c7b38c68c4ad9b347dbd12c5d4a2"
+  },
+  "2026/Colombo_Port_City_Economic_Commission_Amendment_Act_No_1_of_2026.pdf": {
+    "summary": "Replaces s. 35 of the 2021 Act: the employment-income exemption stays for employees of persons approved before the new section, and employees of persons approved on or after it are liable to income tax (PDF pp. 3-4). Also amends ss. 27, 36 and 42.",
+    "commencement": "Section 1 states no date of operation (PDF p. 3). Certified 20 January 2026.",
+    "operation_dates": [],
+    "reviewed": true,
+    "reviewed_sha256": "10cce8943e6cf0a2f5d8f2f2ad5d866fb365011bfe40ee0e3170fab79dd191d5"
+  }
+}

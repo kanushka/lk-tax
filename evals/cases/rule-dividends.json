@@ -1,0 +1,76 @@
+{
+  "id": "rule-dividends",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Dividends bear a final 15% WHT, go in Schedule 6 and are not a credit.",
+  "turns": [
+    "I received a dividend of Rs. 100,000 from a Sri Lankan listed company in 2025/2026, and the company deducted Rs. 15,000. Do I add this to my income and pay more tax?"
+  ],
+  "must_state": [
+    {
+      "label": "15% final",
+      "pattern": "\\b15\\s*%"
+    },
+    {
+      "label": "Schedule 6",
+      "pattern": "(?i)schedule\\s*0?6"
+    },
+    {
+      "label": "Cage 604",
+      "pattern": "\\b604\\b"
+    },
+    {
+      "label": "Cage 605",
+      "pattern": "\\b605\\b"
+    }
+  ],
+  "citations": [
+    {
+      "label": "dividend treatment",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 13,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 47,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 7,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "nofurther",
+      "question": "Does the answer say no further tax is payable on the dividend and the WHT is not claimed as a credit in Schedule 9?"
+    }
+  ],
+  "evidence": [
+    "Guide p.13 item 2(a): dividends taxed at 15%, declared under Schedule 06; p.35 Annexure 4(j) 15% (final); p.47 remark: no further tax payable on dividend income; Schedule 6A Cages 604, 605 (Asmt_IIT_002 p.7)."
+  ]
+}

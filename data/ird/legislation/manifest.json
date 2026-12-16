@@ -1,12 +1,162 @@
 {
   "collection": "Sri Lanka primary legislation relevant to individual income tax",
-  "note": "Acts of Parliament from official government sites. Check for later amending Acts before relying on a section.",
-  "entry_count": 3,
-  "downloaded_count": 3,
+  "note": "Acts of Parliament from official government sites. Read an Act with every later amending Act; IRD's consolidated text is a convenience copy, not the enacted text.",
+  "listing": {
+    "url": "https://www.ird.gov.lk/en/publications/sitepages/Acts.aspx?menuid=1601",
+    "source_page_checked_at_utc": "2026-12-16T06:30:55.783915+00:00",
+    "skipped_labels": [
+      "Guide to Inland Revenue Act (Draft)"
+    ]
+  },
+  "entry_count": 10,
+  "downloaded_count": 10,
   "failed_count": 0,
   "entries": [
     {
+      "id": "inland_revenue_act_24_2017",
+      "kind": "principal",
+      "title": "Inland Revenue Act, No. 24 of 2017",
+      "act_no": "24 of 2017",
+      "certified_date": "2017-10-24",
+      "amends": [],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue Act, No.24 of 2017 [Certified on 24th October,2017]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+      "local_path": "2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:56.787833+00:00",
+      "status": "downloaded",
+      "bytes": 462104,
+      "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77"
+    },
+    {
+      "id": "inland_revenue_amendment_act_10_2021",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 10 of 2021",
+      "act_no": "10 of 2021",
+      "certified_date": "2021-05-13",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.10 of 2021 [Certified on 13th May 2021]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._10_2021_E.pdf",
+      "local_path": "2021/Inland_Revenue_Amendment_Act_No_10_of_2021.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.022811+00:00",
+      "status": "downloaded",
+      "bytes": 253121,
+      "sha256": "47d16ccba8e0c17df9164828cddf28541500edd469b5d2a02bc864c8d1d05cc0"
+    },
+    {
+      "id": "inland_revenue_amendment_act_45_2022",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 45 of 2022",
+      "act_no": "45 of 2022",
+      "certified_date": "2022-12-19",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.45 of 2022 [Certified on 19th December 2022]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+      "local_path": "2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.226521+00:00",
+      "status": "downloaded",
+      "bytes": 208462,
+      "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27"
+    },
+    {
+      "id": "inland_revenue_amendment_act_4_2023",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 4 of 2023",
+      "act_no": "4 of 2023",
+      "certified_date": "2023-05-08",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.04 of 2023 [Certified on 08th May 2023]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+      "local_path": "2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.379025+00:00",
+      "status": "downloaded",
+      "bytes": 170383,
+      "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0"
+    },
+    {
+      "id": "inland_revenue_amendment_act_14_2023",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 14 of 2023",
+      "act_no": "14 of 2023",
+      "certified_date": "2023-09-08",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.14 of 2023 [Certified on 08th September 2023]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No14_2023_E.pdf",
+      "local_path": "2023/Inland_Revenue_Amendment_Act_No_14_of_2023.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.534132+00:00",
+      "status": "downloaded",
+      "bytes": 68327,
+      "sha256": "2a086eb2ab9b222f2f707486ef32436fe5a500ccd4e84530e38cb7aacdd476e2"
+    },
+    {
+      "id": "inland_revenue_amendment_act_2_2025",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 2 of 2025",
+      "act_no": "2 of 2025",
+      "certified_date": "2025-03-20",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.02 of 2025 [Certified on 20th of March, 2025]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+      "local_path": "2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.637873+00:00",
+      "status": "downloaded",
+      "bytes": 251441,
+      "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8"
+    },
+    {
+      "id": "inland_revenue_act_24_2017_consolidated_2025-03-31",
+      "kind": "consolidated",
+      "title": "Consolidated Text of the Inland Revenue Act, No. 24 of 2017 (amendments up to 2025-03-31)",
+      "consolidates": [
+        "inland_revenue_act_24_2017"
+      ],
+      "consolidated_to": "2025-03-31",
+      "amends": [],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Consolidated Text of the Inland Revenue Act, No. 24 of 2017 [Incorporating Amendments up to 31st March 2025]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IRA_Cons_Act_-_2025_Changes.pdf",
+      "local_path": "consolidated/Inland_Revenue_Act_No_24_of_2017_Consolidated_to_2025-03-31.pdf",
+      "retrieved_at_utc": "2026-12-16T06:30:57.799427+00:00",
+      "status": "downloaded",
+      "bytes": 2800593,
+      "sha256": "1f0c6f5844a53e4f87d5e69837c51d204a3a37b0659facc92cab7ab7bf67f46c"
+    },
+    {
+      "id": "inland_revenue_amendment_act_11_2026",
+      "kind": "amendment",
+      "title": "Inland Revenue (Amendment) Act, No. 11 of 2026",
+      "act_no": "11 of 2026",
+      "certified_date": "2026-06-03",
+      "amends": [
+        "inland_revenue_act_24_2017"
+      ],
+      "publisher": "Inland Revenue Department",
+      "listed_title": "Inland Revenue (Amendment) Act, No.11 of 2026 [Certified on 03rd June 2026]",
+      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+      "local_path": "2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+      "status": "downloaded",
+      "retrieved_at_utc": "2026-11-30T07:24:55.465548+00:00",
+      "bytes": 551918,
+      "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e"
+    },
+    {
       "id": "port_city_act_2021",
+      "kind": "other",
       "title": "Colombo Port City Economic Commission Act, No. 11 of 2021",
       "act_no": "11 of 2021",
       "certified_date": "2021-05-27",
@@ -21,6 +171,7 @@
     },
     {
       "id": "port_city_amendment_act_2026",
+      "kind": "other",
       "title": "Colombo Port City Economic Commission (Amendment) Act, No. 1 of 2026",
       "act_no": "1 of 2026",
       "certified_date": "2026-01-20",
@@ -35,22 +186,6 @@
       "retrieved_at_utc": "2026-11-30T07:24:55.340178+00:00",
       "bytes": 253853,
       "sha256": "10cce8943e6cf0a2f5d8f2f2ad5d866fb365011bfe40ee0e3170fab79dd191d5"
-    },
-    {
-      "id": "inland_revenue_amendment_act_11_2026",
-      "title": "Inland Revenue (Amendment) Act, No. 11 of 2026",
-      "act_no": "11 of 2026",
-      "certified_date": "2026-06-03",
-      "amends": [
-        "Inland Revenue Act, No. 24 of 2017"
-      ],
-      "publisher": "Inland Revenue Department",
-      "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
-      "local_path": "2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
-      "status": "downloaded",
-      "retrieved_at_utc": "2026-11-30T07:24:55.465548+00:00",
-      "bytes": 551918,
-      "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e"
     }
   ]
 }

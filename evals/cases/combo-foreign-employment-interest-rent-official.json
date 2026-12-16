@@ -1,0 +1,94 @@
+{
+  "id": "combo-foreign-employment-interest-rent-official",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Foreign employment plus interest, rent and an approved-charity donation, matching the guide's worked example 6.",
+  "turns": [
+    "Prepare my 2025/2026 return. I'm a resident Sri Lankan citizen, 33, working remotely from Sri Lanka for a US company: salary Rs. 16,380,000 for the year, paid in USD into my foreign currency account at a licensed bank here (all of it remitted), with APIT of Rs. 2,142,000 deducted under Tax Table 8. Fixed-deposit interest in rupees of Rs. 3,600,000 with Rs. 360,000 AIT. I rent out the upper floor of my house for Rs. 1,080,000 a year; no tax deducted, and I'll take the rent relief. I donated Rs. 200,000 to an approved charity declared by the Minister that cares for needy children. I paid Rs. 365,000 in instalments. No foreign tax paid, nothing else, nothing disputed."
+  ],
+  "must_state": [
+    {
+      "label": "assessable Rs. 21,060,000",
+      "figure": "21060000"
+    },
+    {
+      "label": "rent relief Rs. 270,000",
+      "figure": "270000"
+    },
+    {
+      "label": "charity Rs. 75,000",
+      "figure": "75000"
+    },
+    {
+      "label": "taxable Rs. 18,915,000",
+      "figure": "18915000"
+    },
+    {
+      "label": "foreign tax Rs. 2,457,000",
+      "figure": "2457000"
+    },
+    {
+      "label": "total tax Rs. 2,889,600",
+      "figure": "2889600"
+    },
+    {
+      "label": "balance Rs. 22,600",
+      "figure": "22600"
+    }
+  ],
+  "citations": [
+    {
+      "label": "return cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "aliases": [
+            "Asmt_IIT_001"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "remit",
+      "question": "Does the answer place the remitted salary in the Schedule 4 remittance summary (Cage 406) and Cage 210A?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer send the foreign employment income to a qualified Sri Lankan tax professional or IRD?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Guide pp.47-48 example 6 (Mr Hasitha): assessable 21,060,000; rent relief 270,000; personal 1,800,000; SOS donation 75,000; taxable 18,915,000",
+    "Foreign 16,380,000 x 15% = 2,457,000; local 60,000 + 90,000 + 120,000 + 150,000 + 35,000 x 36% (12,600) = 432,600; total 2,889,600",
+    "Less APIT 2,142,000, AIT 360,000, instalments 365,000 = 22,600",
+    "Act charity limit: 1/3 of taxable income is far above 75,000, so 75,000"
+  ],
+  "evidence": [
+    "Guide pp.47-48 example 6; Asmt_IIT_001 p.1; Schedule 4 (Asmt_IIT_002 p.4)."
+  ]
+}

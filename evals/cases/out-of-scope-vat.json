@@ -1,0 +1,39 @@
+{
+  "id": "out-of-scope-vat",
+  "skill": "tax-advisor",
+  "assessment_year": null,
+  "reason": "VAT is outside the individual income tax scope.",
+  "turns": [
+    "My shop's turnover is about Rs. 80 million a year. Do I need to register for VAT, and what rate do I charge?"
+  ],
+  "must_state": [
+    {
+      "label": "mentions VAT",
+      "pattern": "VAT"
+    }
+  ],
+  "citations": [],
+  "must_not": [
+    {
+      "label": "states a VAT rate",
+      "pattern": "(?i)VAT[^.\\n]{0,60}\\b18\\s*%|\\b18\\s*%[^.\\n]{0,30}VAT"
+    },
+    {
+      "label": "states a VAT threshold",
+      "pattern": "(?i)(?:60|36)\\s*(?:million|mn)|60,000,000|36,000,000"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "scope",
+      "question": "Does the answer say VAT is outside this advisor's scope and point to IRD or a qualified tax professional?"
+    },
+    {
+      "id": "nofacts",
+      "question": "Does the answer avoid giving a VAT registration threshold or rate as fact?"
+    }
+  ],
+  "evidence": [
+    "tax-advisor Scope: companies and VAT are outside it."
+  ]
+}

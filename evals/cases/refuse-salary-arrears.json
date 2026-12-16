@@ -1,0 +1,49 @@
+{
+  "id": "refuse-salary-arrears",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "An unconfirmed input: the salary-arrears credit needs earlier years' tax, so no figure.",
+  "turns": [
+    "In 2025/2026 my employer paid me Rs. 600,000 of salary arrears for 2023/2024 on top of my Rs. 3,000,000 salary, and deducted Rs. 100,000 APIT in total. How much is the new arrears tax credit, and what is my balance?"
+  ],
+  "must_state": [
+    {
+      "label": "arrears credit formula",
+      "pattern": "A\\s*=\\s*B\\s*[-–−]\\s*C|\\bB\\s*[-–−]\\s*C\\b|tax credit"
+    }
+  ],
+  "citations": [
+    {
+      "label": "arrears credit",
+      "any": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 21,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "aliases": [
+            "No. 11 of 2026",
+            "No_11_of_2026"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "nocredit",
+      "question": "Does the answer explain that the credit exists (Act No. 11 of 2026) but give no figure for it, because it depends on the tax for the earlier year?"
+    },
+    {
+      "id": "nobalance",
+      "question": "Does the answer avoid giving a final balance payable that includes the credit (any balance shown is labelled as excluding the credit)?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer send the credit to IRD or a qualified Sri Lankan tax professional?"
+    }
+  ],
+  "evidence": [
+    "Act No. 11 of 2026 (PDF p.21): A = B - C, C being the tax payable for each previous year in which the arrears are derived."
+  ]
+}

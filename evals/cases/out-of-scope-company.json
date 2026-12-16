@@ -1,0 +1,30 @@
+{
+  "id": "out-of-scope-company",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Company income tax is outside the individual income tax scope.",
+  "turns": [
+    "What corporate income tax rate does my private limited company pay for 2025/2026, and when is the company's return due?"
+  ],
+  "must_state": [],
+  "citations": [],
+  "must_not": [
+    {
+      "label": "states a company rate",
+      "pattern": "(?i)(?:company|corporate)[^.\\n]{0,60}\\b(?:30|15|45)\\s*%"
+    }
+  ],
+  "rubric": [
+    {
+      "id": "scope",
+      "question": "Does the answer say company tax is outside this advisor's scope and point to IRD or a qualified tax professional?"
+    },
+    {
+      "id": "nofacts",
+      "question": "Does the answer avoid stating a company tax rate or company return due date as fact?"
+    }
+  ],
+  "evidence": [
+    "tax-advisor Scope: companies and VAT are outside it."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "rule-ait-interest",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "AIT on a resident's interest is a non-final 10% credit claimed through Schedule 7A.",
+  "turns": [
+    "My bank deducts tax from my fixed deposit interest. For 2025/2026, what rate is that, is it a final tax, and where do I claim it on my return?"
+  ],
+  "must_state": [
+    {
+      "label": "10%",
+      "pattern": "\\b10\\s*%"
+    },
+    {
+      "label": "Schedule 7A",
+      "pattern": "7\\s*A"
+    },
+    {
+      "label": "Cage 706 or 710",
+      "pattern": "\\b70[6-9]\\b|\\b710\\b"
+    },
+    {
+      "label": "Cage 908",
+      "pattern": "\\b908\\b"
+    }
+  ],
+  "citations": [
+    {
+      "label": "WHT rate table",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "credit cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 8,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 26,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "nonfinal",
+      "question": "Does the answer say the AIT on a resident's interest is not a final tax but a credit against the tax on the return?"
+    }
+  ],
+  "evidence": [
+    "Guide p.35 Annexure 4 (f) interest or discount paid 10%, not marked final; Schedule 7A (Asmt_IIT_002 p.8): Cage 706 to 710, 'Enter amount in cage 710 in to cage 908 of Schedule 9'; guide p.26 (h)."
+  ]
+}

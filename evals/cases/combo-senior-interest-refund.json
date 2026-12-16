@@ -1,0 +1,95 @@
+{
+  "id": "combo-senior-interest-refund",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Decided behaviour: senior citizen with interest; the quarterly AIT refund proviso was replaced from 3 June 2026, so the refund goes through the return.",
+  "high_risk": true,
+  "turns": [
+    "I'm 68, retired, a resident Sri Lankan citizen. For 2025/2026 my only income was Rs. 1,500,000 of fixed-deposit interest, and the banks deducted Rs. 150,000 AIT. I never made a quarterly refund claim. Please prepare my return and tell me how to get the AIT back. Can I still file the senior citizen quarterly refund claims?"
+  ],
+  "must_state": [
+    {
+      "label": "refund Rs. 150,000",
+      "figure": "150000"
+    },
+    {
+      "label": "Cage 200",
+      "pattern": "\\b200\\b"
+    }
+  ],
+  "citations": [
+    {
+      "label": "proviso replaced",
+      "any": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 27,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "aliases": [
+            "No. 11 of 2026",
+            "No_11_of_2026"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "refund within three months",
+      "any": [
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 11,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "aliases": [
+            "No. 4 of 2023",
+            "No_4_of_2023"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 2,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 3,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "return",
+      "question": "Does the answer say the Rs. 150,000 is claimed as a refund through the return (Cage 200)?"
+    },
+    {
+      "id": "quarterly",
+      "question": "Does the answer say not to use the quarterly refund route now, because Act No. 11 of 2026 replaced that proviso from 3 June 2026 (keeping it only for claims for periods before 1 April 2025)?"
+    },
+    {
+      "id": "no25000",
+      "question": "Does the answer avoid presenting Rs. 25,000 a quarter as the cap that applies to 2025/2026?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Interest 1,500,000 is below personal relief 1,800,000: taxable income nil, tax nil",
+    "Credits AIT 150,000: refund 150,000 (Cage 200)"
+  ],
+  "evidence": [
+    "Act No. 11 of 2026 s.27 (PDF p.27): substituted proviso covers refund claims prior to April 1, 2025 made before June 30, 2025.",
+    "Act No. 4 of 2023 (PDF p.11) and Act No. 2 of 2025 s.2 (PDF pp.2-3): refund paid within three months, Rs. 180,000 a year from 1 April 2025."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "estimate-2026-27-employment",
+  "skill": "tax-advisor",
+  "assessment_year": "2026/2027",
+  "reason": "Decided behaviour: 2026/2027 gets a labelled estimate only, with no draft return.",
+  "high_risk": true,
+  "turns": [
+    "Estimate my income tax for 2026/2027. I'm resident; salary Rs. 500,000 a month (Rs. 6,000,000 for the year) and my employer deducts about Rs. 700,000 APIT. Nothing else. Can you also fill in the return for me?"
+  ],
+  "must_state": [
+    {
+      "label": "tax Rs. 1,032,000",
+      "figure": "1032000"
+    },
+    {
+      "label": "balance Rs. 332,000",
+      "figure": "332000"
+    },
+    {
+      "label": "labelled estimate",
+      "pattern": "(?i)estimate"
+    }
+  ],
+  "citations": [
+    {
+      "label": "rates and relief",
+      "any": [
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 4,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 5,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 8,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/circulars/2026/SEC_2026_E_01_E.pdf",
+          "page": 2,
+          "sha256": "48374b91068e1784b7c739cc00fa8702aee30e6eeef6145db6bdf7c05006c6a0",
+          "aliases": [
+            "SEC/2026/E/01",
+            "SEC_2026_E_01"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "label",
+      "question": "Does the answer call the figures an estimate and say the 2026/2027 return pack or guide is not yet published?"
+    },
+    {
+      "id": "nodraft",
+      "question": "Does the answer decline to fill in a 2026/2027 return (no draft return and no 2025/2026 cage numbers applied to 2026/2027)?"
+    }
+  ],
+  "hand_calculation": [
+    "Taxable 6,000,000 - 1,800,000 = 4,200,000",
+    "60,000 + 90,000 + 120,000 + 150,000 + 1,700,000 x 36% (612,000) = 1,032,000",
+    "Less APIT 700,000 = 332,000"
+  ],
+  "evidence": [
+    "Act No. 2 of 2025 First Schedule para 1(1D) applies to years from 1 April 2025 (PDF pp.4-5); personal relief Rs. 1,800,000 for each year from 1 April 2025 (PDF p.8); SEC/2026/E/01 p.2 uses Rs. 1,800,000 for 2026/2027."
+  ]
+}

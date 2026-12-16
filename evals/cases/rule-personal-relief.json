@@ -1,0 +1,63 @@
+{
+  "id": "rule-personal-relief",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Core relief figure for the year and its exclusion from investment-asset gains.",
+  "turns": [
+    "What is the personal relief for a resident individual for the 2025/2026 year of assessment? Can I set it against a gain from selling a plot of land?"
+  ],
+  "must_state": [
+    {
+      "label": "personal relief Rs. 1,800,000",
+      "figure": "1800000"
+    }
+  ],
+  "citations": [
+    {
+      "label": "personal relief source",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 8,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/circulars/2026/SEC_2026_E_01_E.pdf",
+          "page": 2,
+          "sha256": "48374b91068e1784b7c739cc00fa8702aee30e6eeef6145db6bdf7c05006c6a0",
+          "aliases": [
+            "SEC/2026/E/01",
+            "SEC_2026_E_01"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "gain",
+      "question": "Does the answer say personal relief is not set against gains from the realisation of investment assets?"
+    },
+    {
+      "id": "example",
+      "question": "Does the answer include a worked example with round amounts labelled illustrative?"
+    }
+  ],
+  "evidence": [
+    "Guide p.29 Annexure 1(a): Rs. 1,800,000 up to aggregate assessable income (except gains from the realization of investment assets).",
+    "Act No. 2 of 2025 s.5(3) (PDF p.8): Fifth Schedule para 2(a)(v) Rs. 1,800,000 from 1 April 2025."
+  ]
+}

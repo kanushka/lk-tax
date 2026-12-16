@@ -14,6 +14,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from corpus import sidecar_path  # noqa: E402
+import legislation_sections  # noqa: E402
 
 TAX_TYPES = ("income_tax", "apit", "wht_ait", "vat", "svat", "sscl", "other")
 TOPICS = (
@@ -47,6 +48,15 @@ STUB = {
     "reviewed_sha256": None,
 }
 PARSED_FIELDS = ("circular_no", "revision", "date")
+LEGISLATION_STUB = {
+    "summary": None,
+    "commencement": None,
+    "operation_dates": [],
+    "reviewed": False,
+    "reviewed_sha256": None,
+}
+KIND_ORDER = {"principal": 0, "amendment": 1, "consolidated": 2}
+ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 MONTHS = {m: i for i, m in enumerate(
     ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), start=1)}
@@ -182,7 +192,8 @@ def _status(item: dict, by_path: dict, manifest_sha: str | None) -> str:
     return "latest in corpus"
 
 
-def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict | None = None) -> str:
+def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict | None = None,
+                 legislation_metadata: dict | None = None) -> str:
     entries = circulars.get("entries", [])
     manifest_paths = {e["local_path"] for e in entries}
     lines = [
@@ -221,24 +232,8 @@ def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict
             _status(item, metadata, entry.get("sha256")),
         ]
         lines.append("| " + " | ".join([*(_cell(c) for c in row), text, pdf, source]) + " |")
-    lines += [
-        "",
-        "## Individual forms",
-        "",
-        "| Year | Document | Text | PDF | Source |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for year_entry in forms.get("entries", []):
-        year = year_entry["assessment_year"]
-        documents = year_entry.get("documents", [])
-        if not documents:
-            lines.append(f"| {_cell(year)} | not published on source page |  |  |  |")
-            continue
-        for doc in documents:
-            relative = f"forms/individual/{year}/{doc['local_path']}"
-            text, pdf, source = _doc_links(relative, doc["url"])
-            lines.append(f"| {_cell(year)} | {_cell(doc.get('title', ''))} | {text} | {pdf} | {source} |")
-    lines += _legislation_section(legislation or {"entries": []})
+    lines += _forms_section(forms)
+    lines += _legislation_section(legislation or {"entries": []}, legislation_metadata)
     orphans = [p for p in metadata if p not in manifest_paths]
     if orphans:
         lines += ["", "## Orphaned metadata", "", "Metadata entries with no matching manifest document:", ""]
@@ -246,30 +241,221 @@ def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict
     return "\n".join(lines) + "\n"
 
 
-def _legislation_section(legislation: dict) -> list[str]:
-    entries = legislation.get("entries", [])
+FORM_YEAR_STATUS = {
+    "return_pack_not_published": "Return of income pack not published on source page yet; do not substitute "
+                                 "an earlier year's return.",
+    "return_pack_delisted": "Return of income pack no longer listed on the source page; the copies below are kept "
+                            "as evidence.",
+    "no_return_pack_listed": "No return of income pack listed on the source page for this year.",
+}
+
+
+def _form_status(doc: dict) -> str:
+    if doc.get("status") != "downloaded":
+        return f"download {doc.get('status', 'pending')}"
+    if doc.get("missing_since_utc"):
+        return f"missing from source since {doc['missing_since_utc'][:10]}"
+    if doc.get("source") == "url_pattern":
+        return "served by IRD, not linked on page"
+    return "listed"
+
+
+def _form_rows(directory: str, doc: dict) -> list[str]:
+    rows = []
+    if doc.get("status") == "downloaded":
+        text, pdf, source = _doc_links(f"forms/individual/{directory}/{doc['local_path']}", doc["url"])
+    else:
+        text, pdf, source = "", "", _link("source", doc["url"])
+    cells = [doc.get("purpose", ""), doc.get("title", ""), _form_status(doc)]
+    rows.append("| " + " | ".join([*(_cell(c) for c in cells), text, pdf, source]) + " |")
+    for old in doc.get("superseded", []):
+        text, pdf, _ = _doc_links(f"forms/individual/{directory}/{old['local_path']}", doc["url"])
+        cells = [doc.get("purpose", ""), doc.get("title", ""), f"superseded {old['superseded_at_utc'][:10]}"]
+        rows.append("| " + " | ".join([*(_cell(c) for c in cells), text, pdf, source]) + " |")
+    return rows
+
+
+def _forms_section(forms: dict) -> list[str]:
+    lines = [
+        "",
+        "## Individual forms",
+        "",
+        "Pick the assessment year first and use only that year's forms. Year-independent forms "
+        "(registration, declarations, refunds, clearances, tax calendar) follow the year tables. "
+        "\"Missing from source\" means IRD no longer lists the document; the copy is kept as evidence.",
+    ]
+    header = ["", "| Purpose | Document | Status | Text | PDF | Source |", "| --- | --- | --- | --- | --- | --- |"]
+    for entry in forms.get("entries", []):
+        year = entry.get("assessment_year")
+        directory = entry.get("directory") or year
+        lines += ["", f"### Y/A {year.replace('-', '/')}" if year else "### Year-independent forms"]
+        status = FORM_YEAR_STATUS.get(entry.get("status", ""))
+        documents = entry.get("documents", [])
+        if status or not documents:
+            lines += ["", status or "Return of income pack not published on source page."]
+        if not documents and not entry.get("unavailable"):
+            continue
+        lines += header
+        ordered = sorted(documents, key=lambda d: (not d["local_path"].startswith("return-pack/"), d["local_path"]))
+        for doc in ordered:
+            lines += _form_rows(directory, doc)
+        for gap in entry.get("unavailable", []):
+            kind = gap.get("kind", "").replace("_", " ")
+            lines.append(f"| {_cell(kind)} | not served by ird.gov.lk at the URLs tried |  |  |  |  |")
+    return lines
+
+
+def sync_legislation_metadata(legislation: dict, metadata: dict) -> dict:
+    result: dict = {}
+    for entry in legislation.get("entries", []):
+        if entry.get("status") != "downloaded":
+            continue
+        current = dict(metadata.get(entry["local_path"]) or copy.deepcopy(LEGISLATION_STUB))
+        for field, value in LEGISLATION_STUB.items():
+            current.setdefault(field, copy.deepcopy(value))
+        result[entry["local_path"]] = current
+    for path, value in metadata.items():
+        result.setdefault(path, value)
+    return result
+
+
+def validate_legislation_metadata(metadata: dict) -> list[str]:
+    errors = []
+    for path, item in metadata.items():
+        dates = item.get("operation_dates", [])
+        if not isinstance(dates, list) or not all(isinstance(d, str) and ISO_DATE.match(d) for d in dates):
+            errors.append(f"legislation/{path}: operation_dates must be a list of YYYY-MM-DD dates")
+        if item.get("reviewed") and not item.get("commencement"):
+            errors.append(f"legislation/{path}: reviewed entry needs commencement")
+    return errors
+
+
+def pending_legislation(legislation: dict, metadata: dict) -> list[dict]:
+    return [e for e in legislation.get("entries", []) if e.get("status") == "downloaded"
+            and _is_pending(metadata.get(e["local_path"], {}), e.get("sha256"))]
+
+
+def ordered_legislation(legislation: dict) -> list[dict]:
+    """Inland Revenue Act first, then its amending Acts by certification date, then the rest."""
+    def key(entry: dict) -> tuple:
+        dated = entry.get("certified_date") or entry.get("consolidated_to") or ""
+        return (KIND_ORDER.get(entry.get("kind"), 3), not dated, dated)
+    return sorted(legislation.get("entries", []), key=key)
+
+
+def _legislation_section(legislation: dict, metadata: dict | None = None) -> list[str]:
+    metadata = metadata or {}
+    entries = ordered_legislation(legislation)
     titles = {e["id"]: e.get("title", e["id"]) for e in entries if "id" in e}
     lines = [
         "",
         "## Legislation",
         "",
-        "Acts of Parliament from official sources. An Act is evidence only for the sections it enacts; "
-        "check later amending Acts (listed here or not yet in the corpus) before treating a section as in force.",
+        "Acts of Parliament from official sources. The Act governs; a circular explains it. Read the Inland "
+        "Revenue Act with each amending Act in certification order, and match each amending section's date of "
+        "operation (its section 1 and tables) to the year of assessment, which runs 1 April to 31 March. "
+        "The consolidated text is IRD's convenience copy: use it to navigate, cite the enacted Acts. "
+        "Curated fields live in `data/ird/legislation/metadata.json`; "
+        "[SECTIONS.md](legislation/SECTIONS.md) maps each section and schedule to its PDF pages.",
         "",
-        "| Act | Certified | Amends | Text | PDF | Source |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Act | Kind | Certified | Amends | Commencement | Status | Text | PDF | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for entry in entries:
-        amends = ", ".join(titles.get(a, a) for a in entry.get("amends", []))
+        amends = ", ".join(titles.get(a, a) for a in entry.get("amends", []) + entry.get("consolidates", []))
+        kind = entry.get("kind", "other")
+        if entry.get("listed") is False:
+            kind += " (no longer listed at source)"
+        dated = entry.get("certified_date") or entry.get("consolidated_to") or ""
         if entry.get("status") != "downloaded":
-            lines.append(f"| {_cell(entry.get('title', ''))} | {_cell(entry.get('certified_date') or '')} | "
-                         f"{_cell(amends)} | download {_cell(entry.get('status', 'pending'))} |  | "
-                         f"{_link('source', entry['source_url'])} |")
+            row = [entry.get("title", ""), kind, dated, amends, "", f"download {entry.get('status', 'pending')}"]
+            lines.append("| " + " | ".join(_cell(c) for c in row) + f" |  |  | {_link('source', entry['source_url'])} |")
             continue
+        item = metadata.get(entry["local_path"], {})
+        status = "metadata pending" if _is_pending(item, entry.get("sha256")) else "reviewed"
         text, pdf, source = _doc_links(f"legislation/{entry['local_path']}", entry["source_url"])
-        row = [entry.get("title", ""), entry.get("certified_date") or "", amends]
+        row = [entry.get("title", ""), kind, dated, amends, item.get("commencement") or "", status]
         lines.append("| " + " | ".join([*(_cell(c) for c in row), text, pdf, source]) + " |")
     return lines
+
+
+def _page_link(path: str, page: int | None) -> str:
+    if page is None:
+        return ""
+    return f"[{page}]({quote(path, safe='/')}#page={page})"
+
+
+def _short_act(entry: dict) -> str:
+    return f"No. {entry['act_no'].replace(' of ', '/')}" if entry.get("act_no") else entry.get("title", "")
+
+
+def render_sections(legislation: dict, root: Path) -> str | None:
+    """Section-to-page map of the Inland Revenue Act across the principal, amending and consolidated texts."""
+    entries = [e for e in ordered_legislation(legislation) if e.get("status") == "downloaded"]
+    principal = next((e for e in entries if e.get("kind") == "principal"), None)
+    if principal is None:
+        return None
+    amendments = [e for e in entries if e.get("kind") == "amendment" and principal["id"] in e.get("amends", [])]
+    consolidated = max((e for e in entries if e.get("kind") == "consolidated"),
+                       key=lambda e: e.get("consolidated_to", ""), default=None)
+
+    def pages_of(entry: dict | None) -> list[tuple[int, str]]:
+        if entry is None:
+            return []
+        sidecar = sidecar_path(root / "legislation" / entry["local_path"])
+        return legislation_sections.split_pages(sidecar.read_text(encoding="utf-8")) if sidecar.exists() else []
+
+    principal_pages, consolidated_pages = pages_of(principal), pages_of(consolidated)
+    principal_toc = legislation_sections.parse_toc(principal_pages)
+    consolidated_toc = legislation_sections.parse_toc(consolidated_pages)
+    located = legislation_sections.locate_sections(principal_pages, principal_toc)
+    located.update(legislation_sections.locate_schedules(principal_pages))
+    located_consolidated = legislation_sections.locate_sections(consolidated_pages, consolidated_toc)
+    located_consolidated.update(legislation_sections.locate_schedules(consolidated_pages))
+    amended = [legislation_sections.amended_provisions(pages_of(e)) for e in amendments]
+    titles = dict(consolidated_toc)
+    titles.update(principal_toc)
+
+    sections = set(titles) | {k for found in amended for k in found if not k.endswith("Schedule")}
+    schedules = sorted({k for k in located if k.endswith("Schedule")} | {k for found in amended for k in found
+                       if k.endswith("Schedule")} | {k for k in located_consolidated if k.endswith("Schedule")},
+                       key=lambda k: legislation_sections.SCHEDULES.index(k.split()[0].upper()))
+    rows = sorted(sections, key=legislation_sections.sort_key) + schedules
+
+    principal_path = principal["local_path"]
+    consolidated_path = consolidated["local_path"] if consolidated else ""
+    header = ["Provision", "Title", f"Act {_short_act(principal)}"]
+    if consolidated:
+        header.append(f"Consolidated to {consolidated.get('consolidated_to', '')}")
+    header += [_short_act(e) for e in amendments]
+    lines = [
+        "# Inland Revenue Act section map",
+        "",
+        "Generated by `scripts/build_index.py` from the text sidecars; do not edit. Numbers are PDF pages "
+        "(the `## Page N` headings in each `.pdf.md` sidecar), not the printed page numbers. A number under an "
+        "amending Act is a page on which that Act names or inserts the provision; it may only cross-refer to it, "
+        "so read the page. Read the principal Act, then each amending Act left to right (certification order), "
+        "and check each amendment's date of operation against the year of assessment "
+        "(see the Legislation table in [INDEX.md](../INDEX.md)). The consolidated text is IRD's convenience copy, "
+        "current to its stated date; cite the enacted Acts. A blank principal-Act cell means the provision was "
+        "inserted later or the locator missed it: search the sidecar.",
+        "",
+        "Files: " + ", ".join(f"{_short_act(e) if e.get('kind') != 'consolidated' else 'consolidated'}: "
+                              f"[{Path(e['local_path']).name}]({quote(e['local_path'], safe='/')})"
+                              for e in [principal, *([consolidated] if consolidated else []), *amendments]),
+        "",
+        "| " + " | ".join(header) + " |",
+        "| " + " | ".join("---" for _ in header) + " |",
+    ]
+    for key in rows:
+        label = key if key.endswith("Schedule") else f"s. {key}"
+        cells = [label, _cell(titles.get(key, "")), _page_link(principal_path, located.get(key))]
+        if consolidated:
+            cells.append(_page_link(consolidated_path, located_consolidated.get(key)))
+        for entry, found in zip(amendments, amended):
+            cells.append(", ".join(_page_link(entry["local_path"], p) for p in found.get(key, [])))
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines) + "\n"
 
 
 def _load(path: Path, default):
@@ -285,7 +471,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-root", type=Path, default=Path("data/ird"))
     parser.add_argument("--check", action="store_true", help="fail if metadata.json or INDEX.md would change")
     parser.add_argument("--pending", action="store_true",
-                        help="list circulars whose metadata is pending review, as markdown; writes nothing")
+                        help="list circulars and Acts whose metadata is pending review, as markdown; writes nothing")
     args = parser.parse_args(argv)
 
     root: Path = args.data_root
@@ -293,20 +479,29 @@ def main(argv: list[str] | None = None) -> int:
     forms = _load(root / "forms" / "individual" / "manifest.json", {"entries": []})
     legislation = _load(root / "legislation" / "manifest.json", {"entries": []})
     metadata_path = root / "circulars" / "metadata.json"
+    legislation_metadata_path = root / "legislation" / "metadata.json"
+    sections_path = root / "legislation" / "SECTIONS.md"
     index_path = root / "INDEX.md"
 
     metadata = sync_metadata(circulars, _load(metadata_path, {}))
+    legislation_metadata = sync_legislation_metadata(legislation, _load(legislation_metadata_path, {}))
     if args.pending:
         for entry in pending_circulars(circulars, metadata):
             print(f"- {_cell(entry.get('title', ''))}: `circulars/{entry['local_path']}`")
+        for entry in pending_legislation(legislation, legislation_metadata):
+            print(f"- {_cell(entry.get('title', ''))}: `legislation/{entry['local_path']}`")
         return 0
-    errors = validate_metadata(metadata, circulars)
+    errors = validate_metadata(metadata, circulars) + validate_legislation_metadata(legislation_metadata)
     for error in errors:
         print(f"INVALID {error}")
-    metadata_text = _dump(metadata)
-    index_text = render_index(circulars, metadata, forms, legislation)
+    index_text = render_index(circulars, metadata, forms, legislation, legislation_metadata)
 
-    outputs = ((metadata_path, metadata_text), (index_path, index_text))
+    outputs = [(metadata_path, _dump(metadata)), (index_path, index_text)]
+    if legislation_metadata:
+        outputs.append((legislation_metadata_path, _dump(legislation_metadata)))
+    sections_text = render_sections(legislation, root)
+    if sections_text is not None:
+        outputs.append((sections_path, sections_text))
     if args.check:
         stale = 0
         for path, text in outputs:

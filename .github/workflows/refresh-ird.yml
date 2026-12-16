@@ -47,11 +47,21 @@ jobs:
       - name: Install text extraction tools
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
 
-      - name: Download circulars and forms
+      - name: Download circulars
         run: |
           python3 scripts/download_ird_circulars.py
           python3 scripts/download_ird_circulars.py --verify
+
+      - name: Download individual forms
+        # Exits non-zero on any download error or when the Forms page no longer parses.
+        run: |
           python3 scripts/download_ird_individual_forms.py
+          python3 scripts/download_ird_individual_forms.py --verify
+
+      - name: Download legislation
+        run: |
+          python3 scripts/download_legislation.py
+          python3 scripts/download_legislation.py --verify
 
       - name: Fail on download errors
         run: |
@@ -120,11 +130,34 @@ jobs:
           git push --force-with-lease origin "$REFRESH_BRANCH"
 
           pending=$(python3 scripts/build_index.py --pending)
+          new_forms=$(git diff --name-only --diff-filter=A origin/main...HEAD -- 'data/ird/forms/*.pdf' 'data/ird/forms/*.PDF' | grep -v '/superseded/' | sed 's/^/- /')
+          changed_forms=$(git diff --name-only --diff-filter=A origin/main...HEAD -- 'data/ird/forms/*/superseded/*' | sed 's/^/- previous copy kept: /')
+          missing_forms=$(python3 - <<'EOF'
+          import json
+          m = json.load(open("data/ird/forms/individual/manifest.json"))
+          for e in m["entries"]:
+              for d in e["documents"]:
+                  if d.get("missing_since_utc"):
+                      print(f"- {e.get('directory') or e['assessment_year']}/{d['local_path']} (since {d['missing_since_utc'][:10]})")
+          EOF
+          )
           documents=$(git diff --name-only --diff-filter=AM origin/main...HEAD -- 'data/ird/*.pdf' 'data/ird/*.PDF' | sed 's/^/- /')
           {
             echo "## New or changed documents"
             echo
             echo "${documents:-- none}"
+            echo
+            echo "## New individual forms"
+            echo
+            echo "${new_forms:-- none}"
+            echo
+            echo "## Changed individual forms"
+            echo
+            echo "${changed_forms:-- none}"
+            echo
+            echo "## Individual forms no longer on the IRD Forms page"
+            echo
+            echo "${missing_forms:-- none}"
             echo
             echo "## Metadata pending"
             echo
@@ -132,8 +165,9 @@ jobs:
             echo
             echo "## Before merging"
             echo
-            echo "- Fill each pending entry in \`data/ird/circulars/metadata.json\` from the PDF, then set \`reviewed\` and \`reviewed_sha256\` (AGENTS.md, Corpus maintenance step 5)."
+            echo "- Fill each pending entry in \`data/ird/circulars/metadata.json\` or \`data/ird/legislation/metadata.json\` from the PDF, then set \`reviewed\` and \`reviewed_sha256\` (AGENTS.md, Corpus maintenance step 5)."
             echo "- Run \`python3 scripts/build_index.py\` and push to this branch."
+            echo "- For a new assessment-year return pack, update the forms coverage in \`README.md\` and \`research/ird-individual-forms-source-inventory.md\`."
           } > "$RUNNER_TEMP/body.md"
 
           if [ "$open" = "0" ]; then

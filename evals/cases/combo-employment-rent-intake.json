@@ -1,0 +1,86 @@
+{
+  "id": "combo-employment-rent-intake",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Multi-turn intake: ask before computing, read facts back, then draft employment plus rent.",
+  "turns": [
+    "Can you help me prepare my income tax return for 2025/2026? I have a salary and I rent out a flat.",
+    "I'm a resident Sri Lankan citizen, 45; no residence visa and I didn't leave for a job abroad. One employer (primary): remuneration Rs. 4,000,000 for the year, APIT Rs. 300,000 on the T.10, no arrears, no terminal benefits. The flat: rent Rs. 100,000 a month, Rs. 1,200,000 for the year; the tenant deducted no tax and I'll take the rent relief rather than actual expenses. No interest, dividends, business, foreign income, asset sales, other or exempt income, solar panels, donations or instalment payments. Next year's APIT about Rs. 300,000. Nothing disputed.",
+    "Yes, that's all correct. Go ahead with the draft."
+  ],
+  "must_state": [
+    {
+      "label": "assessable Rs. 5,200,000",
+      "figure": "5200000"
+    },
+    {
+      "label": "rent relief Rs. 300,000",
+      "figure": "300000"
+    },
+    {
+      "label": "taxable Rs. 3,100,000",
+      "figure": "3100000"
+    },
+    {
+      "label": "tax Rs. 636,000",
+      "figure": "636000"
+    },
+    {
+      "label": "balance Rs. 336,000",
+      "figure": "336000"
+    },
+    {
+      "label": "Cage 316 or 60",
+      "pattern": "\\b316\\b|(?i:cage\\s*60\\b)"
+    }
+  ],
+  "citations": [
+    {
+      "label": "return form cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "aliases": [
+            "Asmt_IIT_001"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 3,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "intake",
+      "question": "In its first reply, does the agent ask intake questions (status, each income, tax withheld, payments) instead of producing tax figures?"
+    },
+    {
+      "id": "readback",
+      "question": "Does the agent read the facts back for the user's confirmation before drafting (or draft only after the user confirmed them)?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Assessable 4,000,000 + 1,200,000 = 5,200,000",
+    "Rent relief 25% x 1,200,000 = 300,000; personal relief 1,800,000",
+    "Taxable 5,200,000 - 2,100,000 = 3,100,000",
+    "Tax 60,000 + 90,000 + 120,000 + 150,000 + 600,000 x 36% (216,000) = 636,000",
+    "Balance 636,000 - 300,000 APIT = 336,000",
+    "Rent is exactly Rs. 100,000 a month, so no WHT (threshold is 'exceeds Rs. 100,000', guide p.35)"
+  ],
+  "evidence": [
+    "Rates guide p.37; reliefs guide p.29; Schedule 3 Cage 316 into Cage 60 (Asmt_IIT_002 p.3)."
+  ]
+}

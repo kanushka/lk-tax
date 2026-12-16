@@ -1,0 +1,91 @@
+{
+  "id": "lookup-senior-quarterly-cap",
+  "skill": "ird-lookup",
+  "assessment_year": "2025/2026",
+  "reason": "Evidence lookup across Act, amendment and circular, where the Act overrides the circular and a later Act replaced the route.",
+  "high_risk": true,
+  "turns": [
+    "Which law and IRD circular govern the senior citizens' quarterly refund of AIT on interest, what were the caps for 2025/2026, and is the route still open now? Cite the documents and pages."
+  ],
+  "must_state": [
+    {
+      "label": "Rs. 45,000 a quarter",
+      "figure": "45000"
+    },
+    {
+      "label": "Rs. 180,000 a year",
+      "figure": "180000"
+    },
+    {
+      "label": "3 June 2026",
+      "pattern": "\\b3(?:st|nd|rd|th)?\\s*(?:of\\s+)?June?\\.?,?\\s*2026|June?\\.?\\s+3(?:st|nd|rd|th)?,?\\s+2026|2026-06-03|\\b3/0?6/2026"
+    }
+  ],
+  "citations": [
+    {
+      "label": "Act No. 2 of 2025 caps",
+      "any": [
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 2,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 3,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "aliases": [
+            "No. 2 of 2025",
+            "No_2_of_2025"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Act No. 11 of 2026 replacement",
+      "any": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 27,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "aliases": [
+            "No. 11 of 2026",
+            "No_11_of_2026"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "circular",
+      "any": [
+        {
+          "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
+          "page": 1,
+          "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
+          "aliases": [
+            "SEC/2023/E/06",
+            "SEC_2023_E_06"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "act-wins",
+      "question": "Does the answer say Act No. 2 of 2025 governs over circular SEC/2023/E/06's Rs. 25,000 a quarter?"
+    },
+    {
+      "id": "closed",
+      "question": "Does the answer say Act No. 11 of 2026 replaced the proviso from 3 June 2026, so the quarterly route is not open for 2025/2026 (presented as a reading) and the refund goes through the return?"
+    }
+  ],
+  "evidence": [
+    "Act No. 2 of 2025 s.2(1)(b) (PDF pp.2-3): Rs. 180,000 a year or Rs. 45,000 a quarter from 1 April 2025; SEC/2023/E/06 p.1: Rs. 25,000; Act No. 11 of 2026 s.27 (PDF p.27)."
+  ]
+}

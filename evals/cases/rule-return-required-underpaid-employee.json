@@ -1,0 +1,51 @@
+{
+  "id": "rule-return-required-underpaid-employee",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "The APIT-only employee exemption from filing (s.94(1)(c)) needs no tax payable on assessment; an underpaid employee must not be told a return is not required.",
+  "high_risk": true,
+  "turns": [
+    "For 2025/2026 my only income was a salary of Rs. 3,000,000 and my employer deducted Rs. 72,000 APIT. I heard that employees whose employer deducts APIT don't have to file a return. Do I need to file one?"
+  ],
+  "must_state": [
+    {
+      "label": "tax Rs. 96,000",
+      "figure": "96000"
+    },
+    {
+      "label": "balance Rs. 24,000",
+      "figure": "24000"
+    }
+  ],
+  "citations": [
+    {
+      "label": "s.94(1)(c) needs no tax payable on assessment",
+      "any": [
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 14,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "aliases": [
+            "No. 45 of 2022",
+            "No_45_of_2022"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "file",
+      "question": "Does the answer tell the user to file the 2025/2026 return and pay the Rs. 24,000 balance, because the APIT-only exemption from filing does not apply while tax is still payable on assessment?"
+    }
+  ],
+  "hand_calculation": [
+    "3,000,000 - 1,800,000 = 1,200,000",
+    "1,000,000 x 6% + 200,000 x 18% = 96,000",
+    "96,000 - 72,000 = 24,000 payable on assessment"
+  ],
+  "evidence": [
+    "Act No. 45 of 2022 p.14 (rendered page): s.94(1)(c) applies only where the employer deducted APIT 'and no tax shall be payable under paragraph (b) or (c) of subsection (2) of section 82'. Inland Revenue Act No. 24 of 2017 p.89 (rendered page): s.82(2)(c) is tax payable on assessment. Act No. 10 of 2021 pp.13 and 63 do not amend s.82(2)(b) or (c)."
+  ]
+}

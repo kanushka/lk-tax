@@ -1,0 +1,64 @@
+{
+  "id": "cage-second-employer",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Two employers: separate Schedule 1 rows and APIT cages 903/904.",
+  "turns": [
+    "I had two jobs in 2025/2026, a main one and a part-time one, and both deducted APIT. How do I enter them on the return?"
+  ],
+  "must_state": [
+    {
+      "label": "Schedule 1",
+      "pattern": "(?i)schedule\\s*0?1\\b"
+    },
+    {
+      "label": "Cage 903",
+      "pattern": "\\b903"
+    },
+    {
+      "label": "Cage 904",
+      "pattern": "\\b904"
+    }
+  ],
+  "citations": [
+    {
+      "label": "schedule 1 rows and APIT cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 11,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 25,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "rows",
+      "question": "Does the answer say each employer goes on its own Schedule 1 row, the primary employment as A and the secondary as B, with each employer's APIT T.10 certificate?"
+    }
+  ],
+  "evidence": [
+    "Guide p.11: separate lines for primary (*A) and secondary (*B) employment; p.25 (c),(d): APIT of primary employer in Cage 903, each secondary employer separately in Cage 904; Schedule 9 (Asmt_IIT_002 p.10)."
+  ]
+}
