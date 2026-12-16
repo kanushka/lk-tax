@@ -315,7 +315,7 @@
       "status": "unconfirmed",
       "description": "Foreign tax credit on remitted foreign income and how it is limited.",
       "value": null,
-      "note": "s.80(1)(b) limits the credit to the person's average rate of Sri Lankan tax applied to assessable foreign income; the calculator's 2025/2026 method (tax on the foreign income in the bands, from that year's guide examples) differs. Settled by the 2026/2027 return guide (pending) or an IRD circular.",
+      "note": "The Act settles the s.81(1)(b) average-rate cap (rule foreign_tax_credit_average_rate_cap) but not the rest: how Sri Lankan tax is attributed to each foreign source, which the 2025/2026 calculator takes from that year's guide examples, nor whether the s.2(3)(c) credits reduce the average rate. Settled by the 2026/2027 return guide (pending) or an IRD circular.",
       "citations": [
         {
           "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
@@ -323,6 +323,68 @@
           "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
           "quote": "shall not exceed the average rate of Sri Lankan income tax"
+        }
+      ]
+    },
+    "foreign_tax_credit_average_rate_cap": {
+      "status": "confirmed",
+      "description": "Act limit on the foreign tax credit (s.81): calculated separately for each foreign source, each credit may not exceed the average rate of Sri Lankan income tax for the year applied to that assessable foreign income. The average rate is the s.2(1)(a) tax before any foreign tax credit as a percentage of taxable income.",
+      "value": {
+        "per_source": true,
+        "cap": "average_rate_x_assessable_foreign_income",
+        "average_rate_tax": "s2_1_a_tax_before_credits",
+        "average_rate_tax_includes": [
+          "balance_taxable_income",
+          "investment_asset_gains",
+          "terminal_benefits"
+        ],
+        "average_rate_tax_excludes": [
+          "final_withholding_payments"
+        ]
+      },
+      "note": "Gains and terminal benefits are in taxable income (s.3) and taxed under s.2(3)(a) at First Schedule rates, so they enter both the tax and the taxable income; final withholding payments are taxed under s.2(1)(b), not s.2(1)(a), and left out of both. Not settled: s.81(4) computes the tax 'under subsection (3) of section 2 without any deduction for any foreign tax credit', and s.2(3)(c) also deducts other tax credits (APIT, AIT/WHT, instalments); read literally the average rate would fall with those credits. The calculator uses the tax before any credit and warns whenever this cap lowers the credit.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 88,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "shall not exceed the average rate of Sri Lankan income tax"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 88,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "separately for each year of assessment and separately for assessable"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 89,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "without any deduction for any foreign tax credit)"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 89,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "is of the taxable income of the person for the"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 13,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "(b) a person who receives a final withholding payment"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 14,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "(c) deducting any other tax credit granted or allowed"
         }
       ]
     },

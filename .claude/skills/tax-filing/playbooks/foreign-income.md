@@ -28,6 +28,13 @@ Both apply from 1 April 2025; set `residency` accordingly.
   Cage 406.e, carried to Cage 210A [Asmt_IIT_004_2025_2026_E p.15 "Enter amount in 406 e into cage 210A of the return"].
 - Foreign tax credit in Cage 901, limited to the Sri Lankan tax on that income
   [Asmt_IIT_004_2025_2026_E p.24 "The credit claimed cannot exceed the amount of Sri Lankan"].
+  The Act also caps the credit from each foreign source at the year's average rate of Sri
+  Lankan tax applied to that income
+  [Inland_Revenue_Act_No_24_of_2017 p.88 "shall not exceed the average rate of Sri Lankan income tax"]:
+  the tax before any foreign tax credit as a share of taxable income
+  [Inland_Revenue_Act_No_24_of_2017 p.89 "without any deduction for any foreign tax credit)"]. With
+  little local income this cap is lower than the guide's figure. The draft takes the lower and
+  warns with both; the taxpayer confirms with IRD or a professional before claiming more.
 
 ## Collect
 

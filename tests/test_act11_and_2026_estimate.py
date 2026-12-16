@@ -115,6 +115,56 @@ class Act11Calculator(unittest.TestCase):
         self.assertIn("qp_approved_charity_institution", {t["rule"] for t in r["trace"]})
 
 
+class ForeignTaxCreditActCap(unittest.TestCase):
+    """2,800,000 local employment + 1,000,000 remitted foreign business; relief 1,800,000 against local first.
+
+    Taxable 2,000,000 (local 1,000,000 at 6% = 60,000; foreign 1,000,000 above it at min(band, 15%) = 150,000); tax 210,000,
+    average rate 10.5% (s.81(4)); Act cap 10.5% x foreign income (s.81(1)(b)); guide method credits the 150,000 on the foreign slice.
+    """
+
+    def compute(self, business):
+        return run(facts("2025/2026", income={"employment": [{"amount": "2800000"}], "business": business}))
+
+    def test_act_cap_lowers_the_credit_and_warns_with_both_figures(self):
+        r = self.compute([{"label": "overseas", "amount": "1000000", "source": "foreign_remitted", "foreign_tax_paid": "200000"}])
+        self.assertEqual(r["tax"]["total"], "210000.00")
+        item = r["credits"]["foreign_tax_credit"]["items"][0]
+        self.assertEqual((item["sri_lanka_tax_attributable"], item["act_average_rate_cap"], item["credit"]),
+                         ("150000.00", "105000.00", "105000.00"))
+        self.assertEqual(r["balance_payable"], "105000.00")
+        warning = next(w for w in r["warnings"] if w.startswith("Foreign tax credit on overseas"))
+        for text in ("s.81(1)(b)", "Rs. 105000.00", "Rs. 150000.00", "confirm with IRD"):
+            self.assertIn(text, warning)
+        self.assertIn("foreign_tax_credit_average_rate_cap", {t["rule"] for t in r["trace"]})
+
+    def test_limits_agree_no_warning(self):
+        r = self.compute([{"label": "overseas", "amount": "1000000", "source": "foreign_remitted", "foreign_tax_paid": "50000"}])
+        self.assertEqual(r["credits"]["foreign_tax_credit"]["total"], "50000.00")
+        self.assertFalse(any(w.startswith("Foreign tax credit on") for w in r["warnings"]))
+
+    def test_two_foreign_sources_capped_separately(self):
+        r = self.compute([{"label": "A", "amount": "600000", "source": "foreign_remitted", "foreign_tax_paid": "150000"},
+                          {"label": "B", "amount": "400000", "source": "foreign_remitted", "foreign_tax_paid": "10000"}])
+        got = {i["label"]: (i["sri_lanka_tax_attributable"], i["act_average_rate_cap"], i["credit"])
+               for i in r["credits"]["foreign_tax_credit"]["items"]}
+        self.assertEqual(got, {"A": ("90000.00", "63000.00", "63000.00"), "B": ("60000.00", "42000.00", "10000.00")})
+        self.assertEqual(r["credits"]["foreign_tax_credit"]["total"], "73000.00")
+        self.assertEqual([w[:30] for w in r["warnings"] if w.startswith("Foreign tax credit on")], ["Foreign tax credit on A: the I"])
+
+    def test_draft_cages_follow_the_capped_credit(self):
+        import draft_return
+        d = draft_return.build(facts("2025/2026", income={"employment": [{"amount": "2800000"}], "business": [
+            {"label": "overseas", "amount": "1000000", "source": "foreign_remitted", "foreign_tax_paid": "200000",
+             "remitted_amount": "1000000"}]}))
+        got = {c["id"]: c["value"] for c in d["cages"]}
+        self.assertEqual((got["901"], got["180"], got["190"]), ("105000.00", "105000.00", "105000.00"))
+        self.assertTrue(d["reconciliation"]["calculator_cages_matched"])
+
+    def test_2026_2027_still_refuses_the_credit(self):
+        self.assertEqual(RULES["2026/2027"]["foreign_tax_credit"]["status"], "unconfirmed")
+        self.assertIn("s.81(1)(b)", RULES["2026/2027"]["foreign_tax_credit"]["note"])
+
+
 class SeniorCitizenRefund(unittest.TestCase):
     SENIOR = {"senior_citizen": True, "income": {"interest": [{"amount": "1000000", "tax_withheld": "100000"}]}}
 

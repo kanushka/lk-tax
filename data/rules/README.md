@@ -92,8 +92,8 @@ that year (and IRD circulars), never the 2025/2026 forms. The file carries
 as the first warning; there is no draft return for the year. Still unconfirmed:
 `money_precision`, `rounding_mode`, `relief_allocation` and
 `foreign_remitted_income_band_order` (the Act caps remitted foreign income at 15% but does
-not order the bands), `foreign_tax_credit` (s.80 limits it by the average rate, unlike the
-2025/2026 guide's method), `non_resident_citizen_interest`, the WHT rates on lottery
+not order the bands), `foreign_tax_credit` (the Act settles only the s.81(1)(b) average-rate cap, not the
+attribution the 2025/2026 guide's method uses), `non_resident_citizen_interest`, the WHT rates on lottery
 winnings and a non-resident's interest, and the 2025/2026 unconfirmed rules.
 
 ## Calculator input (facts file)
@@ -196,7 +196,8 @@ rates on local taxable income, remitted foreign income placed above
 it at the lower of the band rate and 15%; investment-asset gains at the year's rate (by
 realisation date where it changes); terminal
 benefits on the concessionary bands; unpaid final WHT; credits (foreign tax credit
-limited to the Sri Lankan tax on that income, APIT, AIT/WHT, tax paid, instalments).
+limited to the Sri Lankan tax on that income in the bands and, per source, to the
+average rate of Sri Lankan tax applied to it (s.81(1)(b); a warning names both when they differ), APIT, AIT/WHT, tax paid, instalments).
 Rounding: exact decimals, rounded half-up to the cent at output, with a warning when a
 figure changed (the corpus states no rounding rule).
 

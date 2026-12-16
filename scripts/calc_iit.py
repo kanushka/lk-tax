@@ -496,12 +496,28 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         rules.get("foreign_tax_credit", "foreign tax credit limit")
         if len(payers) > 1 or len(foreign_items) > 1:
             warnings.append("Foreign tax credit: Sri Lankan tax on foreign income is attributed to each foreign item in proportion to its amount; the corpus does not say how to attribute it across several items.")
+        cap_rule = rules.get("foreign_tax_credit_average_rate_cap", "Act limit on the foreign tax credit (s.81)")
+        if cap_rule["average_rate_tax"] != "s2_1_a_tax_before_credits":
+            raise InputError(f"foreign tax credit average rate {cap_rule!r} is not implemented")
+        average_rate = (tax_balance + gains_tax + tax_terminal) / taxable_income if taxable_income > 0 else ZERO
+        diverging = []
         for it in payers:
             attributable = tax_foreign * it.amount / foreign_gross if foreign_gross > 0 else ZERO
-            credit = min(it.foreign_tax_paid, attributable)
+            act_cap = average_rate * it.amount
+            guide_credit = min(it.foreign_tax_paid, attributable)
+            credit = min(guide_credit, act_cap)
+            if credit != guide_credit:
+                diverging.append((it, guide_credit, credit))
             ftc_total += credit
             ftc_detail.append({"label": it.label, "foreign_tax_paid": out.m(it.foreign_tax_paid),
-                               "sri_lanka_tax_attributable": out.m(attributable), "credit": out.m(credit)})
+                               "sri_lanka_tax_attributable": out.m(attributable),
+                               "act_average_rate_cap": out.m(act_cap), "credit": out.m(credit)})
+        for it, guide_credit, credit in diverging:
+            warnings.append(f"Foreign tax credit on {it.label}: the Inland Revenue Act (s.81(1)(b), average rate of Sri Lankan "
+                            f"tax {average_rate * 100:.4f}% applied to that foreign income) allows Rs. {out.m(credit)}; the "
+                            f"return guide's method (Sri Lankan tax on the foreign income in the bands) would allow "
+                            f"Rs. {out.m(guide_credit)}. The calculator uses the lower; confirm with IRD or a qualified tax "
+                            f"professional before claiming the higher amount.")
     apit = sum((i.tax_withheld for i in ordinary if i.type == "employment"), ZERO)
     if apit > 0:
         rules.get("credit_apit", "APIT credit")
