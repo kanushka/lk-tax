@@ -77,7 +77,7 @@ a historical rule remains in force.
   with its (Amendment) Act, No. 1 of 2026. `data/ird/legislation/SECTIONS.md` maps each
   section and schedule to its pages in the Act, the consolidated text and every
   amending Act. The Act governs; circulars explain it.
-- Rules: 2025/2026 (50 rules, 46 confirmed) and 2026/2027 (14 rules, 13 confirmed),
+- Rules: 2025/2026 (50 rules, 47 confirmed) and 2026/2027 (14 rules, 13 confirmed),
   each confirmed value cited to the enacted Act and to the IRD guide or circular that
   applies it.
 

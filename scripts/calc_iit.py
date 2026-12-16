@@ -376,24 +376,28 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         notes.append("Reliefs exceeding other income are not set against terminal benefits taxed at the concessionary rates.")
     qp_ordered = [("samurdhi_shop", qp_samurdhi), ("approved_charity", qp_charity), ("government_donation", qp_gov)]
     room = capacity - reliefs_used
-    qp_used: dict[str, Decimal] = {}
-    for name, amount in qp_ordered:
-        used = min(amount, room)
-        qp_used[name] = used
-        room -= used
+    qp_used: dict[str, Decimal] = {"samurdhi_shop": min(qp_samurdhi, room)}
+    room -= qp_used["samurdhi_shop"]
+    qp_used["approved_charity"] = ZERO
+    if qp_charity > 0:
+        limit = rules.get("qp_approved_charity_fraction_limit", "fraction-of-income limit on approved-charity donations")
+        if limit["fraction"] != "1/3" or limit["base"] != "taxable_income" or not limit["base_after_the_donation"]:
+            raise InputError(f"approved-charity limit {limit!r} is not implemented")
+        act = min(qp_charity, room, charity_limit(room, qp_gov, gains + terminal))
+        guide = min(qp_charity, room, assessable_total / 4)
+        qp_used["approved_charity"] = act
+        if act != guide:
+            warnings.append(f"Approved-charity donation: the Act (one-third of taxable income after the donation) allows "
+                            f"Rs. {out.m(act)}; the return guide's reading (one fourth of total assessable income) would "
+                            f"allow Rs. {out.m(guide)}. The calculator uses the Act.")
+    room -= qp_used["approved_charity"]
+    qp_used["government_donation"] = min(qp_gov, room)
     qp_unused = {name: amount - qp_used[name] for name, amount in qp_ordered}
     if any(qp_unused.values()) and terminal > 0:
         rules.get("terminal_benefits_relief_interaction", "qualifying payments exceeding other income where terminal benefits exist")
     if any(qp_unused.values()) and gains > 0:
         rules.get("qualifying_payments_against_investment_asset_gains",
                   "qualifying payments exceeding ordinary income where gains exist")
-    if qp_used["approved_charity"] > 0:
-        taxable_after = capacity - reliefs_used - sum(qp_used.values(), ZERO) + gains + terminal
-        d = qp_used["approved_charity"]
-        if d * 3 > taxable_after or d * 4 > assessable_total:
-            rules.get("qp_approved_charity_fraction_limit", "fraction-of-income limit on approved-charity donations")
-        else:
-            notes.append("The approved-charity fraction-of-income limit cannot bind here under either reading in the corpus (one third of taxable income, one fourth of assessable income).")
     deductions_used = reliefs_used + sum(qp_used.values(), ZERO)
     rules.get("relief_allocation", "deductions set against local income before foreign income")
     alloc_local = min(deductions_used, local_ord)
@@ -564,6 +568,20 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         warnings.append("Some figures had fractions of a cent and were rounded half-up to the cent; "
                         "the corpus does not confirm the rounding rule (rules.rounding_mode is unconfirmed).")
     return result
+
+
+def charity_limit(room: Decimal, government: Decimal, flat_rate_income: Decimal) -> Decimal:
+    """Largest donation D with 3D <= taxable income after D, when D is deducted before Government donations.
+
+    Taxable income after D is flat_rate_income + max(0, room - government - D).
+    """
+    rest = room - government
+    candidates = []
+    if rest >= 0:
+        candidates.append(min(rest, (flat_rate_income + rest) / 4))
+    if flat_rate_income / 3 > rest:
+        candidates.append(flat_rate_income / 3)
+    return max([ZERO, *candidates])
 
 
 def due_dates(rules: Rules) -> dict:

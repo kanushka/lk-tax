@@ -69,7 +69,8 @@ Act from its date of operation) beside the IRD guides and circulars that apply t
 with a note on why the Act does not settle it: `rounding_mode` (no rounding provision),
 `special_rate_relief_allocation` and `qualifying_payments_against_investment_asset_gains`
 (the Act does not say which part of taxable income deductions reduce when parts are taxed
-at flat rates), `qp_approved_charity_fraction_limit` (see its note).
+at flat rates). Where the Act and a guide read differently (the approved-charity limit),
+the rule follows the Act and its note records the guide's reading.
 
 2026/2027 confirms the rate table, the foreign-income cap, the investment-asset gain rate
 (10% to 2 June 2026, 15% from 3 June 2026), personal relief, WHT/AIT rates, instalment
@@ -152,8 +153,9 @@ All money is a string with two decimals.
 | `trace[]` | Every rule used: `rule`, `value`, `citations`, `used_for` |
 
 Method, in order: assessable income by source; reliefs (rent 25%, solar, personal)
-then qualifying payments (Samurdhi shop, approved charity capped at Rs. 75,000,
-Government donations), set against local income (with foreign income not remitted)
+then qualifying payments (Samurdhi shop; approved charity capped at Rs. 75,000 and at
+one-third of taxable income after the donation, with a warning when the return guide's
+one-fourth-of-assessable-income reading differs; Government donations), set against local income (with foreign income not remitted)
 first and then remitted foreign income, never against terminal benefits; progressive
 rates on local taxable income, remitted foreign income placed above
 it at the lower of the band rate and 15%; investment-asset gains at 10%; terminal
@@ -171,8 +173,7 @@ figure changed (the corpus states no rounding rule).
 
 The calculator refuses rather than guesses: for example any 2026/2027 return (scope,
 relief and credit rules not yet in that file), special-rate income, qualifying payments
-exceeding other income when there are investment-asset gains, or an approved-charity
-donation large enough for the unsettled fraction-of-income limit to matter. It exits 1
+exceeding other income when there are investment-asset gains. It exits 1
 ("not implemented") for a non-resident who is not a citizen (which payments were final
 withholding payments is a question of fact) and for a foreign tax credit on foreign
 income not remitted.

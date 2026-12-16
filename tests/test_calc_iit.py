@@ -299,6 +299,23 @@ class EdgeCases(unittest.TestCase):
         self.assertEqual(r["tax"]["terminal_benefits"]["tax"], "120000.00")
         self.assertEqual(r["tax"]["balance_taxable_income"]["tax"], "0.00")
 
+    def test_charity_limited_to_a_third_of_taxable_income_after_the_donation(self):
+        r = run(facts(income={"business": [{"amount": "2000000"}]}, qualifying_payments={"approved_charity": "75000"}))
+        self.assertEqual(r["qualifying_payments"]["deducted"]["approved_charity"], "50000.00")
+        self.assertEqual(r["taxable_income"]["total"], "150000.00")
+        self.assertTrue(any("Rs. 50000.00" in w and "Rs. 75000.00" in w for w in r["warnings"]))
+
+    def test_charity_limit_counts_government_donations_first(self):
+        r = run(facts(income={"business": [{"amount": "2200000"}]},
+                      qualifying_payments={"approved_charity": "75000", "government_donation": "100000"}))
+        self.assertEqual(r["qualifying_payments"]["deducted"]["approved_charity"], "75000.00")
+        self.assertEqual(r["taxable_income"]["total"], "225000.00")
+
+    def test_charity_limit_helper(self):
+        self.assertEqual(calc_iit.charity_limit(D("200000"), D("0"), D("0")), D("50000"))
+        self.assertEqual(calc_iit.charity_limit(D("100"), D("1000"), D("0")), D("0"))
+        self.assertEqual(calc_iit.charity_limit(D("0"), D("0"), D("300000")), D("100000"))
+
     def test_foreign_income_not_remitted_taxed_at_ordinary_rates_without_cap(self):
         r = run(facts(income={"business": [{"amount": "5000000", "source": "foreign_not_remitted"}]}))
         self.assertEqual(r["taxable_income"]["foreign_remitted"], "0.00")
@@ -352,10 +369,6 @@ class Refusals(unittest.TestCase):
         self.assertRefuses(facts(income={"business": [{"amount": "10"}], "investment_asset_gains": [{"amount": "100"}]},
                                  qualifying_payments={"government_donation": "1000"}),
                            "qualifying_payments_against_investment_asset_gains")
-
-    def test_charity_fraction_limit_when_it_could_bind(self):
-        self.assertRefuses(facts(income={"business": [{"amount": "2000000"}]}, qualifying_payments={"approved_charity": "75000"}),
-                           "qp_approved_charity_fraction_limit")
 
     def test_non_resident_non_citizen(self):
         with self.assertRaises(calc_iit.InputError) as ctx:
