@@ -249,14 +249,145 @@ class RenderTests(unittest.TestCase):
         out = build_index.render_index(manifest(), {}, EMPTY_FORMS, legislation)
         self.assertIn("## Legislation", out)
         self.assertIn("[text](legislation/2021/base.pdf.md)", out)
-        self.assertIn("| Base (Amendment) Act | 2026-01-20 | Base Act, No. 1 of 2021, Other Act, No. 24 of 2017 |", out)
+        self.assertIn("| Base (Amendment) Act | other | 2026-01-20 | Base Act, No. 1 of 2021, Other Act, No. 24 of 2017 |"
+                      "  | metadata pending |", out)
         gone = next(line for line in out.splitlines() if line.startswith("| Missing Act"))
         self.assertIn("download failed", gone)
         self.assertNotIn("legislation/2026/gone.pdf", out)
 
     def test_render_without_legislation_has_empty_section(self):
         out = build_index.render_index(manifest(), {}, EMPTY_FORMS)
-        self.assertTrue(out.rstrip().endswith("| --- | --- | --- | --- | --- | --- |"))
+        self.assertTrue(out.rstrip().endswith("| --- | --- | --- | --- | --- | --- | --- | --- | --- |"))
+
+    def test_render_legislation_orders_acts_and_shows_reviewed_commencement(self):
+        legislation = {"entries": [
+            leg("cons", "consolidated", consolidated_to="2025-03-31", consolidates=["ira"]),
+            leg("amd2", "amendment", certified_date="2025-03-20", amends=["ira"]),
+            leg("ira", "principal", certified_date="2017-10-24"),
+            leg("amd1", "amendment", certified_date="2021-05-13", amends=["ira"], listed=False),
+        ]}
+        metadata = {"2021/amd1.pdf": {**build_index.LEGISLATION_STUB, "commencement": "From 1 April 2021.",
+                                      "reviewed": True, "reviewed_sha256": "sha-amd1"}}
+        out = build_index.render_index(manifest(), {}, EMPTY_FORMS, legislation, metadata)
+        rows = [line.split(" | ")[0] for line in out.splitlines() if line.startswith("| Act ") and not line.startswith("| Act |")]
+        self.assertEqual(rows, ["| Act ira", "| Act amd1", "| Act amd2", "| Act cons"])
+        self.assertIn("| Act amd1 | amendment (no longer listed at source) | 2021-05-13 | Act ira | From 1 April 2021. | "
+                      "reviewed |", out)
+        self.assertIn("| Act amd2 | amendment | 2025-03-20 | Act ira |  | metadata pending |", out)
+        self.assertIn("| Act cons | consolidated | 2025-03-31 | Act ira |", out)
+
+
+def leg(ident, kind, **fields):
+    year = (fields.get("certified_date") or fields.get("consolidated_to") or "2000")[:4]
+    return {"id": ident, "kind": kind, "title": f"Act {ident}", "source_url": f"https://example.test/{ident}.pdf",
+            "local_path": f"{year}/{ident}.pdf", "status": "downloaded", "sha256": f"sha-{ident}", **fields}
+
+
+class LegislationMetadataTests(unittest.TestCase):
+    def test_sync_adds_stubs_for_downloaded_acts_and_keeps_curated(self):
+        legislation = {"entries": [leg("a", "principal", certified_date="2017-10-24"),
+                                   {**leg("b", "amendment"), "status": "failed"}]}
+        curated = {"2017/a.pdf": {"summary": "kept"}, "old.pdf": {"summary": "orphan"}}
+        synced = build_index.sync_legislation_metadata(legislation, curated)
+        self.assertEqual(list(synced), ["2017/a.pdf", "old.pdf"])
+        self.assertEqual(synced["2017/a.pdf"]["summary"], "kept")
+        self.assertIs(synced["2017/a.pdf"]["reviewed"], False)
+
+    def test_validate_rejects_bad_dates_and_reviewed_without_commencement(self):
+        errors = build_index.validate_legislation_metadata({
+            "a.pdf": {"operation_dates": ["01.04.2025"]},
+            "b.pdf": {"operation_dates": [], "reviewed": True},
+            "c.pdf": {"operation_dates": ["2025-04-01"], "reviewed": True, "commencement": "x"},
+        })
+        self.assertEqual(len(errors), 2)
+        self.assertIn("legislation/a.pdf", errors[0])
+        self.assertIn("legislation/b.pdf", errors[1])
+
+    def test_pending_legislation_requires_matching_sha(self):
+        legislation = {"entries": [leg("a", "principal", certified_date="2017-10-24")]}
+        stale = {"2017/a.pdf": {"reviewed": True, "reviewed_sha256": "other"}}
+        current = {"2017/a.pdf": {"reviewed": True, "reviewed_sha256": "sha-a"}}
+        self.assertEqual(len(build_index.pending_legislation(legislation, stale)), 1)
+        self.assertEqual(build_index.pending_legislation(legislation, current), [])
+
+
+PRINCIPAL_SIDECAR = """---
+source: 2017/ira.pdf
+---
+
+## Page 1
+
+                    ARRANGEMENT OF SECTIONS
+  1.     Short title and the effective date of the Act.          1
+  2.     Charging provision.                                     1
+ 90.     Payment of tax by quarterly instalment.                 2
+ 91.     Statement of estimated tax payable and other             3
+         particulars.
+
+## Page 2
+
+  1. This Act may be cited as the Inland Revenue Act,      Short title
+  2. (1) Income tax shall be payable for each year of      Charging
+
+## Page 3
+
+2  Inland Revenue Act, No. 24 of 2017
+  90. (1) A person who is an "instalment payer" shall pay  Payment of tax
+
+## Page 4
+
+   91 (1) Every person who is an instalment payer for a    Statement of
+
+## Page 5
+
+                     FIRST SCHEDULE                   (Section 2)
+"""
+
+AMENDMENT_SIDECAR = """---
+source: 2025/amd.pdf
+---
+
+## Page 1
+
+  2. Section 90 of the Inland Revenue Act, No. 24 of 2017   Amendment of
+(hereinafter referred to as the "principal enactment") is hereby amended
+
+## Page 2
+
+  3. The following new section is hereby inserted immediately after section 91 of the principal enactment,
+and shall have effect as section 91A of that enactment: -
+  4. The First Schedule to the principal
+enactment is hereby amended
+"""
+
+
+class SectionsTests(unittest.TestCase):
+    def write(self, root, relative, text):
+        path = root / "legislation" / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"%PDF")
+        path.with_name(path.name + ".md").write_text(text, encoding="utf-8")
+
+    def test_render_sections_maps_principal_and_amending_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write(root, "2017/ira.pdf", PRINCIPAL_SIDECAR)
+            self.write(root, "2025/amd.pdf", AMENDMENT_SIDECAR)
+            legislation = {"entries": [
+                {**leg("ira", "principal", certified_date="2017-10-24"), "act_no": "24 of 2017"},
+                {**leg("amd", "amendment", certified_date="2025-03-20", amends=["ira"]), "act_no": "2 of 2025"},
+            ]}
+            out = build_index.render_sections(legislation, root)
+        self.assertIn("| Provision | Title | Act No. 24/2017 | No. 2/2025 |", out)
+        self.assertIn("| s. 90 | Payment of tax by quarterly instalment. | [3](2017/ira.pdf#page=3) | "
+                      "[1](2025/amd.pdf#page=1) |", out)
+        self.assertIn("| s. 91 | Statement of estimated tax payable and other particulars. | [4](2017/ira.pdf#page=4) |"
+                      " [2](2025/amd.pdf#page=2) |", out)
+        self.assertIn("| s. 91A |  |  | [2](2025/amd.pdf#page=2) |", out)
+        self.assertIn("| First Schedule |  | [5](2017/ira.pdf#page=5) | [2](2025/amd.pdf#page=2) |", out)
+
+    def test_render_sections_without_principal_is_none(self):
+        self.assertIsNone(build_index.render_sections({"entries": [leg("a", "other")]}, Path(".")))
 
 
 class MainTests(unittest.TestCase):
@@ -320,6 +451,11 @@ class MainTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(build_index.main(["--data-root", str(root)]), 0)
             self.assertIn("[pdf](legislation/2026/a.pdf)", (root / "INDEX.md").read_text(encoding="utf-8"))
+            self.assertIn("2026/a.pdf", json.loads((root / "legislation" / "metadata.json").read_text()))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(build_index.main(["--data-root", str(root), "--pending"]), 0)
+            self.assertIn("`legislation/2026/a.pdf`", out.getvalue())
+            self.assertEqual(build_index.main(["--data-root", str(root), "--check"]), 0)
 
 
 if __name__ == "__main__":
