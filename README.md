@@ -45,10 +45,13 @@ a historical rule remains in force.
 - 2026/2027 individual return forms: not yet published on the official forms page;
   the directory is deliberately marked pending rather than populated with prior-year
   forms.
-- Legislation: Colombo Port City Economic Commission Act, No. 11 of 2021 and its
-  (Amendment) Act, No. 1 of 2026 (from parliament.lk), and the Inland Revenue
-  (Amendment) Act, No. 11 of 2026 (from ird.gov.lk). The principal Inland Revenue
-  Act, No. 24 of 2017 and its earlier amendments are not yet in the corpus.
+- Legislation: the Inland Revenue Act, No. 24 of 2017, all six amending Acts the IRD
+  Acts page lists (No. 10 of 2021, 45 of 2022, 4 and 14 of 2023, 2 of 2025, 11 of
+  2026), IRD's consolidated text to 31 March 2025, and the Colombo Port City Economic
+  Commission Act, No. 11 of 2021 with its (Amendment) Act, No. 1 of 2026.
+  `data/ird/legislation/SECTIONS.md` maps each section and schedule to its pages in
+  the Act, the consolidated text, and every amending Act. The Act governs; circulars
+  explain it.
 
 ## Refreshing collections
 
@@ -62,9 +65,11 @@ python3 scripts/download_legislation.py
 python3 scripts/download_legislation.py --verify
 ```
 
-The legislation collection is a fixed list in `scripts/download_legislation.py`;
-add an Act there (official source only) and re-run. Existing files that still match
-the manifest are not fetched again.
+The legislation downloader reads the Inland Revenue Act and its amending Acts from
+the IRD Acts page, so a newly listed amendment arrives with the weekly refresh; Acts
+IRD does not list (Port City) are a fixed list of Parliament URLs in
+`scripts/download_legislation.py`. Existing files that still match the manifest are
+not fetched again, and an Act IRD stops listing stays with `listed: false`.
 
 A GitHub Actions workflow (`.github/workflows/refresh-ird.yml`) runs this refresh
 weekly. When IRD publishes new or changed documents it opens a pull request from
@@ -82,9 +87,11 @@ beside it: `X.pdf` -> `X.pdf.md`, with source metadata in front matter and one
 remain the evidence, and OCR can misread digits.
 
 - `data/ird/circulars/metadata.json` holds curated per-circular years, topics, and
-  revision links. An entry counts as reviewed when `reviewed` is `true` and
+  revision links; `data/ird/legislation/metadata.json` holds each Act's summary and
+  commencement (date of operation) notes. An entry counts as reviewed when `reviewed` is `true` and
   `reviewed_sha256` equals the manifest `sha256` of the PDF that was checked.
-- `data/ird/INDEX.md` is generated from the manifests and metadata; do not edit it.
+- `data/ird/INDEX.md` and `data/ird/legislation/SECTIONS.md` are generated from the
+  manifests, metadata, and sidecars; do not edit them.
 
 ```sh
 python3 scripts/extract_text.py   # write/refresh sidecars (--check verifies coverage)
