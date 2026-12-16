@@ -39,10 +39,13 @@
   record `self_declaration: true` on that interest. The calculator warns when the year shows
   taxable income: a false or misleading declaration carries a penalty of up to Rs. 200,000
   [Inland_Revenue_Amendment_Act_No_11_of_2026 p.33 "of subsection (3) of section 84, with false or misleading"].
-- No return is required when the tax relates only to employment income with APIT deducted
+- No return is required when the tax relates only to employment income with APIT deducted,
+  no tax is payable on assessment
+  [Inland_Revenue_Amendment_Act_No_45_of_2022 p.14 "no tax shall be payable under paragraph (b) or (c) of subsection (2)"]
   and interest is not more than Rs. 5,000 for the year
   [Inland_Revenue_Amendment_Act_No_11_of_2026 p.19 "five thousand rupees."]; the calculator notes
-  it. A refund is still claimed only through a return.
+  it only when the balance payable is nil. When a balance is payable it says the exemption should
+  not be relied on: file and pay by the due dates. A refund is still claimed only through a return.
 - Arrears of salary for an earlier year from the same employment earn a tax credit
   [Inland_Revenue_Amendment_Act_No_11_of_2026 p.21 "A=B–C"]; record `salary_arrears` on that
   employment. The calculator refuses: the credit needs the earlier years' tax, so escalate.
