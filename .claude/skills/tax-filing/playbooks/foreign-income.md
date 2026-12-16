@@ -1,0 +1,35 @@
+# Adding foreign income (Y/A 2025/2026)
+
+Cross-border treatment is a matter AGENTS.md sends to a qualified Sri Lankan tax
+professional or IRD; the draft carries that warning.
+
+## Schedules and cages
+
+- A resident declares worldwide income [Asmt_IIT_004_2025_2026_E p.3 "wherever the source arises"],
+  each in its own schedule (Cage 104, Cage 203, Cage 303 or Cage 402).
+- Foreign-source income remitted through a licensed bank in foreign currency is taxable from
+  1 April 2025 [Asmt_IIT_004_2025_2026_E p.10 "Sri Lanka through a licenses bank in foreign currency is liable to"]
+  at progressive rates capped at 15%
+  [Asmt_IIT_004_2025_2026_E p.23 "The tax applicable to such income is subject to a maximum"]:
+  Cage 809B.1 and Cage 809B.3.
+- Schedule 4 summary: gain or profit by category in Cage 405.e, remitted amounts in
+  Cage 406.e, carried to Cage 210A [Asmt_IIT_004_2025_2026_E p.15 "Enter amount in 406 e into cage 210A of the return"].
+- Foreign tax credit in Cage 901, limited to the Sri Lankan tax on that income
+  [Asmt_IIT_004_2025_2026_E p.24 "The credit claimed cannot exceed the amount of Sri Lankan"].
+
+## Collect
+
+- Foreign tax certificates or assessments [Asmt_IIT_004_2025_2026_E p.24 "Taxpayers should retain supporting documents, such as foreign tax certificates"].
+- Bank inward-remittance advices or foreign currency account statements for each remittance.
+- For foreign employment, the APIT deducted under Tax Table 8
+  [Asmt_IIT_004_2025_2026_E p.49 "APIT on foreign employment income is deductible as per Tax Table"].
+
+## Mistakes the guide warns about
+
+- Setting an excess foreign tax credit against other tax or expecting a refund
+  [Asmt_IIT_004_2025_2026_E p.41 "It cannot be set off against any"],
+  [Asmt_IIT_004_2025_2026_E p.24 "Any excess foreign tax paid cannot be refunded or carried"].
+- Claiming VAT or other indirect taxes as foreign tax
+  [Asmt_IIT_004_2025_2026_E p.24 "indirect taxes such as VAT or similar levies do not qualify."].
+- Income not remitted through a bank is still taxable for a resident, at the ordinary rates
+  without the 15% cap; the calculator refuses a foreign tax credit on it.
