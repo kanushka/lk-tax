@@ -40,11 +40,14 @@ a historical rule remains in force.
 ## Current coverage
 
 - Circulars: 69 official IRD circulars from 2008–2026 (latest: SEC/2026/E/07).
-- Individual forms: complete 2025/2026 return pack plus estimated-tax and APIT/T.10
-  material available on the IRD forms page at collection time.
+- Individual forms: return packs for Y/A 2021/2022 to 2025/2026, estimated-tax forms,
+  APIT/T.10 certificates from 2019/2020, and year-independent individual forms
+  (registration, APIT/WHT declarations, refunds, clearances, appeals) plus the IRD tax
+  calendar, all discovered from the official Forms and Tax Calendar pages. See
+  [data/ird/forms/README.md](data/ird/forms/README.md).
 - 2026/2027 individual return forms: not yet published on the official forms page;
-  the directory is deliberately marked pending rather than populated with prior-year
-  forms.
+  the directory holds only the 2026/2027 instalment declarations and a pending marker
+  that the collector replaces when IRD lists the return pack.
 - Legislation: the Inland Revenue Act, No. 24 of 2017, all six amending Acts the IRD
   Acts page lists (No. 10 of 2021, 45 of 2022, 4 and 14 of 2023, 2 of 2025, 11 of
   2026), IRD's consolidated text to 31 March 2025, and the Colombo Port City Economic
@@ -61,6 +64,7 @@ Run from the repository root:
 python3 scripts/download_ird_circulars.py
 python3 scripts/download_ird_circulars.py --verify
 python3 scripts/download_ird_individual_forms.py
+python3 scripts/download_ird_individual_forms.py --verify
 python3 scripts/download_legislation.py
 python3 scripts/download_legislation.py --verify
 ```
@@ -78,6 +82,9 @@ weekly. When IRD publishes new or changed documents it opens a pull request from
 
 After a refresh, inspect each manifest for failed downloads and update the source
 inventory if IRD changed the page structure or published a new assessment-year pack.
+The forms collector fails rather than writing an empty manifest when the Forms page no
+longer parses, keeps forms that leave the page (flagged `missing_since_utc`), and keeps
+the previous copy of a form whose bytes change under `superseded/`.
 
 ## Text sidecars and index
 
