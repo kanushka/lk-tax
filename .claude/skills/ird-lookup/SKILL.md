@@ -37,8 +37,9 @@ preparing their return is `tax-filing`'s.
 5. For every rate, threshold, date, or formula used in the answer, open that page of
    the PDF and confirm it. OCR misreads digits.
 6. Cite the PDF path, page number, and the source URL from the index; cite an Act by
-   section number, and name the amending Act that last changed it. Never cite a
-   sidecar as evidence.
+   section number, and name the amending Act that last changed it. Every page reference
+   names its file (`Asmt_IIT_004_2025_2026_E.pdf p.35`, not "the guide, p.35"), so each
+   citation can be checked on its own. Never cite a sidecar as evidence.
 7. If the index and sidecars do not cover the question, say the corpus lacks it. Do
    not fall back to memory.
 
