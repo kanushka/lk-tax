@@ -47,19 +47,24 @@ def iter_documents(data_root: Path) -> Iterator[Document]:
     forms_manifest = forms_dir / "manifest.json"
     if forms_manifest.exists():
         for entry in _load(forms_manifest).get("entries", []):
-            year = entry["assessment_year"]
+            year = entry.get("assessment_year")
+            directory = entry.get("directory") or year
             for item in entry.get("documents", []):
-                if item.get("status") != "downloaded":
-                    continue
-                yield Document(
-                    collection="forms",
-                    local_path=item["local_path"],
-                    pdf_path=forms_dir / year / item["local_path"],
-                    sha256=item["sha256"],
-                    source_url=item["url"],
-                    title=item.get("title", ""),
-                    assessment_year=year,
-                )
+                versions = [item] if item.get("status") == "downloaded" else []
+                versions += [
+                    {**old, "title": f"{item.get('title', '')} (superseded {old['superseded_at_utc'][:10]})"}
+                    for old in item.get("superseded", [])
+                ]
+                for version in versions:
+                    yield Document(
+                        collection="forms",
+                        local_path=version["local_path"],
+                        pdf_path=forms_dir / directory / version["local_path"],
+                        sha256=version["sha256"],
+                        source_url=item["url"],
+                        title=version.get("title", ""),
+                        assessment_year=year,
+                    )
 
     legislation_dir = data_root / "legislation"
     legislation_manifest = legislation_dir / "manifest.json"

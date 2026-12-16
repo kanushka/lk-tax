@@ -221,29 +221,77 @@ def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict
             _status(item, metadata, entry.get("sha256")),
         ]
         lines.append("| " + " | ".join([*(_cell(c) for c in row), text, pdf, source]) + " |")
-    lines += [
-        "",
-        "## Individual forms",
-        "",
-        "| Year | Document | Text | PDF | Source |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for year_entry in forms.get("entries", []):
-        year = year_entry["assessment_year"]
-        documents = year_entry.get("documents", [])
-        if not documents:
-            lines.append(f"| {_cell(year)} | not published on source page |  |  |  |")
-            continue
-        for doc in documents:
-            relative = f"forms/individual/{year}/{doc['local_path']}"
-            text, pdf, source = _doc_links(relative, doc["url"])
-            lines.append(f"| {_cell(year)} | {_cell(doc.get('title', ''))} | {text} | {pdf} | {source} |")
+    lines += _forms_section(forms)
     lines += _legislation_section(legislation or {"entries": []})
     orphans = [p for p in metadata if p not in manifest_paths]
     if orphans:
         lines += ["", "## Orphaned metadata", "", "Metadata entries with no matching manifest document:", ""]
         lines += [f"- `{p}`" for p in orphans]
     return "\n".join(lines) + "\n"
+
+
+FORM_YEAR_STATUS = {
+    "return_pack_not_published": "Return of income pack not published on source page yet; do not substitute "
+                                 "an earlier year's return.",
+    "return_pack_delisted": "Return of income pack no longer listed on the source page; the copies below are kept "
+                            "as evidence.",
+    "no_return_pack_listed": "No return of income pack listed on the source page for this year.",
+}
+
+
+def _form_status(doc: dict) -> str:
+    if doc.get("status") != "downloaded":
+        return f"download {doc.get('status', 'pending')}"
+    if doc.get("missing_since_utc"):
+        return f"missing from source since {doc['missing_since_utc'][:10]}"
+    if doc.get("source") == "url_pattern":
+        return "served by IRD, not linked on page"
+    return "listed"
+
+
+def _form_rows(directory: str, doc: dict) -> list[str]:
+    rows = []
+    if doc.get("status") == "downloaded":
+        text, pdf, source = _doc_links(f"forms/individual/{directory}/{doc['local_path']}", doc["url"])
+    else:
+        text, pdf, source = "", "", _link("source", doc["url"])
+    cells = [doc.get("purpose", ""), doc.get("title", ""), _form_status(doc)]
+    rows.append("| " + " | ".join([*(_cell(c) for c in cells), text, pdf, source]) + " |")
+    for old in doc.get("superseded", []):
+        text, pdf, _ = _doc_links(f"forms/individual/{directory}/{old['local_path']}", doc["url"])
+        cells = [doc.get("purpose", ""), doc.get("title", ""), f"superseded {old['superseded_at_utc'][:10]}"]
+        rows.append("| " + " | ".join([*(_cell(c) for c in cells), text, pdf, source]) + " |")
+    return rows
+
+
+def _forms_section(forms: dict) -> list[str]:
+    lines = [
+        "",
+        "## Individual forms",
+        "",
+        "Pick the assessment year first and use only that year's forms. Year-independent forms "
+        "(registration, declarations, refunds, clearances, tax calendar) follow the year tables. "
+        "\"Missing from source\" means IRD no longer lists the document; the copy is kept as evidence.",
+    ]
+    header = ["", "| Purpose | Document | Status | Text | PDF | Source |", "| --- | --- | --- | --- | --- | --- |"]
+    for entry in forms.get("entries", []):
+        year = entry.get("assessment_year")
+        directory = entry.get("directory") or year
+        lines += ["", f"### Y/A {year.replace('-', '/')}" if year else "### Year-independent forms"]
+        status = FORM_YEAR_STATUS.get(entry.get("status", ""))
+        documents = entry.get("documents", [])
+        if status or not documents:
+            lines += ["", status or "Return of income pack not published on source page."]
+        if not documents and not entry.get("unavailable"):
+            continue
+        lines += header
+        ordered = sorted(documents, key=lambda d: (not d["local_path"].startswith("return-pack/"), d["local_path"]))
+        for doc in ordered:
+            lines += _form_rows(directory, doc)
+        for gap in entry.get("unavailable", []):
+            kind = gap.get("kind", "").replace("_", " ")
+            lines.append(f"| {_cell(kind)} | not served by ird.gov.lk at the URLs tried |  |  |  |  |")
+    return lines
 
 
 def _legislation_section(legislation: dict) -> list[str]:
