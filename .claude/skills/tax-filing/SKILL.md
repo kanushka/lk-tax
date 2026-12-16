@@ -45,7 +45,10 @@ source goes to `ird-lookup`.
 3. **Facts.** Write `private/<YYYY-YYYY>/facts.json` (git-ignored). Labels stay generic
    ("primary employer", "fixed deposit 1"); names, TINs, account numbers and addresses stay
    out (`tax-advisor`, Sensitive data). Read the facts back as a short list and get the
-   taxpayer's yes.
+   taxpayer's yes. When the facts came from the intake questions, end that reply with the
+   list and wait for the yes before step 4; correct the facts and read them back again if
+   they change anything. Only when the taxpayer gave every topic in their own request and
+   asked for the draft may you draft at once, with the facts list at the top to confirm.
 4. **Draft.** Run `python3 scripts/draft_return.py private/<YYYY-YYYY>/facts.json` and act
    on the exit code:
    - 0: read `private/<YYYY-YYYY>/draft.md` and `draft.json`.
