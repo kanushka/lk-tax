@@ -262,13 +262,18 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         rules.get("assessable_income_scope_non_resident", "non-resident: Sri Lankan-source income only")
         if not facts.citizen:
             rules.get("non_resident_non_citizen", "non-resident who is not a citizen")
+            raise InputError("non-resident who is not a citizen: which payments were final withholding payments "
+                             "(s.88(1A)(b)) depends on facts the calculator does not take; not implemented")
     else:
         rules.get("assessable_income_scope_resident", "resident: worldwide income")
 
     for it in facts.items:
         if resident and it.source == "foreign_not_remitted":
-            rules.get("foreign_income_not_remitted", f"{it.label}: foreign income not remitted through a licensed bank")
-            raise InputError(f"{it.label}: foreign income not remitted is not implemented")
+            treatment = rules.get("foreign_income_not_remitted", f"{it.label}: foreign income not remitted through a licensed bank")
+            if not treatment["assessable"] or treatment["rate_cap"] is not None:
+                raise InputError(f"{it.label}: foreign income not remitted with treatment {treatment!r} is not implemented")
+            if it.foreign_tax_paid > 0:
+                raise InputError(f"{it.label}: foreign tax credit on foreign income not remitted is not implemented")
         if it.type == "special_rate_business":
             rules.get("special_rate_betting_liquor_tobacco", f"{it.label}: special-rate business income")
             rules.get("special_rate_relief_allocation", f"{it.label}: relief allocation with special-rate income")
@@ -281,8 +286,13 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
 
     ordinary = [i for i in in_scope if i.type in ORDINARY_TYPES]
     foreign_items = [i for i in ordinary if i.source == "foreign_remitted"]
+    unremitted_items = [i for i in ordinary if i.source == "foreign_not_remitted"]
+    if unremitted_items:
+        notes.append("Foreign income not remitted through a bank in foreign currency is taxed with local income at the "
+                     "ordinary rates, without the 15% cap.")
     if foreign_items:
         rules.get("foreign_income_remitted_taxable", "remitted foreign-source income is assessable")
+    if foreign_items or unremitted_items:
         warnings.append("Foreign-source income: cross-border treatment (remittance through a licensed bank in foreign currency, foreign tax credit) is a matter AGENTS.md sends to a qualified Sri Lankan tax professional or IRD.")
     gains_items = [i for i in in_scope if i.type == "investment_asset_gains"]
     terminal_items = [i for i in in_scope if i.type == "terminal_benefits"]
@@ -313,7 +323,7 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             return it.amount * nr_interest_credit_share
         return it.amount
 
-    local_ord = sum((assessable(i) for i in ordinary if i.source == "local"), ZERO)
+    local_ord = sum((assessable(i) for i in ordinary if i.source != "foreign_remitted"), ZERO)
     foreign_ord = sum((assessable(i) for i in foreign_items), ZERO)
     gains = sum((i.amount for i in gains_items), ZERO)
     terminal = sum((i.amount for i in terminal_items), ZERO)
@@ -363,6 +373,7 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     unused_reliefs = reliefs_claimed - reliefs_used
     if unused_reliefs > 0 and terminal > 0:
         rules.get("terminal_benefits_relief_interaction", "reliefs exceeding other income where terminal benefits exist")
+        notes.append("Reliefs exceeding other income are not set against terminal benefits taxed at the concessionary rates.")
     qp_ordered = [("samurdhi_shop", qp_samurdhi), ("approved_charity", qp_charity), ("government_donation", qp_gov)]
     room = capacity - reliefs_used
     qp_used: dict[str, Decimal] = {}
@@ -371,9 +382,11 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         qp_used[name] = used
         room -= used
     qp_unused = {name: amount - qp_used[name] for name, amount in qp_ordered}
-    if any(qp_unused.values()) and (gains > 0 or terminal > 0):
+    if any(qp_unused.values()) and terminal > 0:
+        rules.get("terminal_benefits_relief_interaction", "qualifying payments exceeding other income where terminal benefits exist")
+    if any(qp_unused.values()) and gains > 0:
         rules.get("qualifying_payments_against_investment_asset_gains",
-                  "qualifying payments exceeding ordinary income where gains or terminal benefits exist")
+                  "qualifying payments exceeding ordinary income where gains exist")
     if qp_used["approved_charity"] > 0:
         taxable_after = capacity - reliefs_used - sum(qp_used.values(), ZERO) + gains + terminal
         d = qp_used["approved_charity"]
@@ -402,7 +415,12 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     if terminal > 0:
         terminal_rows = band_tax(ZERO, terminal, rules.get("terminal_benefits_concessionary_bands", "terminal benefits"))
         warnings.append("Terminal benefits: the calculator taxes the whole amount at the concessionary rates of Annexure 6; check that each benefit is in Annexure 5 (others go in employment income).")
-    gains_tax = gains * rules.dec("investment_asset_gain_rate", "tax on investment-asset gains") if gains > 0 else ZERO
+    gains_tax = ZERO
+    if gains > 0:
+        gain_rate = rules.get("investment_asset_gain_rate", "tax on investment-asset gains")
+        if isinstance(gain_rate, list):
+            raise InputError("investment-asset gains in a year with more than one rate need realisation dates; not implemented")
+        gains_tax = gains * Decimal(gain_rate)
     final_wht_unpaid = ZERO
     final_detail = []
     for it in final_items:
@@ -477,8 +495,9 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             caps = rules.get("senior_citizen_quarterly_ait_refund", "senior citizen quarterly AIT refund")
             notes.append(f"Senior citizen with no tax payable: AIT on interest may be claimed quarterly (up to Rs. {caps['max_per_quarter']} a quarter, Rs. {caps['max_per_year']} a year) under SEC/2023/E/06; otherwise through the return.")
 
-    instalments = next_year_instalments(facts, rules, rules_dir, validate_rules, tax_balance,
-                                        gains > 0 or terminal > 0 or final_wht_unpaid > 0, out)
+    special = {"investment_asset_gains": gains_tax, "terminal_benefits": tax_terminal,
+               "final_wht_not_subject_to_withholding": final_wht_unpaid}
+    instalments = next_year_instalments(facts, rules, rules_dir, validate_rules, tax_balance, special, out)
 
     result = {
         "assessment_year": facts.assessment_year,
@@ -564,7 +583,7 @@ def next_year_label(year: str) -> str:
 
 
 def next_year_instalments(facts: Facts, rules: Rules, rules_dir: Path, validate: bool,
-                          tax_balance: Decimal, special_components: bool, out: Out) -> dict:
+                          tax_balance: Decimal, special: dict[str, Decimal], out: Out) -> dict:
     label = next_year_label(facts.assessment_year)
     result: dict = {"assessment_year": label, "status": "not_computed"}
     try:
@@ -575,15 +594,18 @@ def next_year_instalments(facts: Facts, rules: Rules, rules_dir: Path, validate:
     try:
         method = nxt.get("instalment_method", "quarterly instalments from the preceding year's tax")
         dates = nxt.get("instalment_due_dates", "instalment due dates")
-        if special_components:
-            nxt.get("instalment_a_special_components", "A when the preceding year had gains, terminal benefits or unpaid final WHT")
+        included = {}
+        if any(special.values()):
+            included = nxt.get("instalment_a_special_components",
+                               "A when the preceding year had gains, terminal benefits or unpaid final WHT")
     except RuleUnconfirmed as exc:
         result.update({"reason": str(exc), "rule": exc.rule_id, "note": exc.note, "trace": list(nxt.trace.values())})
         return result
     if method["A"] != "preceding_year_gross_tax_on_taxable_income":
         result["reason"] = f"instalment method {method['A']!r} is not implemented"
         return result
-    a_gross = tax_balance
+    a_includes = {k: v for k, v in special.items() if v > 0 and included.get(k)}
+    a_gross = tax_balance + sum(a_includes.values(), ZERO)
     ftc = facts.next_year["expected_foreign_tax_credit"] if method.get("foreign_tax_credit_reduces_A") else ZERO
     apit = facts.next_year["expected_apit"] if method.get("expected_apit_reduces_A") else ZERO
     a_net = max(ZERO, a_gross - ftc - apit)
@@ -595,7 +617,8 @@ def next_year_instalments(facts: Facts, rules: Rules, rules_dir: Path, validate:
         result["assumption"] = "No next_year estimates given: expected APIT, AIT/WHT and foreign tax credit treated as zero."
     result.update({
         "status": "computed", "method": "standard basis (Method 1)",
-        "A_gross_tax": out.m(a_gross), "less_expected_foreign_tax_credit": out.m(ftc),
+        "A_gross_tax": out.m(a_gross), "A_includes": {k: out.m(v) for k, v in a_includes.items()},
+        "less_expected_foreign_tax_credit": out.m(ftc),
         "less_expected_apit": out.m(apit), "A": out.m(a_net),
         "expected_ait_wht_in_C": out.m(facts.next_year["expected_ait_wht"]),
         "instalments": rows,

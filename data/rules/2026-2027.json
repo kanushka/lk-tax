@@ -24,7 +24,8 @@
       "status": "unconfirmed",
       "description": "Precision of return amounts.",
       "value": null,
-      "note": "The 2026/2027 return pack is not yet published (data/ird/forms/individual/2026-2027 is a pending marker). Refresh the forms collection."
+      "note": "The Act sets no precision for return amounts; the 2025/2026 figure comes from the return form (Rs. Cents). The 2026/2027 return pack is not yet published (data/ird/forms/individual/2026-2027 is a pending marker). Refresh the forms collection.",
+      "citations": []
     },
     "personal_relief": {
       "status": "confirmed",
@@ -44,26 +45,113 @@
           "sha256": "48374b91068e1784b7c739cc00fa8702aee30e6eeef6145db6bdf7c05006c6a0",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_01_E.pdf",
           "quote": "who have no taxable income for the year of assessment commencing on April 1, 2026"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 8,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "Rs. 1,800,000, for each year of assessment commencing on or after April 1, 2025"
         }
       ]
     },
     "progressive_slabs": {
-      "status": "unconfirmed",
+      "status": "confirmed",
       "description": "Standard progressive rates on taxable income.",
-      "value": null,
-      "note": "No 2026/2027 rate table is in the corpus: the 2026/2027 return guide is unpublished and the First Schedule of the principal Act is not yet in the corpus. SEC/2026/E/06 applies 2025/2026 rates to 2025/2026 income only. The Act (crew 1) or the 2026/2027 return guide would settle it."
+      "value": [
+        {
+          "width": "1000000",
+          "rate": "0.06"
+        },
+        {
+          "width": "500000",
+          "rate": "0.18"
+        },
+        {
+          "width": "500000",
+          "rate": "0.24"
+        },
+        {
+          "width": "500000",
+          "rate": "0.30"
+        },
+        {
+          "width": null,
+          "rate": "0.36"
+        }
+      ],
+      "note": "First Schedule para 1(1D), inserted by Act No. 2 of 2025, applies to each year of assessment commencing from 1 April 2025; Act No. 11 of 2026 does not amend it.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 4,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "individual for a year of assessment commencing from April 1, 2025 shall be taxed"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 5,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "Rs. 2,500,000 36% of the amount"
+        }
+      ]
     },
     "foreign_remitted_income_rate_cap": {
-      "status": "unconfirmed",
+      "status": "confirmed",
       "description": "Rate cap on remitted foreign-source income.",
-      "value": null,
-      "note": "Not stated for 2026/2027 in the corpus. The First Schedule of the Act (crew 1) or the 2026/2027 return guide would settle it."
+      "value": "0.15",
+      "note": "First Schedule para 1(6) (Act No. 2 of 2025) applies with effect from 1 April 2025 with no end date; Act No. 11 of 2026 does not amend it.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 5,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "taxed at the maximum rate of 15% with effect from April 1, 2025"
+        }
+      ]
     },
     "investment_asset_gain_rate": {
-      "status": "unconfirmed",
+      "status": "confirmed",
       "description": "Rate on gains from the realisation of investment assets.",
-      "value": null,
-      "note": "Inland Revenue (Amendment) Act, No. 11 of 2026, s.36 (p.39) changes item (a) of paragraph 1(2) of the First Schedule from 10% to 15% from the date the Act came into operation (certified 3 June 2026), so 2026/2027 may need two rates by date. Whether paragraph 1 is the resident-individual paragraph needs the principal Act's First Schedule (crew 1)."
+      "value": [
+        {
+          "from": "2026-04-01",
+          "to": "2026-06-02",
+          "rate": "0.10"
+        },
+        {
+          "from": "2026-06-03",
+          "to": "2027-03-31",
+          "rate": "0.15"
+        }
+      ],
+      "note": "Act No. 11 of 2026 s.36(1) sets 10% before and 15% from the date that Act came into operation under s.1(2), the date the Bill became an Act (certified 3 June 2026); s.36 is not in the s.1(3) table of other dates. The Act does not say which event fixes the date; the realisation date is assumed (the capital gains tax return is due by realisation month, s.93(3)).",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 39,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "15%, with effect from the"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 3,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "[Certified on 03rd of June, 2026]"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 3,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "come into operation on the date on which the Bill becomes"
+        }
+      ]
     },
     "wht_interest_resident": {
       "status": "confirmed",
@@ -86,6 +174,13 @@
           "sha256": "48374b91068e1784b7c739cc00fa8702aee30e6eeef6145db6bdf7c05006c6a0",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_01_E.pdf",
           "quote": "withholding tax (WHT) at the rate of 10%"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 7,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "with effect from April 1, 2025 – 10%"
         }
       ]
     },
@@ -103,6 +198,20 @@
           "sha256": "5065b01b878dbe24de029c1f5eacbd01068a8b76b48598b58ffbfd3fd34ce34b",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_04_E.PDF",
           "quote": "person (if aggregate amount exceeds Rs. 100,000 per calendar month) payment"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 26,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "month – 10% on full amount"
+        },
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 12,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "exceeds or is equal to"
         }
       ]
     },
@@ -120,16 +229,39 @@
           "sha256": "5065b01b878dbe24de029c1f5eacbd01068a8b76b48598b58ffbfd3fd34ce34b",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_04_E.PDF",
           "quote": "Service fee payments to a resident individual who is not an employee"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 12,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "tax at the rate of 5% of the payment, where such"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 12,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "apply to a service payment which does not exceed Rs.100,000 per month"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 14,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "academic, auditor, modeller"
         }
-      ]
+      ],
+      "note": "Act No. 11 of 2026 s.13 widens the list of independent service providers in section 85(1C)(c) from the date that Act came into operation (3 June 2026); the rate and threshold are unchanged."
     },
     "wht_dividend": {
       "status": "confirmed",
       "description": "WHT on dividends.",
       "value": {
-        "rate": "0.15"
+        "rate": "0.15",
+        "final": true
       },
-      "note": "SEC/2026/E/04 gives the rate but does not restate whether it is final.",
+      "note": "Final under section 88(1A)(aa) (Act No. 45 of 2022), not amended by Act No. 11 of 2026.",
       "citations": [
         {
           "document": "data/ird/circulars/2026/SEC_2026_E_04_E.PDF",
@@ -137,6 +269,20 @@
           "sha256": "5065b01b878dbe24de029c1f5eacbd01068a8b76b48598b58ffbfd3fd34ce34b",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_04_E.PDF",
           "quote": "Dividend ; 15%"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 26,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "dividend paid-15%"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 13,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "on or after January 1, 2023, dividends paid by a resident company"
         }
       ]
     },
@@ -163,6 +309,13 @@
           "sha256": "4889d4b3647ef0d0d397e1669edd8db7c17611f27ea75087d7e73e2c5b98de23",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2026_E_06_ReRiv_E.pdf",
           "quote": "4th Instalment: On or before May 15th of the next succeeding Year of Assessment"
+        },
+        {
+          "document": "data/ird/legislation/2021/Inland_Revenue_Amendment_Act_No_10_of_2021.pdf",
+          "page": 21,
+          "sha256": "47d16ccba8e0c17df9164828cddf28541500edd469b5d2a02bc864c8d1d05cc0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._10_2021_E.pdf",
+          "quote": "fifteenth day respectively of August, November and February in that year of assessment"
         }
       ]
     },
@@ -221,16 +374,59 @@
       ]
     },
     "instalment_a_special_components": {
-      "status": "unconfirmed",
+      "status": "confirmed",
       "description": "Whether 'A' includes tax on investment-asset gains, concessionary terminal-benefit tax and unpaid final WHT of the preceding year.",
-      "value": null,
-      "note": "SEC/2026/E/06 (p.2) defines A as the tax on taxable income under section 2(1)(a) before credits; its examples have no such items, and section 2 of the principal Act is not in the corpus (crew 1). The 2025/2026 SET guide (p.8) excluded investment-asset gains under the old method."
+      "value": {
+        "investment_asset_gains": false,
+        "terminal_benefits": true,
+        "final_wht_not_subject_to_withholding": true
+      },
+      "note": "A is the preceding year's tax on taxable income under section 2(1)(a) (s.90(3) as amended by Act No. 11 of 2026). Gains on investment assets are left out by the proviso to s.90(1) (Act No. 45 of 2022 s.20). Terminal benefits taxed at the concessionary rates are part of taxable income (First Schedule para 1(2)), so their tax is in A. Tax on a final withholding payment that was not subject to withholding is treated as a section 2(1)(a) liability for instalments (s.88(3)).",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 13,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "gains derived or expected to be derived from the realisation of an investment"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 16,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "payable by the instalment payer with respect to the taxable"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 212,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "taxable income includes gains from the realisation of investment assets or the types of income"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 96,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "the liability shall be treated as a liability under paragraph (a) of subsection (1)"
+        }
+      ]
     },
     "return_due_date": {
-      "status": "unconfirmed",
+      "status": "confirmed",
       "description": "Due date for filing the 2026/2027 return.",
-      "value": null,
-      "note": "The 2026/2027 return pack is not yet published. Refresh the forms collection (crew 2)."
+      "value": "2027-11-30",
+      "note": "Section 93(1): not later than eight months after the end of the year of assessment (31 March 2027); not amended by Act No. 11 of 2026. Confirm against the 2026/2027 return pack when IRD publishes it.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 101,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "than eight months after the end of each year of assessment a return of income"
+        }
+      ]
     }
   }
 }

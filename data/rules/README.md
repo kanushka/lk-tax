@@ -62,16 +62,20 @@ fails the check until someone re-reads the page and updates the citation.
 
 ### Coverage
 
-2025/2026 has a full return pack, so most rules are confirmed. Unconfirmed there:
-`rounding_mode`, `foreign_income_not_remitted`, `special_rate_relief_allocation`,
-`qualifying_payments_against_investment_asset_gains`,
-`terminal_benefits_relief_interaction`, `qp_approved_charity_fraction_limit`,
-`non_resident_non_citizen`.
+Rules cite the enacted Acts (Inland Revenue Act, No. 24 of 2017 read with each amending
+Act from its date of operation) beside the IRD guides and circulars that apply them.
 
-2026/2027 confirms only the personal relief, WHT/AIT rates, instalment due dates and the
-section 90 instalment method (SEC/2026/E/06 Re-Revised, Act No. 11 of 2026). The rate
-table, the foreign-income cap, the investment-asset gain rate and the return due date
-are unconfirmed until the principal Act or the 2026/2027 return pack is in the corpus.
+2025/2026 has a full return pack, so most rules are confirmed. Still unconfirmed, each
+with a note on why the Act does not settle it: `rounding_mode` (no rounding provision),
+`special_rate_relief_allocation` and `qualifying_payments_against_investment_asset_gains`
+(the Act does not say which part of taxable income deductions reduce when parts are taxed
+at flat rates), `qp_approved_charity_fraction_limit` (see its note).
+
+2026/2027 confirms the rate table, the foreign-income cap, the investment-asset gain rate
+(10% to 2 June 2026, 15% from 3 June 2026), personal relief, WHT/AIT rates, instalment
+dates and method, what "A" includes, and the return due date. `money_precision` waits for
+the 2026/2027 return pack. The file does not yet carry the scope, relief and credit rules
+the calculator needs, so the calculator still refuses 2026/2027 returns.
 
 ## Calculator input (facts file)
 
@@ -108,7 +112,8 @@ are unconfirmed until the principal Act or the 2026/2027 return pack is in the c
 - Each income item: `amount` (required), `label`, `tax_withheld` (APIT for employment,
   AIT/WHT for the rest, final WHT for dividends and lottery winnings, tax paid for
   gains and terminal benefits), `source` (`local`, `foreign_remitted` for income
-  received in foreign currency through a licensed bank, or `foreign_not_remitted`),
+  received in foreign currency through a licensed bank, or `foreign_not_remitted`, taxed
+  at the ordinary rates without the 15% cap),
   `foreign_tax_paid` (foreign items only), `claim_rent_relief` (rent only; set `false`
   when actual expenses are claimed and give the net amount).
 - Give amounts net of exempt amounts and allowable expenses; list exempt amounts under
@@ -140,7 +145,7 @@ All money is a string with two decimals.
 | `credits` | `foreign_tax_credit` (per item), `apit`, `ait_wht` (by type), terminal and gains tax paid, `instalments`, `total` |
 | `balance_payable`, `refund_claimable` | One of them is zero |
 | `return_cages` | Amounts for Asmt_IIT_001 cages 10-210 |
-| `next_year_instalments` | Following year's quarterly instalments (`status` `computed` or `not_computed` with `reason` and `rule`) |
+| `next_year_instalments` | Following year's quarterly instalments (`status` `computed`, with `A_gross_tax` and the special components in `A_includes`, or `not_computed` with `reason` and `rule`) |
 | `due_dates` | Instalment, final-payment and return due dates for the year |
 | `warnings` | Cases AGENTS.md sends to a professional (foreign income, non-residence, disputed facts), rounding, assumptions that change the result |
 | `notes`, `assumptions` | Information that does not change the result |
@@ -148,8 +153,9 @@ All money is a string with two decimals.
 
 Method, in order: assessable income by source; reliefs (rent 25%, solar, personal)
 then qualifying payments (Samurdhi shop, approved charity capped at Rs. 75,000,
-Government donations), set against local income first and then remitted foreign
-income; progressive rates on local taxable income, remitted foreign income placed above
+Government donations), set against local income (with foreign income not remitted)
+first and then remitted foreign income, never against terminal benefits; progressive
+rates on local taxable income, remitted foreign income placed above
 it at the lower of the band rate and 15%; investment-asset gains at 10%; terminal
 benefits on the concessionary bands; unpaid final WHT; credits (foreign tax credit
 limited to the Sri Lankan tax on that income, APIT, AIT/WHT, tax paid, instalments).
@@ -163,7 +169,10 @@ figure changed (the corpus states no rounding rule).
 - Exit 2: a rule the computation needs is unconfirmed. Stderr carries
   `{"error": {"kind": "rule_unconfirmed", "rule": "...", "message": "...", "note": "..."}}`.
 
-The calculator refuses rather than guesses: for example any 2026/2027 return (no rate
-table), foreign income not remitted through a bank, special-rate income, a non-resident
-who is not a citizen, or an approved-charity donation large enough for the unsettled
-fraction-of-income limit to matter.
+The calculator refuses rather than guesses: for example any 2026/2027 return (scope,
+relief and credit rules not yet in that file), special-rate income, qualifying payments
+exceeding other income when there are investment-asset gains, or an approved-charity
+donation large enough for the unsettled fraction-of-income limit to matter. It exits 1
+("not implemented") for a non-resident who is not a citizen (which payments were final
+withholding payments is a question of fact) and for a foreign tax credit on foreign
+income not remitted.

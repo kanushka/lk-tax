@@ -273,8 +273,38 @@ class EdgeCases(unittest.TestCase):
         r = run(facts(income={"investment_asset_gains": [{"amount": "1000000"}]}))
         self.assertEqual(r["taxable_income"]["total"], "1000000.00")
         self.assertEqual(r["tax"]["investment_asset_gains"]["tax"], "100000.00")
-        self.assertEqual(r["next_year_instalments"]["status"], "not_computed")
-        self.assertEqual(r["next_year_instalments"]["rule"], "instalment_a_special_components")
+        nxt = r["next_year_instalments"]
+        self.assertEqual(nxt["status"], "computed")
+        self.assertEqual(nxt["A_gross_tax"], "0.00")
+        self.assertEqual(nxt["A_includes"], {})
+
+    def test_instalment_a_includes_terminal_benefit_tax_but_not_gains_tax(self):
+        r = run(facts(income={"business": [{"amount": "3800000"}], "investment_asset_gains": [{"amount": "1000000"}],
+                              "terminal_benefits": [{"amount": "15000000"}]}))
+        nxt = r["next_year_instalments"]
+        self.assertEqual(r["tax"]["terminal_benefits"]["tax"], "300000.00")
+        self.assertEqual(nxt["A_includes"], {"terminal_benefits": "300000.00"})
+        self.assertEqual(nxt["A_gross_tax"], "570000.00")
+
+    def test_instalment_a_includes_final_wht_not_withheld(self):
+        r = run(facts(income={"business": [{"amount": "3800000"}], "dividends": [{"amount": "100000"}]}))
+        self.assertEqual(r["next_year_instalments"]["A_gross_tax"], "285000.00")
+
+    def test_reliefs_beyond_other_income_are_not_set_against_terminal_benefits(self):
+        r = run(facts(income={"employment": [{"amount": "1000000"}], "terminal_benefits": [{"amount": "12000000"}]},
+                      qualifying_payments={"government_donation": "100000"}))
+        self.assertEqual(r["reliefs"]["deducted"]["personal_relief"], "1000000.00")
+        self.assertEqual(r["reliefs"]["unused"], "800000.00")
+        self.assertEqual(r["qualifying_payments"]["unused"]["government_donation"], "100000.00")
+        self.assertEqual(r["tax"]["terminal_benefits"]["tax"], "120000.00")
+        self.assertEqual(r["tax"]["balance_taxable_income"]["tax"], "0.00")
+
+    def test_foreign_income_not_remitted_taxed_at_ordinary_rates_without_cap(self):
+        r = run(facts(income={"business": [{"amount": "5000000", "source": "foreign_not_remitted"}]}))
+        self.assertEqual(r["taxable_income"]["foreign_remitted"], "0.00")
+        self.assertEqual(r["taxable_income"]["total"], "3200000.00")
+        self.assertEqual(r["tax"]["total"], "672000.00")
+        self.assertIn("foreign_income_not_remitted", {t["rule"] for t in r["trace"]})
 
     def test_terminal_benefits_concessionary_bands(self):
         r = run(facts(income={"employment": [{"amount": "3000000"}], "terminal_benefits": [{"amount": "25000000"}]}))
@@ -310,20 +340,27 @@ class Refusals(unittest.TestCase):
             run(raw)
         self.assertEqual(ctx.exception.rule_id, rule_id)
 
-    def test_missing_rates_for_2026_2027(self):
-        self.assertRefuses(facts("2026/2027", income={"employment": [{"amount": "3000000"}]}), "progressive_slabs")
+    def test_2026_2027_rules_file_lacks_scope_rules(self):
+        self.assertRefuses(facts("2026/2027", income={"employment": [{"amount": "3000000"}]}),
+                           "assessable_income_scope_resident")
 
-    def test_foreign_income_not_remitted(self):
-        self.assertRefuses(facts(income={"business": [{"amount": "1", "source": "foreign_not_remitted"}]}),
-                           "foreign_income_not_remitted")
+    def test_foreign_tax_credit_on_income_not_remitted(self):
+        with self.assertRaises(calc_iit.InputError):
+            run(facts(income={"business": [{"amount": "1", "source": "foreign_not_remitted", "foreign_tax_paid": "1"}]}))
+
+    def test_qualifying_payments_beyond_other_income_with_gains(self):
+        self.assertRefuses(facts(income={"business": [{"amount": "10"}], "investment_asset_gains": [{"amount": "100"}]},
+                                 qualifying_payments={"government_donation": "1000"}),
+                           "qualifying_payments_against_investment_asset_gains")
 
     def test_charity_fraction_limit_when_it_could_bind(self):
         self.assertRefuses(facts(income={"business": [{"amount": "2000000"}]}, qualifying_payments={"approved_charity": "75000"}),
                            "qp_approved_charity_fraction_limit")
 
     def test_non_resident_non_citizen(self):
-        self.assertRefuses(facts(residency="non_resident", citizen=False, income={"interest": [{"amount": "1"}]}),
-                           "non_resident_non_citizen")
+        with self.assertRaises(calc_iit.InputError) as ctx:
+            run(facts(residency="non_resident", citizen=False, income={"interest": [{"amount": "1"}]}))
+        self.assertIn("88(1A)(b)", str(ctx.exception))
 
     def test_special_rate_income(self):
         self.assertRefuses(facts(income={"special_rate_business": [{"amount": "1"}]}), "special_rate_relief_allocation")
@@ -346,7 +383,7 @@ class Refusals(unittest.TestCase):
             with contextlib.redirect_stderr(err):
                 code = calc_iit.main([str(path)])
             self.assertEqual(code, 2)
-            self.assertEqual(json.loads(err.getvalue())["error"]["rule"], "progressive_slabs")
+            self.assertEqual(json.loads(err.getvalue())["error"]["rule"], "assessable_income_scope_resident")
             path.write_text("{}")
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(calc_iit.main([str(path)]), 1)
