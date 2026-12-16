@@ -19,10 +19,27 @@ and ask in plain language, naming the year of assessment:
 > I'm a resident with a salary, rent and fixed-deposit interest for 2025/2026. What do I
 > declare, and roughly how much tax is left to pay after APIT and AIT?
 
-- `tax-advisor` guides one individual through filing, paying or amending through the IRD
+- `tax-filing` prepares your return: an interview about every income, tax withheld,
+  relief and payment for one year, then a cage-by-cage draft of the return and its
+  schedules with the documents to collect, what it could not fill, deadlines and what
+  needs a professional. Your figures stay in the git-ignored `private/<YYYY-YYYY>/`.
+- `tax-advisor` answers questions about filing, paying or amending through the IRD
   e-Services portal: what to declare, which form or schedule, deadlines, an estimate.
 - `ird-lookup` finds the evidence behind any answer: the Act as amended for that year,
   then circulars and forms, each figure confirmed on the PDF page.
+
+> Prepare my 2025/2026 return. I have a salary from two employers, rent, fixed-deposit
+> interest and some dividends.
+
+Behind the skills, from the repository root:
+
+```sh
+python3 scripts/calc_iit.py data/rules/examples/facts-2025-2026.json      # estimate
+python3 scripts/draft_return.py data/rules/examples/facts-2025-2026.json  # draft in private/2025-2026/
+```
+
+Every figure comes from the calculator; the draft generator checks it against the totals
+printed on the form. Drafts are available for years whose return pack is mapped (2025/2026).
 
 Answers cite the local file, page and official URL, state their assumptions, and send
 disputed facts, cross-border matters and legal interpretation to a qualified Sri Lankan
@@ -51,9 +68,10 @@ official material behind it.
 | `data/ird/forms/individual/` | Individual filing forms grouped by assessment year | `manifest.json` |
 | `data/ird/legislation/` | Acts of Parliament grouped by year of the Act | `manifest.json` |
 | `data/rules/` | Cited rules per year of assessment | `check_rules.py` against the manifests |
+| `data/forms/` | Cage-by-cage map of each year's return and schedules | `check_field_map.py` against the manifests |
 | `research/` | Notes on the official source pages and retrieval | individual notes |
 | `scripts/` | Collectors, text extraction, index, rules check, calculator | script help |
-| `.claude/skills/` | `ird-lookup` and `tax-advisor` agent skills | `SKILL.md` |
+| `.claude/skills/` | `tax-filing`, `tax-advisor` and `ird-lookup` agent skills | `SKILL.md` |
 
 The original official URL, retrieval timestamp, file size, and SHA-256 digest are
 recorded in each collection manifest. PDFs are evidence snapshots, not proof that
@@ -144,6 +162,13 @@ settle it. A replaced PDF fails the check until someone re-reads the page.
 needs is unconfirmed. Input, output and coverage are in
 [data/rules/README.md](data/rules/README.md).
 
+`data/forms/<YYYY-YYYY>/field_map.json` maps every cage of that year's return
+(`Asmt_IIT_001`) and schedules (`Asmt_IIT_002`), and the sections of the statement of
+assets and liabilities (`Asmt_IIT_003`): label, printed formula, supporting documents and a
+citation to the form page ([data/forms/README.md](data/forms/README.md)).
+`scripts/draft_return.py` turns a facts file into a reconciled draft return under
+`private/`.
+
 ```sh
 python3 scripts/check_rules.py
 python3 scripts/calc_iit.py data/rules/examples/facts-2025-2026.json
@@ -156,6 +181,7 @@ CI (`.github/workflows/checks.yml`) runs on every pull request:
 ```sh
 python3 -m unittest discover -s tests
 python3 scripts/check_rules.py
+python3 scripts/check_field_map.py
 python3 scripts/download_ird_circulars.py --verify
 python3 scripts/download_ird_individual_forms.py --verify
 python3 scripts/download_legislation.py --verify

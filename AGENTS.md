@@ -45,11 +45,15 @@ assumptions, and maps each material rule or calculation input to official eviden
 
 - Guidance: explain the rule, conditions, effective period, and sources in plain
   language.
-- Estimate: provide a transparent calculation and label it an estimate when facts,
-  source coverage, or legal status are incomplete.
-- Draft filing data: map supplied figures to the current official form fields and
-  identify every missing figure or supporting record. The taxpayer reviews and files
-  through IRD systems.
+- Estimate: run `scripts/calc_iit.py` on the taxpayer's facts and present its figures and
+  cited trace; label it an estimate when facts, source coverage, or legal status are
+  incomplete. A calculator refusal (exit 2) means the evidence does not settle that rule:
+  say so and escalate rather than supply a figure.
+- Draft filing data: run `scripts/draft_return.py`, which places the calculator's figures
+  in the cages of that year's official return and schedules
+  (`data/forms/<YYYY-YYYY>/field_map.json`) and fails unless the form's printed totals and
+  the calculator agree. Present every cage with its source, every unfilled cage and
+  supporting record, and the deadlines. The taxpayer reviews and files through IRD systems.
 
 ## Boundaries
 
