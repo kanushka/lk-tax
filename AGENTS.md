@@ -99,3 +99,9 @@ When refreshing or extending a collection:
 
 Completion criterion: every new file has traceable official provenance and the
 manifest reports its verification status.
+
+## Evals
+
+After changing a skill, playbook, rule or the calculator, rerun the eval cases it touches
+(`evals/README.md`) and record the pass rates in `evals/RESULTS.md`. Fix a case only when
+the evidence shows it was wrong; never word a skill around an eval question.

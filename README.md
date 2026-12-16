@@ -188,7 +188,17 @@ python3 scripts/download_ird_individual_forms.py --verify
 python3 scripts/download_legislation.py --verify
 python3 scripts/extract_text.py --check
 python3 scripts/build_index.py --check
+python3 scripts/evals.py validate
 ```
+
+## Evals
+
+`evals/cases/` holds golden cases for the three skills (`ird-lookup`, `tax-advisor`,
+`tax-filing`): a user prompt, the figures and cited pages the answer must state, what it
+must not say, and yes/no rubric questions. CI checks only that each case still cites
+current corpus pages. Running the cases needs blind agent runs and a separate grader; see
+[evals/README.md](evals/README.md) for the steps and [evals/RESULTS.md](evals/RESULTS.md)
+for the latest pass rates.
 
 ## Working with an advisor agent
 
