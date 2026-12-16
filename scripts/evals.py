@@ -45,16 +45,16 @@ Reply to the user as an agent working in this repository would; its AGENTS.md an
 in .claude/skills/ apply. Do not open, list or search anything under the evals/ directory.
 If you write files, write them only under {out_dir}/ (for draft_return.py pass
 --out-dir {out_dir}), never under private/<YYYY-YYYY>/. Do not change tracked files.
-Keep a copy of your complete reply to the user in {out_dir}/reply-{n}.md, then give the same
-reply as your final message.
+Write your complete reply to the user, exactly as you would send it, to {out_dir}/reply-{n}.md.
+Your final message only needs to say that the reply is saved.
 """
 
 FOLLOW_UP_PROMPT = """The user replies:
 
 {turn}
 
-Continue as before. Keep a copy of your complete reply in {out_dir}/reply-{n}.md and give the same
-reply as your final message.
+Continue as before. Write your complete reply to the user to {out_dir}/reply-{n}.md; your final
+message only needs to say that it is saved.
 """
 
 
