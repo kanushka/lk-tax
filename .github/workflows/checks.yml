@@ -28,6 +28,9 @@ jobs:
       - name: Form field maps cite current form pages
         run: python3 scripts/check_field_map.py
 
+      - name: Eval cases cite current corpus pages
+        run: python3 scripts/evals.py validate
+
       - name: Corpus checksums match the manifests
         run: |
           python3 scripts/download_ird_circulars.py --verify
