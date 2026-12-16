@@ -28,7 +28,7 @@ from urllib.request import Request, urlopen
 
 
 SOURCE_PAGE = "https://www.ird.gov.lk/en/Downloads/SitePages/Forms.aspx?menuid=1603"
-TAX_CALENDAR_PAGE = "https://www.ird.gov.lk/en/publications/SitePages/Tax%20Calendar.aspx?menuid=1405"
+TAX_CALENDAR_PAGE = "https://www.ird.gov.lk/en/publications/SitePages/Tax Calendar.aspx?menuid=1405"
 PROBE_BASE = "https://www.ird.gov.lk/en/Downloads/"
 USER_AGENT = "lk-tax-archive/1.0 (personal research archive)"
 GENERAL = "general"
