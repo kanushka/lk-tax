@@ -305,6 +305,11 @@ class EdgeCases(unittest.TestCase):
         self.assertEqual(r["taxable_income"]["total"], "150000.00")
         self.assertTrue(any("Rs. 50000.00" in w and "Rs. 75000.00" in w for w in r["warnings"]))
 
+    def test_charity_limit_readings_agree_without_warning(self):
+        r = run(facts(income={"business": [{"amount": "3000000"}]}, qualifying_payments={"approved_charity": "75000"}))
+        self.assertEqual(r["qualifying_payments"]["deducted"]["approved_charity"], "75000.00")
+        self.assertFalse(any("Approved-charity" in w for w in r["warnings"]))
+
     def test_charity_limit_counts_government_donations_first(self):
         r = run(facts(income={"business": [{"amount": "2200000"}]},
                       qualifying_payments={"approved_charity": "75000", "government_donation": "100000"}))

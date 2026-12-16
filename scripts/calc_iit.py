@@ -387,9 +387,11 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         guide = min(qp_charity, room, assessable_total / 4)
         qp_used["approved_charity"] = act
         if act != guide:
-            warnings.append(f"Approved-charity donation: the Act (one-third of taxable income after the donation) allows "
-                            f"Rs. {out.m(act)}; the return guide's reading (one fourth of total assessable income) would "
-                            f"allow Rs. {out.m(guide)}. The calculator uses the Act.")
+            warnings.append(f"Approved-charity donation: the Inland Revenue Act (Fifth Schedule para 1(a), one-third of "
+                            f"taxable income after the donation) allows Rs. {out.m(act)}; the 2025/2026 return guide "
+                            f"(Annexure 3, one fourth of total assessable income) would allow Rs. {out.m(guide)}. The "
+                            f"calculator uses the Act; confirm with IRD or a qualified tax professional before claiming "
+                            f"the higher amount.")
     room -= qp_used["approved_charity"]
     qp_used["government_donation"] = min(qp_gov, room)
     qp_unused = {name: amount - qp_used[name] for name, amount in qp_ordered}
