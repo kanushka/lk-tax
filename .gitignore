@@ -17,3 +17,6 @@ personal/
 
 # Atomic sidecar writes can leave one behind after a hard kill.
 *.tmp
+
+# Hand-over notes between agent sessions; not part of the public corpus.
+side-session-notes/
