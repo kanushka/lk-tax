@@ -47,11 +47,13 @@ jobs:
       - name: Install text extraction tools
         run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr
 
-      - name: Download circulars and forms
+      - name: Download circulars, forms and legislation
         run: |
           python3 scripts/download_ird_circulars.py
           python3 scripts/download_ird_circulars.py --verify
           python3 scripts/download_ird_individual_forms.py
+          python3 scripts/download_legislation.py
+          python3 scripts/download_legislation.py --verify
 
       - name: Fail on download errors
         run: |
@@ -132,7 +134,7 @@ jobs:
             echo
             echo "## Before merging"
             echo
-            echo "- Fill each pending entry in \`data/ird/circulars/metadata.json\` from the PDF, then set \`reviewed\` and \`reviewed_sha256\` (AGENTS.md, Corpus maintenance step 5)."
+            echo "- Fill each pending entry in \`data/ird/circulars/metadata.json\` or \`data/ird/legislation/metadata.json\` from the PDF, then set \`reviewed\` and \`reviewed_sha256\` (AGENTS.md, Corpus maintenance step 5)."
             echo "- Run \`python3 scripts/build_index.py\` and push to this branch."
           } > "$RUNNER_TEMP/body.md"
 
