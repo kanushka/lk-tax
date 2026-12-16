@@ -103,7 +103,8 @@ class CitationTests(unittest.TestCase):
 
     def test_forms_accepted(self):
         for text in (f"[{GUIDE} p.29]", "Asmt_IIT_004_2025_2026_E.pdf, page 29", "Asmt_IIT_004 pp. 28-30",
-                     "(Asmt_IIT_004_2025_2026_E p.4, 29)", f"{GUIDE}#page=29", "page 29 of Asmt_IIT_004"):
+                     "(Asmt_IIT_004_2025_2026_E p.4, 29)", f"{GUIDE}#page=29", "page 29 of Asmt_IIT_004",
+                     "Asmt_IIT_004_2025_2026_E.pdf, pp. 4 (dates), 28–29 (s.52)"):
             self.assertTrue(evals.cites(text, self.CITE), text)
 
     def test_wrong_page_or_document(self):

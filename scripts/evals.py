@@ -32,6 +32,7 @@ GRADES = {"yes", "no"}
 NUMBER_RE = re.compile(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(\s*(?:million|mn)\b)?", re.I)
 PAGE_RE = re.compile(
     r"(?:#page=|\bpp?\.\s*|\bpages?\s+|\bpg\.?\s*)(\d+(?:\s*(?:[-–,]|and|&)\s*\d+)*)", re.I)
+PAREN_RE = re.compile(r"\([^()]*\)")
 PAGE_WINDOW_BEFORE = 80
 PAGE_WINDOW_AFTER = 160
 
@@ -231,6 +232,7 @@ def cites(text: str, cite: dict) -> bool:
         token = token.lower()
         while (pos := lowered.find(token, start)) != -1:
             window = text[max(0, pos - PAGE_WINDOW_BEFORE): pos + len(token) + PAGE_WINDOW_AFTER]
+            window = PAREN_RE.sub(lambda m: m.group(0) if PAGE_RE.search(m.group(0)) else " ", window)
             for match in PAGE_RE.finditer(window):
                 if cite["page"] in _pages(match.group(1)):
                     return True
