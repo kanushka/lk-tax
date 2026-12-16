@@ -108,6 +108,20 @@ python3 scripts/build_index.py    # rebuild INDEX.md (--check verifies it is cur
 Extraction needs `poppler` and `tesseract` installed locally (for example
 `brew install poppler tesseract`).
 
+## Rules and calculator
+
+`data/rules/<YYYY-YYYY>.json` holds the tax rules for one year of assessment (reliefs,
+rates, WHT/AIT, instalments, due dates), each value cited to a PDF page with its
+manifest sha256, or recorded as unconfirmed with the document that would settle it.
+`scripts/calc_iit.py` computes an estimate from a facts file and refuses when a rule it
+needs is unconfirmed. Input, output and coverage are in
+[data/rules/README.md](data/rules/README.md).
+
+```sh
+python3 scripts/check_rules.py
+python3 scripts/calc_iit.py data/rules/examples/facts-2025-2026.json
+```
+
 ## Working with an advisor agent
 
 Read [AGENTS.md](AGENTS.md) before using this repository to answer a tax question,
