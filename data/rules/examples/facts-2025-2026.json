@@ -1,0 +1,31 @@
+{
+  "assessment_year": "2025/2026",
+  "residency": "resident",
+  "citizen": true,
+  "senior_citizen": false,
+  "income": {
+    "employment": [
+      {"label": "primary employer", "amount": "6000000", "tax_withheld": "700000"}
+    ],
+    "interest": [
+      {"label": "fixed deposit", "amount": "1000000", "tax_withheld": "100000"}
+    ],
+    "rent": [
+      {"label": "house", "amount": "1200000", "tax_withheld": "0"}
+    ],
+    "business": [
+      {"label": "overseas consulting", "amount": "2000000", "source": "foreign_remitted", "foreign_tax_paid": "100000"}
+    ],
+    "dividends": [
+      {"label": "listed company", "amount": "100000", "tax_withheld": "15000"}
+    ],
+    "exempt": [
+      {"label": "foreign currency account interest", "amount": "50000"}
+    ]
+  },
+  "reliefs": {"solar_panel_unrelieved_cost": "0"},
+  "qualifying_payments": {"approved_charity": "100000", "government_donation": "0", "samurdhi_shop": "0"},
+  "instalments_paid": ["100000", "100000", "100000", "100000"],
+  "next_year": {"expected_apit": "700000", "expected_ait_wht": "100000", "expected_foreign_tax_credit": "100000"},
+  "disputed_facts": []
+}
