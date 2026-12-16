@@ -29,6 +29,10 @@ outside this advisor and point to a qualified tax professional or IRD.
    `python3 scripts/calc_iit.py private/<YYYY-YYYY>/facts.json`. Quote its figures, bands
    and `trace` citations. Exit 2 means the evidence does not settle a rule: name the rule
    and its note, give no figure for it, and escalate.
+   When the output has `status: "estimate"` (2026/2027, whose return pack is unpublished),
+   call every figure an estimate, state its first warning, and give no cage numbers: the
+   2025/2026 field map does not apply to that year. Gains in 2026/2027 need `realised_on`,
+   since the rate rises from 10% to 15% on 3 June 2026.
 4. Answer in this order: what to do, the rule with its source, one worked example,
    what the taxpayer still has to confirm or collect.
 

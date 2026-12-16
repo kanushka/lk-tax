@@ -31,3 +31,25 @@
   [Asmt_IIT_004_2025_2026_E p.33 "to his credit in foreign currency in any foreign currency account"].
 - Leave unused cages empty rather than writing "not applicable" in them
   [Asmt_IIT_004_2025_2026_E p.3 "nothing should be typed in words such as"].
+
+## Changes by Act No. 11 of 2026 that apply to 2025/2026
+
+- No AIT on deposit interest for a resident with no taxable income for the year who gives the
+  bank a self-declaration [Inland_Revenue_Amendment_Act_No_11_of_2026 p.14 "provides a self-declaration"];
+  record `self_declaration: true` on that interest. The calculator warns when the year shows
+  taxable income: a false or misleading declaration carries a penalty of up to Rs. 200,000
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.33 "of subsection (3) of section 84, with false or misleading"].
+- No return is required when the tax relates only to employment income with APIT deducted
+  and interest is not more than Rs. 5,000 for the year
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.19 "five thousand rupees."]; the calculator notes
+  it. A refund is still claimed only through a return.
+- Arrears of salary for an earlier year from the same employment earn a tax credit
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.21 "A=B–C"]; record `salary_arrears` on that
+  employment. The calculator refuses: the credit needs the earlier years' tax, so escalate.
+- Life insurance received on death, maturity or surrender is excluded from assessable income
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.7 "life insurance policy, whether as the policy"];
+  record it in `exempt[]` with `category: investment`, which the draft places in Cage 317
+  [Asmt_IIT_004_2025_2026_E p.14 "Cage 317 (Exempt / Excluded"]. Annuities, pensions and amounts that
+  are employment or business income stay taxable
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.8 "any annuity, or any pension,"]. A large surrender
+  payment goes to IRD or a qualified tax professional (rule `life_insurance_receipts_excluded`).

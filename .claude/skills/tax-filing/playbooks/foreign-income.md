@@ -3,6 +3,18 @@
 Cross-border treatment is a matter AGENTS.md sends to a qualified Sri Lankan tax
 professional or IRD; the draft carries that warning.
 
+## Residence first
+
+Ask before treating anyone as resident (rules `residence_*` in `data/rules/2025-2026.json`):
+
+- An Investor Category Residence Visa holder is not resident
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.10 "if the individual holds an Investor Category Residence Visa issued by"].
+- Leaving for employment abroad under a contract of a year or more with an unassociated
+  employer makes the individual non-resident from the first day of that year of assessment
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.11 "leaves Sri Lanka for an employment under"].
+
+Both apply from 1 April 2025; set `residency` accordingly.
+
 ## Schedules and cages
 
 - A resident declares worldwide income [Asmt_IIT_004_2025_2026_E p.3 "wherever the source arises"],

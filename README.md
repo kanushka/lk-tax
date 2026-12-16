@@ -40,6 +40,7 @@ python3 scripts/draft_return.py data/rules/examples/facts-2025-2026.json  # draf
 
 Every figure comes from the calculator; the draft generator checks it against the totals
 printed on the form. Drafts are available for years whose return pack is mapped (2025/2026).
+2026/2027 gets a calculator estimate from the enacted Acts, labelled as such, and no draft.
 
 Answers cite the local file, page and official URL, state their assumptions, and send
 disputed facts, cross-border matters and legal interpretation to a qualified Sri Lankan

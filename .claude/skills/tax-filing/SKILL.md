@@ -16,8 +16,9 @@ source goes to `ird-lookup`.
 
 1. **Year.** Ask for the year of assessment. A draft needs a form field map,
    `data/forms/<YYYY-YYYY>/field_map.json` (today: 2025/2026). For another year say that its
-   return pack is not mapped (2026/2027: IRD has not published it) and hand over to
-   `tax-advisor` for guidance only.
+   return pack is not mapped and hand over to `tax-advisor`. For 2026/2027 IRD has not
+   published the pack: `tax-advisor` gives an estimate through `scripts/calc_iit.py`, with no
+   draft return.
 2. **Intake.** Ask topic by topic, in this order, and record each answer in the facts shape
    of [data/rules/README.md](../../../data/rules/README.md) (calculator input). Ask for
    amounts as on the certificate or statement; when the taxpayer is unsure, record the
@@ -25,17 +26,17 @@ source goes to `ird-lookup`.
 
    | Topic | Ask | Facts |
    | --- | --- | --- |
-   | Status | Resident in Sri Lanka for the year? Citizen? 60 or over during the year? | `residency`, `citizen`, `senior_citizen` |
-   | Employment | Each employer: remuneration incl. benefits, APIT on the T.10, primary or secondary, foreign employer paid in foreign currency through a Sri Lankan bank? | `income.employment[]`, `employment_type`, `source`, `remitted_amount` |
+   | Status | Resident in Sri Lanka for the year? Holds an Investor Category Residence Visa? Left for a job abroad under a contract of a year or more? Citizen? 60 or over during the year? | `residency`, `citizen`, `senior_citizen` |
+   | Employment | Each employer: remuneration incl. benefits, APIT on the T.10, primary or secondary, foreign employer paid in foreign currency through a Sri Lankan bank? Arrears of salary for an earlier year? | `income.employment[]`, `employment_type`, `source`, `remitted_amount`, `salary_arrears` |
    | Terminal benefits | Gratuity, commuted pension, ETF/provident fund, compensation; tax deducted (T-13) | `income.terminal_benefits[]` or, outside Annexure 5, `employment` |
-   | Interest | Each deposit or bond: gross interest, AIT deducted; foreign currency account interest is exempt | `income.interest[]`, `exempt[]` with `category: investment` |
+   | Interest | Each deposit or bond: gross interest, AIT deducted, self-declaration given to the bank so no AIT was deducted; foreign currency account interest is exempt | `income.interest[]`, `self_declaration`, `exempt[]` with `category: investment` |
    | Rent | Gross rent, WHT deducted, rent relief or actual expenses | `income.rent[]`, `claim_rent_relief` |
    | Dividends, lottery | Amount and final WHT deducted | `income.dividends[]`, `income.lottery_winnings[]` |
    | Business | Each business: net gains and profits; partnership or trust share | `income.business[]` |
    | Foreign income | Kind, amount, remitted through a licensed bank in foreign currency or not, foreign tax paid | `source`, `remitted_amount`, `foreign_tax_paid` |
    | Gains | Each investment asset realised: gain after Annexure 2 exemptions, tax paid | `income.investment_asset_gains[]` |
-   | Other income, exempt amounts | Anything else received; exempt amounts and their schedule | `income.other[]`, `income.exempt[]` with `category` |
-   | Reliefs, payments | Solar panels (unrelieved cost), approved charity, Government donation, Samurdhi shop | `reliefs`, `qualifying_payments` |
+   | Other income, exempt amounts | Anything else received; life insurance on death, maturity or surrender; gain on selling a motor vehicle; exempt amounts and their schedule | `income.other[]`, `income.exempt[]` with `category` (life insurance `investment`, motor vehicle `other`) |
+   | Reliefs, payments | Solar panels (unrelieved cost); approved charity (declared by the Minister, and caring for the sick or needy or, from 1 April 2025, a registered healthcare social service organisation); Government donation; Samurdhi shop | `reliefs`, `qualifying_payments` |
    | Payments | Each instalment and the final payment, in order | `instalments_paid` (list) |
    | Next year | Expected APIT, AIT/WHT and foreign tax credit | `next_year` |
    | Doubts | Anything the taxpayer and IRD may see differently | `disputed_facts` |
