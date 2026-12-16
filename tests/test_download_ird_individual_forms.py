@@ -267,10 +267,14 @@ class RefreshTests(unittest.TestCase):
         self.assertNotIn(BASE + "IT_Individuals_Doc/Guide_to_IIT_2526_E.pdf",
                          [u for u in self.fetcher.calls[len(self.discovered):]])
 
-    def test_probe_network_error_is_an_error(self):
-        self.fetcher.failing.add(BASE + "IT_SET_Doc/SET_2025_2026_E.pdf")
-        _, errors = run(self.output, self.discovered, self.fetcher, "t1", probe=True)
+    def test_probe_network_error_is_an_error_and_keeps_probed_copy(self):
+        served = BASE + "IT_SET_Doc/SET_2025_2026_E.pdf"
+        self.fetcher.contents[served] = pdf("set")
+        run(self.output, self.discovered, self.fetcher, "t1", probe=True)
+        self.fetcher.failing.add(served)
+        manifest, errors = run(self.output, self.discovered, self.fetcher, "t2", probe=True)
         self.assertEqual(len(errors), 1)
+        self.assertNotIn("missing_since_utc", documents(manifest, "2025-2026")["SET_2025_2026_E.pdf"])
 
     def test_verify_detects_checksum_mismatch(self):
         manifest, _ = run(self.output, self.discovered, self.fetcher, "t1")

@@ -425,6 +425,10 @@ def refresh(old_manifest: dict, discovered: list[dict], output: Path, fetcher: C
                     except Exception as error:  # noqa: BLE001
                         errors.append(f"{url}: {error}")
                         hit = "error"
+                        for kept in urls:
+                            if kept in old and kept not in listed:
+                                documents.setdefault(year, []).append(old[kept][1])
+                                listed.add(kept)
                         break
                     hit = url
                     year_label = year.replace("-", "/")
