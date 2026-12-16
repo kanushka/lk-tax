@@ -373,7 +373,7 @@ def build(raw: dict, rules_dir: Path = check_rules.RULES_DIR, forms_dir: Path = 
     path = form_map.field_map_path(result["assessment_year"], forms_dir)
     if not path.exists():
         raise DraftError(f"no form field map for {result['assessment_year']} ({path}); the official return pack "
-                         f"for that year has not been mapped")
+                         f"for that year has not been mapped. For an estimate, run scripts/calc_iit.py")
     field_map = form_map.load(path)
     draft = Draft(form_map.by_id(field_map))
     fill(draft, raw, result)

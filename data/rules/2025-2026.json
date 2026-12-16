@@ -1246,7 +1246,7 @@
       "status": "confirmed",
       "description": "Age at which a resident citizen counts as a senior citizen for the quarterly AIT refund mechanism.",
       "value": 60,
-      "note": "Defined in the refund circular; the Act's general definition is not in the corpus.",
+      "note": "Act s.195 defines a senior citizen as a citizen resident in Sri Lanka for the year who is sixty or older at any time during the year.",
       "citations": [
         {
           "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
@@ -1254,6 +1254,13 @@
           "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
           "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06_E.pdf",
           "quote": "60 years old or above at any time during the year of assessment"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 198,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "who is sixty years old or above at any time during the year"
         }
       ]
     },
@@ -1285,6 +1292,13 @@
           "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
           "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
           "quote": "senior citizens have option to file their Return either manually or electronically"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 26,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "a senior citizen shall file such person’s tax"
         }
       ]
     },
@@ -1299,6 +1313,408 @@
           "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
           "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
           "quote": "Any amount derived by a senior citizen from an annuity for life"
+        }
+      ]
+    },
+    "motor_vehicle_gains_excluded": {
+      "status": "confirmed",
+      "description": "Gains from the realisation of motor vehicles are left out of income from other sources (s.8(2)(c), from 1 April 2024).",
+      "value": {
+        "excluded_from_other_income": true,
+        "return_cage": "407"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 5,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "(c) gains from the realisation of motor vehicles."
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 3,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "2 8 01.04.2024"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 15,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Gains from the realization of motor vehicles shall not be treated as"
+        }
+      ]
+    },
+    "life_insurance_receipts_excluded": {
+      "status": "confirmed",
+      "description": "Amounts an individual receives under a life insurance policy, as holder or beneficiary, on the death of the insured, maturity or surrender are excluded from assessable income (s.52A, from 1 April 2025), except amounts that are employment or business income, annuities, pensions and retirement or superannuation payments.",
+      "value": {
+        "excluded_on": [
+          "death",
+          "maturity",
+          "surrender"
+        ],
+        "not_excluded": [
+          "employment_or_business_income",
+          "annuity",
+          "pension",
+          "retirement_or_superannuation_payment"
+        ]
+      },
+      "note": "s.52A(2)(b) also keeps in assessable income 'any payment made under a life insurance policy otherwise than on the death of the insured person or maturity of the policy', which sits uneasily with surrender in s.52A(1)(c). A material surrender payment goes to IRD or a qualified tax professional.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 7,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "life insurance policy, whether as the policy"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 7,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "(c) the surrender of the policy,"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 8,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "any annuity, or any pension,"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 3,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "6 52A 01.04.2025"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 14,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "the death of the insured person, maturity of the policy, or surrender of the"
+        }
+      ]
+    },
+    "residence_investor_visa_not_resident": {
+      "status": "confirmed",
+      "description": "An individual who holds an Investor Category Residence Visa is not resident for the year of assessment (s.69(1A), from 1 April 2025).",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 10,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "if the individual holds an Investor Category Residence Visa issued by"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "9 69(1)(d), (1A) and (2A) 01.04.2025"
+        }
+      ]
+    },
+    "residence_foreign_employment_contract": {
+      "status": "confirmed",
+      "description": "An individual who leaves Sri Lanka for employment under a contract of at least one year with an employer not associated with the immediate Sri Lankan employer is not resident from the first day of that year of assessment until the contract expires (s.69(2A), from 1 April 2025).",
+      "value": {
+        "min_contract_years": 1,
+        "employer_not_associated_with_sri_lankan_employer": true,
+        "non_resident_from": "first_day_of_year_of_departure",
+        "non_resident_until": "contract_expiry"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 11,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "leaves Sri Lanka for an employment under"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 11,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "considered as a resident of Sri Lanka for the"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "9 69(1)(d), (1A) and (2A) 01.04.2025"
+        }
+      ]
+    },
+    "residence_ship_crew_non_citizen": {
+      "status": "confirmed",
+      "description": "A non-citizen deemed resident only because employed on a Sri Lankan ship is taxed as a resident only on that employment income, and only for the period so employed (s.69(1)(d) provisos, from 1 April 2025).",
+      "value": {
+        "taxed_as_resident_only_on": "ship_employment_income"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 10,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "being so deemed to be resident in Sri Lanka,"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "9 69(1)(d), (1A) and (2A) 01.04.2025"
+        }
+      ]
+    },
+    "ait_deposit_interest_self_declaration": {
+      "status": "confirmed",
+      "description": "No AIT is withheld on deposit interest paid by a financial institution to a resident individual who has no taxable income for the year and gives the institution a self-declaration (s.84(3)(f), from the year of assessment 2025/2026). A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A(3)).",
+      "value": {
+        "conditions": [
+          "resident_individual",
+          "no_taxable_income_for_the_year",
+          "self_declaration_given"
+        ],
+        "false_declaration_penalty_max": "200000"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 14,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "provides a self-declaration"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 14,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "April 1, 2025 on any"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "12(2)(c) 84(3)(f) 01.04.2025"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 33,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "of subsection (3) of section 84, with false or misleading"
+        }
+      ]
+    },
+    "qp_approved_charity_institution": {
+      "status": "confirmed",
+      "description": "An approved charitable institution for the donation qualifying payment is one declared by the Minister that either provides institutionalised care for the sick or needy, or (from 1 April 2025) is incorporated or registered as a social service organisation providing healthcare in collaboration with Government healthcare or education services (Fifth Schedule para 1(a)).",
+      "value": {
+        "kinds": [
+          "institutionalised_care_for_sick_or_needy",
+          "registered_social_service_healthcare_organisation_from_2025_04_01"
+        ],
+        "minister_declaration_required": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 44,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "B. on or after April 1, 2025, an institution"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 44,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "organizations that provide healthcare facilities"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 229,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "(ii) declared by the Minister as an approved charitable"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "40 Fifth Schedule 01.04.2025"
+        }
+      ]
+    },
+    "return_not_required_apit_employee_small_interest": {
+      "status": "confirmed",
+      "description": "No return is required from an individual whose tax payable relates exclusively to employment income from which the employer deducted APIT (s.94(1)(c)) and whose interest income for the year does not exceed Rs. 5,000 (s.94(1)(d), from 1 April 2025).",
+      "value": {
+        "interest_income_max": "5000",
+        "tax_payable_exclusively_on": "employment_income_with_apit_deducted"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 19,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "subsection, whose interest"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 19,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "five thousand rupees."
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 14,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "relates exclusively to income from employment where the employer has deducted"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "19 94(1) 01.04.2025"
+        }
+      ]
+    },
+    "salary_arrears_tax_credit": {
+      "status": "confirmed",
+      "description": "An employee who receives arrears of salary for an earlier year of assessment from the same employment gets a tax credit A = B - C against tax on employment income (s.96A, from 1 January 2024): B is this year's tax on employment income with the arrears less without them, C the tax on the arrears under each earlier year's law; A is capped at B.",
+      "value": {
+        "formula": "A=B-C",
+        "cap": "B",
+        "credit_against": "tax_on_employment_income",
+        "from": "2024-01-01"
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 21,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "A=B–C"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 21,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "arrears of salary, less the income"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 22,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "received by an employee in the current"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "21 96A 01.01.2024"
+        }
+      ]
+    },
+    "salary_arrears_prior_year_tax": {
+      "status": "unconfirmed",
+      "description": "C in the s.96A salary-arrears credit: the tax on the arrears under the law of each earlier year of assessment to which they relate.",
+      "value": null,
+      "note": "Needs the earlier years' rates and the taxpayer's earlier employment income, and s.96A(3) leaves the qualifying reasons to the Commissioner-General; no IRD guidance on computing C is in the corpus. Refer to IRD or a qualified tax professional.",
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 21,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "as calculated in terms of the"
+        }
+      ]
+    },
+    "return_accepted_at_120_percent": {
+      "status": "confirmed",
+      "description": "From the year of assessment 2025/2026, an individual's return is accepted as filed, with no amended or additional assessment, if it declares tax on taxable income of at least 120% of the preceding year's, the tax is paid in full with no refund claimed, and an affidavit of no fraud, evasion or wilful default is furnished (s.135(7)).",
+      "value": {
+        "min_ratio_to_preceding_year_tax": "1.20",
+        "tax_paid_in_full": true,
+        "no_refund_claimed": true,
+        "affidavit": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 26,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "one hundred and twenty per centum"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 26,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "paid the full amount of tax without"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 27,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "such return shall be accepted as filed"
+        }
+      ]
+    },
+    "exempt_gem_auction_proceeds": {
+      "status": "confirmed",
+      "description": "Proceeds of a gem sale on which tax was withheld under s.84(2) are exempt only to the extent each amount is shown in the National Gem and Jewellery Authority's monthly tax return (Third Schedule para (s), from 1 April 2025).",
+      "value": {
+        "exempt_only_if_in_ngja_monthly_return": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 43,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "monthly tax return"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 225,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "any amount derived by a person from the sale of any gem"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 4,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "38 Paragraphs (i)(ii), (s) and (ttt) of"
         }
       ]
     }

@@ -9,6 +9,7 @@ See data/rules/README.md for the input and output shapes.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import sys
 from dataclasses import dataclass, field
@@ -34,7 +35,8 @@ SOURCES = {"local", "foreign_remitted", "foreign_not_remitted"}
 TOP_KEYS = {"assessment_year", "residency", "citizen", "senior_citizen", "income", "reliefs",
             "qualifying_payments", "instalments_paid", "next_year", "disputed_facts"}
 ITEM_KEYS = {"label", "amount", "tax_withheld", "source", "foreign_tax_paid", "claim_rent_relief",
-             "employment_type", "remitted_amount", "category"}
+             "employment_type", "remitted_amount", "category", "self_declaration", "salary_arrears",
+             "realised_on"}
 EXEMPT_CATEGORIES = {"employment", "business", "investment", "other"}
 RELIEF_KEYS = {"solar_panel_unrelieved_cost"}
 QP_KEYS = {"approved_charity", "government_donation", "samurdhi_shop"}
@@ -134,6 +136,9 @@ class Item:
     source: str
     foreign_tax_paid: Decimal
     claim_rent_relief: bool
+    self_declaration: bool = False
+    salary_arrears: Decimal = ZERO
+    realised_on: datetime.date | None = None
 
 
 @dataclass
@@ -190,10 +195,27 @@ def parse_facts(raw: dict) -> Facts:
                 money(e["remitted_amount"], f"{where}.remitted_amount")
             if "category" in e and (kind != "exempt" or e["category"] not in EXEMPT_CATEGORIES):
                 raise InputError(f"{where}: category is one of {sorted(EXEMPT_CATEGORIES)} on exempt items")
-            items.append(Item(kind, str(e.get("label", f"{kind} {i + 1}")), money(e["amount"], f"{where}.amount"),
+            if "self_declaration" in e and (kind != "interest" or not isinstance(e["self_declaration"], bool)):
+                raise InputError(f"{where}: self_declaration is a true/false field of interest items")
+            if "salary_arrears" in e and kind != "employment":
+                raise InputError(f"{where}: salary_arrears is a field of employment items")
+            realised_on = None
+            if "realised_on" in e:
+                if kind != "investment_asset_gains":
+                    raise InputError(f"{where}: realised_on is a field of investment_asset_gains items")
+                try:
+                    realised_on = datetime.date.fromisoformat(str(e["realised_on"]))
+                except ValueError:
+                    raise InputError(f"{where}: realised_on must be a date like 2026-07-15") from None
+            amount = money(e["amount"], f"{where}.amount")
+            arrears = money(e.get("salary_arrears", 0), f"{where}.salary_arrears")
+            if arrears > amount:
+                raise InputError(f"{where}: salary_arrears cannot exceed amount")
+            items.append(Item(kind, str(e.get("label", f"{kind} {i + 1}")), amount,
                               money(e.get("tax_withheld", 0), f"{where}.tax_withheld"), source,
                               money(e.get("foreign_tax_paid", 0), f"{where}.foreign_tax_paid"),
-                              e.get("claim_rent_relief", True)))
+                              e.get("claim_rent_relief", True), e.get("self_declaration", False), arrears,
+                              realised_on))
     reliefs = check_keys(raw.get("reliefs", {}), RELIEF_KEYS, "reliefs")
     qp_raw = check_keys(raw.get("qualifying_payments", {}), QP_KEYS, "qualifying_payments")
     paid = raw.get("instalments_paid", [])
@@ -290,6 +312,10 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             rules.get("special_rate_relief_allocation", f"{it.label}: relief allocation with special-rate income")
             raise InputError(f"{it.label}: special-rate business income is not implemented")
 
+        if it.salary_arrears > 0:
+            rules.get("salary_arrears_tax_credit", f"{it.label}: salary arrears")
+            rules.get("salary_arrears_prior_year_tax", f"{it.label}: tax on the arrears under earlier years' law (s.96A C)")
+
     excluded = [i for i in facts.items if not resident and i.source != "local"]
     in_scope = [i for i in facts.items if not any(i is x for x in excluded)]
     for it in excluded:
@@ -370,6 +396,7 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     qp_charity = ZERO
     if facts.qp["approved_charity"] > 0:
         qp_charity = min(facts.qp["approved_charity"], rules.dec("qp_approved_charity_fixed_cap", "approved charity cap"))
+        rules.get("qp_approved_charity_institution", "which charities are approved")
 
     capacity = local_ord + foreign_ord
     reliefs_claimed = rent_relief + solar_relief + personal_relief
@@ -412,7 +439,8 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         rules.get("qualifying_payments_against_investment_asset_gains",
                   "qualifying payments exceeding ordinary income where gains exist")
     deductions_used = reliefs_used + sum(qp_used.values(), ZERO)
-    rules.get("relief_allocation", "deductions set against local income before foreign income")
+    if foreign_ord > 0:
+        rules.get("relief_allocation", "deductions set against local income before foreign income")
     alloc_local = min(deductions_used, local_ord)
     alloc_foreign = deductions_used - alloc_local
     local_taxable = local_ord - alloc_local
@@ -435,9 +463,8 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     gains_tax = ZERO
     if gains > 0:
         gain_rate = rules.get("investment_asset_gain_rate", "tax on investment-asset gains")
-        if isinstance(gain_rate, list):
-            raise InputError("investment-asset gains in a year with more than one rate need realisation dates; not implemented")
-        gains_tax = gains * Decimal(gain_rate)
+        for it in gains_items:
+            gains_tax += it.amount * gain_rate_on(gain_rate, it)
     final_wht_unpaid = ZERO
     final_detail = []
     for it in final_items:
@@ -505,6 +532,29 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     balance_payable = max(ZERO, balance)
     refund = max(ZERO, -balance)
 
+    declared = [i for i in interest_items if i.self_declaration]
+    if declared:
+        rules.get("ait_deposit_interest_self_declaration", "no AIT on deposit interest under a self-declaration")
+        names = ", ".join(i.label for i in declared)
+        if not resident or taxable_income > 0:
+            warnings.append(f"{names}: a self-declaration for interest without AIT needs a resident with no taxable income "
+                            f"for the year (s.84(3)(f)); this computation shows taxable income of Rs. {out.m(taxable_income)}. "
+                            f"A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A); "
+                            f"AGENTS.md sends penalty matters to a qualified Sri Lankan tax professional or IRD.")
+        else:
+            notes.append(f"{names}: no AIT is due on this deposit interest under the self-declaration (s.84(3)(f)): "
+                         f"no taxable income for the year.")
+    only_employment_and_interest = all(i.type in {"employment", "interest", "exempt"} for i in facts.items)
+    employment_items = [i for i in ordinary if i.type == "employment"]
+    interest_sum = sum((i.amount for i in interest_items), ZERO)
+    if (resident and only_employment_and_interest and employment_items
+            and all(i.tax_withheld > 0 for i in employment_items) and not facts.instalments_paid):
+        limit = rules.dec("return_not_required_apit_employee_small_interest",
+                          "whether a return is required", "interest_income_max")
+        if interest_sum <= limit:
+            notes.append(f"A return may not be required: tax relates only to employment income with APIT deducted and "
+                         f"interest is not more than Rs. {limit:f} (s.94(1)(c),(d)). A refund is claimed only through a return.")
+
     if facts.senior_citizen:
         rules.get("senior_citizen_manual_filing", "senior citizen filing option")
         notes.append("Senior citizen: may file the return manually or electronically.")
@@ -516,8 +566,12 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
                "final_wht_not_subject_to_withholding": final_wht_unpaid}
     instalments = next_year_instalments(facts, rules, rules_dir, validate_rules, tax_balance, special, out)
 
+    basis = rules.data.get("estimate_basis")
+    if basis:
+        warnings.insert(0, f"Estimate: {basis}")
     result = {
         "assessment_year": facts.assessment_year,
+        "status": "estimate" if basis else "computed",
         "period": period,
         "currency": "LKR",
         "residency": facts.residency,
@@ -581,6 +635,17 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         warnings.append("Some figures had fractions of a cent and were rounded half-up to the cent; "
                         "the corpus does not confirm the rounding rule (rules.rounding_mode is unconfirmed).")
     return result
+
+
+def gain_rate_on(rate, item: Item) -> Decimal:
+    if not isinstance(rate, list):
+        return Decimal(rate)
+    if item.realised_on is None:
+        raise InputError(f"{item.label}: the gain rate changes during the year; give realised_on (the realisation date)")
+    for period in rate:
+        if datetime.date.fromisoformat(period["from"]) <= item.realised_on <= datetime.date.fromisoformat(period["to"]):
+            return Decimal(period["rate"])
+    raise InputError(f"{item.label}: realised_on {item.realised_on} is outside the year of assessment")
 
 
 def charity_limit(room: Decimal, government: Decimal, flat_rate_income: Decimal) -> Decimal:

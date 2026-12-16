@@ -349,7 +349,8 @@ class EdgeCases(unittest.TestCase):
     def test_trace_cites_every_rule_used(self):
         r = run(facts(income={"employment": [{"amount": "3000000"}]}))
         used = {t["rule"] for t in r["trace"]}
-        self.assertTrue({"personal_relief", "progressive_slabs", "relief_allocation"} <= used)
+        self.assertTrue({"personal_relief", "progressive_slabs"} <= used)
+        self.assertNotIn("relief_allocation", used)
         for t in r["trace"]:
             self.assertTrue(t["citations"])
             for c in t["citations"]:
@@ -362,9 +363,10 @@ class Refusals(unittest.TestCase):
             run(raw)
         self.assertEqual(ctx.exception.rule_id, rule_id)
 
-    def test_2026_2027_rules_file_lacks_scope_rules(self):
-        self.assertRefuses(facts("2026/2027", income={"employment": [{"amount": "3000000"}]}),
-                           "assessable_income_scope_resident")
+    def test_2026_2027_relief_order_with_foreign_income_is_unsettled(self):
+        self.assertRefuses(facts("2026/2027", income={"employment": [{"amount": "3000000"}],
+                                                      "business": [{"amount": "100", "source": "foreign_remitted"}]}),
+                           "relief_allocation")
 
     def test_foreign_tax_credit_on_income_not_remitted(self):
         with self.assertRaises(calc_iit.InputError):
@@ -416,12 +418,12 @@ class Refusals(unittest.TestCase):
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "facts.json"
-            path.write_text(json.dumps(facts("2026/2027", income={"employment": [{"amount": "1"}]})))
+            path.write_text(json.dumps(facts(income={"employment": [{"amount": "1", "salary_arrears": "1"}]})))
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
                 code = calc_iit.main([str(path)])
             self.assertEqual(code, 2)
-            self.assertEqual(json.loads(err.getvalue())["error"]["rule"], "assessable_income_scope_resident")
+            self.assertEqual(json.loads(err.getvalue())["error"]["rule"], "salary_arrears_prior_year_tax")
             path.write_text("{}")
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(calc_iit.main([str(path)]), 1)

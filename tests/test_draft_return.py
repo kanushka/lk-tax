@@ -182,15 +182,15 @@ class DraftBehaviour(unittest.TestCase):
         self.assertEqual((got["header.senior_citizen"], got["210"], got["200"]), ("Yes", "10000.00", "150000.00"))
         self.assertIn("317", {u["id"] for u in d["unfilled"]})
 
-    def test_rule_unconfirmed_is_refused_and_nothing_written(self):
+    def test_unpublished_return_pack_and_unconfirmed_rule_are_refused_and_nothing_written(self):
         with tempfile.TemporaryDirectory() as tmp:
             facts_path = Path(tmp) / "facts.json"
             facts_path.write_text(json.dumps({"assessment_year": "2026/2027", "residency": "resident",
                                               "income": {"employment": [{"amount": "3000000"}]}}))
             out_dir = Path(tmp) / "out"
             code, _, err = quiet_main([str(facts_path), "--out-dir", str(out_dir)])
-            self.assertEqual(code, 2)
-            self.assertEqual(json.loads(err)["error"]["kind"], "rule_unconfirmed")
+            self.assertEqual(code, 1)
+            self.assertIn("calc_iit.py", json.loads(err)["error"]["message"])
             self.assertFalse(out_dir.exists())
 
             rules_dir = Path(tmp) / "rules"

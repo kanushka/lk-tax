@@ -73,11 +73,23 @@ with a note on why the Act does not settle it: `rounding_mode` (no rounding prov
 at flat rates). Where the Act and a guide read differently (the approved-charity limit),
 the rule follows the Act and its note records the guide's reading.
 
-2026/2027 confirms the rate table, the foreign-income cap, the investment-asset gain rate
-(10% to 2 June 2026, 15% from 3 June 2026), personal relief, WHT/AIT rates, instalment
-dates and method, what "A" includes, and the return due date. `money_precision` waits for
-the 2026/2027 return pack. The file does not yet carry the scope, relief and credit rules
-the calculator needs, so the calculator still refuses 2026/2027 returns.
+Act No. 11 of 2026 (certified 3 June 2026) changed several rules for 2025/2026 with
+backdated effect; each is a rule citing the Act's text and its s.1(3) date of operation:
+motor-vehicle gains, life insurance receipts, residence (Investor Category Residence Visa,
+employment abroad, ship crew), no AIT on deposit interest under a self-declaration, the
+approved-charity definition, no return for APIT employees with interest up to Rs. 5,000,
+the salary-arrears credit (its "C" stays unconfirmed, so the calculator refuses arrears),
+acceptance of a return declaring 120% of the preceding year's tax, and gem-auction proceeds.
+
+2026/2027 has no published return pack, so its rules cite the enacted Acts as amended for
+that year (and IRD circulars), never the 2025/2026 forms. The file carries
+`estimate_basis`, and the calculator labels its output `status: "estimate"` with that text
+as the first warning; there is no draft return for the year. Still unconfirmed:
+`money_precision`, `rounding_mode`, `relief_allocation` and
+`foreign_remitted_income_band_order` (the Act caps remitted foreign income at 15% but does
+not order the bands), `foreign_tax_credit` (s.80 limits it by the average rate, unlike the
+2025/2026 guide's method), `non_resident_citizen_interest`, the WHT rates on lottery
+winnings and a non-resident's interest, and the 2025/2026 unconfirmed rules.
 
 ## Calculator input (facts file)
 
@@ -129,6 +141,13 @@ the calculator needs, so the calculator still refuses 2026/2027 returns.
     bank in the year (Schedule 4 Cage 406, return Cage 210A).
   - `category`: on `exempt` items, `employment`, `business`, `investment` or `other`
     (Cages 115, 216, 317, 407). Without it on every exempt item only Cage 210 is filled.
+- `self_declaration`: `true` on an interest item when no AIT was deducted because the
+  taxpayer gave the bank a self-declaration (s.84(3)(f)); the calculator warns if the year
+  shows taxable income.
+- `salary_arrears`: on an employment item, the part that is arrears of salary for an
+  earlier year (s.96A credit); always refused, since the credit needs earlier years' tax.
+- `realised_on`: on an `investment_asset_gains` item, the realisation date (`YYYY-MM-DD`);
+  required in a year whose gain rate changes (2026/2027).
 - `investment_asset_gains`: taxable gains after the exemptions in Annexure 2.
 - `terminal_benefits`: only those in Annexure 5 (concessionary rates); others go in
   `employment`.
@@ -146,6 +165,7 @@ All money is a string with two decimals.
 
 | Key | Meaning |
 | --- | --- |
+| `status` | `computed`, or `estimate` when the rules file has `estimate_basis` (a year without a published return pack) |
 | `period`, `currency`, `residency`, `citizen`, `senior_citizen` | Echo of the year and status |
 | `income[]` | Each item with `assessable` amount and `in_scope` |
 | `assessable_income` | By category (`employment`, `business`, `investment`, `other`) and `total` |
@@ -168,7 +188,8 @@ one-third of taxable income after the donation, with a warning when the return g
 one-fourth-of-assessable-income reading differs; Government donations), set against local income (with foreign income not remitted)
 first and then remitted foreign income, never against terminal benefits; progressive
 rates on local taxable income, remitted foreign income placed above
-it at the lower of the band rate and 15%; investment-asset gains at 10%; terminal
+it at the lower of the band rate and 15%; investment-asset gains at the year's rate (by
+realisation date where it changes); terminal
 benefits on the concessionary bands; unpaid final WHT; credits (foreign tax credit
 limited to the Sri Lankan tax on that income, APIT, AIT/WHT, tax paid, instalments).
 Rounding: exact decimals, rounded half-up to the cent at output, with a warning when a
@@ -181,8 +202,8 @@ figure changed (the corpus states no rounding rule).
 - Exit 2: a rule the computation needs is unconfirmed. Stderr carries
   `{"error": {"kind": "rule_unconfirmed", "rule": "...", "message": "...", "note": "..."}}`.
 
-The calculator refuses rather than guesses: for example any 2026/2027 return (scope,
-relief and credit rules not yet in that file), special-rate income, qualifying payments
+The calculator refuses rather than guesses: for example remitted foreign income in
+2026/2027 (relief order and band order unsettled), salary arrears, special-rate income, qualifying payments
 exceeding other income when there are investment-asset gains. It exits 1
 ("not implemented") for a non-resident who is not a citizen (which payments were final
 withholding payments is a question of fact) and for a foreign tax credit on foreign
