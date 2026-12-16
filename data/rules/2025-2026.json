@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "assessment_year": "2025/2026",
+  "currency": "LKR",
+  "rules": {
+    "period": {
+      "status": "confirmed",
+      "description": "Year of assessment covered by this file.",
+      "value": {
+        "start": "2025-04-01",
+        "end": "2026-03-31"
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 6,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "period from April 01, 2025 to March 31, 2026"
+        }
+      ]
+    },
+    "money_precision": {
+      "status": "confirmed",
+      "description": "Return amounts are entered in rupees and cents, so money is carried to 0.01.",
+      "value": "0.01",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2025_2026_E.pdf",
+          "quote": "Rs. Cents"
+        }
+      ]
+    },
+    "rounding_mode": {
+      "status": "unconfirmed",
+      "description": "How an amount with a fraction of a cent is rounded.",
+      "value": null,
+      "note": "No document in the corpus states a rounding rule. The calculator rounds half-up to the cent at output and warns whenever that changed a figure. The Inland Revenue Act or an IRD notice on rounding would settle it."
+    },
+    "assessable_income_scope_resident": {
+      "status": "confirmed",
+      "description": "A resident is assessed on employment, business, investment and other income wherever the source arises.",
+      "value": "worldwide",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 3,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Business, Investment or Other Income Source for that year, wherever the source arises"
+        }
+      ]
+    },
+    "assessable_income_scope_non_resident": {
+      "status": "confirmed",
+      "description": "A non-resident is assessed only on income with a source in Sri Lanka.",
+      "value": "sri_lanka_source_only",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 3,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "arises in or is derived from a source in Sri Lanka"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 2,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "arises in or is derived from a source in Sri Lanka"
+        }
+      ]
+    },
+    "assessable_income_excludes_final_wht_and_exempt": {
+      "status": "confirmed",
+      "description": "Final withholding payments and exempt amounts are left out of assessable income.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 4,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "final withholding payments and exempt amounts should not be included"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 47,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "No further tax is payable on dividend income"
+        }
+      ]
+    },
+    "personal_relief": {
+      "status": "confirmed",
+      "description": "Personal relief for the year, deductible up to assessable income other than gains from realising investment assets.",
+      "value": "1800000",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Rs. 1,800,000 for the year of assessment up to the aggregate assessable income"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 5,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "Resident individuals or citizen individuals are entitled to a personal relief of Rs."
+        }
+      ]
+    },
+    "personal_relief_excludes_investment_asset_gains": {
+      "status": "confirmed",
+      "description": "Personal relief may not be set against gains from the realisation of investment assets.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "(except gains from the realization of investment assets)"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 5,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "except to the extent that the Assessable income comprises gains from the realization of investment"
+        }
+      ]
+    },
+    "personal_relief_non_resident_citizen": {
+      "status": "confirmed",
+      "description": "A non-resident who is a Sri Lankan citizen gets the personal relief, but no other relief.",
+      "value": {
+        "personal_relief": true,
+        "other_reliefs": false
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 30,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "non-resident individuals but citizens in Sri Lanka can deduct the personal relief"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 2,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "However, they are not entitled for other reliefs"
+        }
+      ]
+    },
+    "rent_relief_rate": {
+      "status": "confirmed",
+      "description": "Resident relief on rent from an investment asset, unless actual repair, maintenance and depreciation are claimed instead.",
+      "value": "0.25",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "25% of the total rental income for the year of assessment"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 5,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "unless it is intended to be claimed for any actual expenditures incurred"
+        }
+      ]
+    },
+    "solar_panel_relief_annual_cap": {
+      "status": "confirmed",
+      "description": "Resident relief for solar panels fixed on the premises and connected to the national grid: up to this amount a year, limited to the unrelieved expenditure (or loan repayments).",
+      "value": "600000",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 29,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Rs. 600,000 for each year of assessment upto the total expenditure on such solar panels"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 44,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Solar Panel fixing (Only balance Rs. 200,000)"
+        }
+      ]
+    },
+    "progressive_slabs": {
+      "status": "confirmed",
+      "description": "Standard progressive rates on taxable income. Each band has a width (null for the balance) and a rate.",
+      "value": [
+        {
+          "width": "1000000",
+          "rate": "0.06"
+        },
+        {
+          "width": "500000",
+          "rate": "0.18"
+        },
+        {
+          "width": "500000",
+          "rate": "0.24"
+        },
+        {
+          "width": "500000",
+          "rate": "0.30"
+        },
+        {
+          "width": null,
+          "rate": "0.36"
+        }
+      ],
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "First - Not exceeding Rs. 1,000,000 6%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Fourth- Exceeding Rs. 2,000,000 but 30%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 6,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "Next 500,000 150,000 30 %"
+        }
+      ]
+    },
+    "foreign_remitted_income_rate_cap": {
+      "status": "confirmed",
+      "description": "Foreign-source income received in foreign currency and remitted through a licensed bank is taxed at the progressive rates, capped at this rate.",
+      "value": "0.15",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 23,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "The tax applicable to such income is subject to a maximum rate of 15%."
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "foreign source income receives in foreign currency and remitted to Sri Lanka through a bank"
+        }
+      ]
+    },
+    "foreign_remitted_income_band_order": {
+      "status": "confirmed",
+      "description": "Local taxable income fills the progressive bands first; remitted foreign income sits above it, each part taxed at the lower of its band rate and the cap.",
+      "value": "local_first",
+      "note": "Derived from the official worked examples: the guide taxes foreign income at a flat 15% when local taxable income already exceeds Rs. 2,500,000 (examples 2, 3, 6) and shows 6% then 15% when foreign income stands alone (Annexure 7). Placing local income lowest is also the order of maximum benefit that the guide's remarks direct.",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 40,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "9,000,000 x 15% 1,000,000x 6%=60,000"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 42,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Tax liability for foreign audience 83,280,000 x 15% 12,492,000"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 48,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Tax Liability for foreign employment 16,380,000 x 15% 2,457,000"
+        }
+      ]
+    },
+    "relief_allocation": {
+      "status": "confirmed",
+      "description": "Personal relief and qualifying payments may be set against local or foreign income to the taxpayer's maximum benefit; the calculator sets them against local income first.",
+      "value": "local_first",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 43,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "may be deducted against either foreign sourced income or local sourced income"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 43,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "(to get maximum benefit for the taxpayer)"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 49,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Personal relief and qualifying payments may be deducted against either foreign employment income"
+        }
+      ]
+    },
+    "foreign_income_remitted_taxable": {
+      "status": "confirmed",
+      "description": "From 1 April 2025 foreign-source income remitted through a licensed bank in foreign currency is liable to tax under its own income category.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "foreign source income remitted to Sri Lanka through a licenses bank"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "in foreign currency is liable to income tax"
+        }
+      ]
+    },
+    "foreign_income_not_remitted": {
+      "status": "unconfirmed",
+      "description": "Treatment of a resident's foreign-source income that is not remitted through a licensed bank in foreign currency.",
+      "value": null,
+      "note": "The return guide (p.10, p.23) covers only income remitted through a licensed bank in foreign currency. The charging provisions of the Inland Revenue Act, No. 24 of 2017 (sections 3-8 and the First Schedule, expected from crew 1) would settle it."
+    },
+    "foreign_tax_credit": {
+      "status": "confirmed",
+      "description": "Foreign tax credit: limited to the Sri Lankan tax on that foreign income, not refundable, not set off against other tax, not carried forward.",
+      "value": {
+        "limited_to_sri_lanka_tax_on_that_income": true,
+        "refundable": false,
+        "set_off_against_other_tax": false,
+        "carry_forward": false
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 24,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "The credit claimed cannot exceed the amount of Sri Lankan income tax attributable"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 24,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Any excess foreign tax paid cannot be refunded or carried forward"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 41,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "It cannot be set off against any other tax liability. Furthermore, it is non-refundable."
+        }
+      ]
+    },
+    "investment_asset_gain_rate": {
+      "status": "confirmed",
+      "description": "Rate on gains from the realisation of investment assets (capital gains), taxed separately from the progressive rates.",
+      "value": "0.10",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 22,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "(Capital Gain on sale of investment assets) are taxed at 10 %"
+        }
+      ]
+    },
+    "special_rate_betting_liquor_tobacco": {
+      "status": "confirmed",
+      "description": "Rate on business income from betting and gaming or the manufacture/import and sale of liquor or tobacco.",
+      "value": "0.45",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 22,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Applicable tax rate is 45% with effect from 01.04.2025"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "liquor or tobacco products (other than buying & selling) – 45%"
+        }
+      ]
+    },
+    "special_rate_relief_allocation": {
+      "status": "unconfirmed",
+      "description": "Whether personal relief and qualifying payments may be set against income taxed at the 45% special rate.",
+      "value": null,
+      "note": "The guide's worked examples allocate relief only between local and foreign income. Section 52 and the Fifth Schedule of the Inland Revenue Act (crew 1) would settle it; until then the calculator refuses special-rate income."
+    },
+    "terminal_benefits_concessionary_bands": {
+      "status": "confirmed",
+      "description": "Concessionary rates on terminal benefits listed in Annexure 5 (commuted pension, retiring gratuity, approved compensation for loss of office, ETF on retirement).",
+      "value": [
+        {
+          "width": "10000000",
+          "rate": "0"
+        },
+        {
+          "width": "10000000",
+          "rate": "0.06"
+        },
+        {
+          "width": null,
+          "rate": "0.12"
+        }
+      ],
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 36,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "1st - Rs. 10,000,000 0%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 36,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "2nd - Rs. 10,000,000 6%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 36,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "On the balance 12%"
+        }
+      ]
+    },
+    "terminal_benefits_relief_interaction": {
+      "status": "unconfirmed",
+      "description": "Whether reliefs and qualifying payments reduce terminal benefits taxed at concessionary rates.",
+      "value": null,
+      "note": "The guide carries terminal benefits into employment income (Cage 111) and taxes them in Schedule 8 lines 802-805, but no document says how reliefs interact. The Fifth Schedule and section 52 of the Act (crew 1) would settle it; the calculator refuses terminal benefits when reliefs exceed other income."
+    },
+    "qp_approved_charity_fixed_cap": {
+      "status": "confirmed",
+      "description": "Donations in money to an approved charitable institution: deductible up to this amount (subject also to a fraction-of-income limit).",
+      "value": "75000",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 33,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "or Rs. 75,000 or amount donated, whichever is less."
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 4,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "(b) Rs. 75,000"
+        }
+      ]
+    },
+    "qp_approved_charity_fraction_limit": {
+      "status": "unconfirmed",
+      "description": "Fraction-of-income limit on approved-charity donations.",
+      "value": null,
+      "note": "The SET guide (p.4) says one third of taxable income; the return guide (p.33) says one fourth of total assessable income (one third of taxable income). Which base applies, and whether taxable income is measured before or after the donation, needs paragraph 1 of the Fifth Schedule of the Act (crew 1). The calculator refuses only when this limit could change the deduction."
+    },
+    "qp_government_donation": {
+      "status": "confirmed",
+      "description": "Donations to the Government or a Government fund: deductible in full; an amount not deductible for lack of assessable income may be carried forward (from 1 April 2025).",
+      "value": {
+        "cap": null,
+        "carry_forward": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 34,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Donations made in money or otherwise to the Government or any specified institutions"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 34,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "deductible in arriving at taxable income as a qualifying payment, may be carried forward"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 44,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Donations"
+        }
+      ]
+    },
+    "qp_samurdhi_shop": {
+      "status": "confirmed",
+      "description": "Contribution by a resident individual, in money or otherwise, to establish a shop for a female from a Samurdhi beneficiary family: deductible in full.",
+      "value": {
+        "cap": null
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 34,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "to establish a shop for a female individual who is from a Samurdhi"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 44,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Establish a shop for a Cash 500,000/- Cement (800,000)"
+        }
+      ]
+    },
+    "wht_interest_resident": {
+      "status": "confirmed",
+      "description": "AIT on interest or discount with a Sri Lankan source; for a resident it is a credit against tax, not final.",
+      "value": {
+        "rate": "0.10",
+        "final": false
+      },
+      "citations": [
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_02_E.pdf",
+          "page": 1,
+          "sha256": "8ec1aac0c884dee05f5bf5a79475e9009253ef5b2ba790922c468fe4b5b037cd",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_02_E.pdf",
+          "quote": "which has a source in Sri Lanka, at the rate of 10%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "(f) Interest of discount paid 10%"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 39,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "WHT on Interest (14,000)"
+        }
+      ]
+    },
+    "wht_interest_non_resident": {
+      "status": "confirmed",
+      "description": "WHT on interest paid to a non-resident: final, except the part of a non-resident citizen's interest that falls within the personal-relief headroom.",
+      "value": {
+        "rate": "0.10",
+        "final": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Interest or discount paid to or treated as being derived by a non- 10%"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 3,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "the portion of interest income that falls within the personal relief threshold"
+        }
+      ]
+    },
+    "wht_rent_resident": {
+      "status": "confirmed",
+      "description": "WHT on rent to a resident where the aggregate exceeds Rs. 100,000 a month; a credit, not final.",
+      "value": {
+        "rate": "0.10",
+        "monthly_threshold": "100000",
+        "final": false
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Rent payments to a resident person (if aggregate amount 10% on"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 44,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "AIT on Rent 190,000"
+        }
+      ]
+    },
+    "wht_service_fee_resident": {
+      "status": "confirmed",
+      "description": "AIT on specified service fees to a resident individual who is not an employee, above Rs. 100,000 a month; a credit, not final.",
+      "value": {
+        "rate": "0.05",
+        "monthly_threshold": "100000",
+        "final": false
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "5% on full"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 40,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Lecturing fee from local Institute Rs 5,000,000( Subject to 5%"
+        }
+      ]
+    },
+    "wht_dividend": {
+      "status": "confirmed",
+      "description": "WHT on dividends declared by a resident company: final.",
+      "value": {
+        "rate": "0.15",
+        "final": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "January 01, 2023 is a Final WHT)"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 13,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Such gain & profit shall be taxed at the rate of 15%."
+        }
+      ]
+    },
+    "wht_lottery_winnings": {
+      "status": "confirmed",
+      "description": "WHT on winnings from a lottery, reward, betting or gambling (not in a betting business): final.",
+      "value": {
+        "rate": "0.14",
+        "final": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 35,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Amounts paid as winnings from a lottery, reward, betting or 14%"
+        }
+      ]
+    },
+    "final_wht_not_deducted_payable": {
+      "status": "confirmed",
+      "description": "Where final WHT was due but not deducted, the taxpayer pays it through the return (Schedule 6B to Cage 160).",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 17,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Final Withholding Payments - WHT failed to deduct by the Withholding Agent"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 24,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Finally take amount in Cage 811 into Cage 160 of the Return"
+        }
+      ]
+    },
+    "non_resident_citizen_interest": {
+      "status": "confirmed",
+      "description": "A non-resident citizen's Sri Lankan interest is assessable only up to the personal-relief headroom left after other assessable income; the rest is a final withholding payment and its AIT is not credited.",
+      "value": {
+        "non_final_up_to_relief_headroom": true,
+        "credit_ait_on_non_final_part_only": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 2,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "such amount of interest paid and falling within the relief threshold"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 4,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "AIT on interest (Non-final part) (248,000-68,000) (180,000) (180,000)"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 6,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "AIT on interest (Full amount on final withholding payment, no tax credit)"
+        }
+      ]
+    },
+    "non_resident_citizen_progressive_rates": {
+      "status": "confirmed",
+      "description": "A non-resident citizen's taxable income is taxed at the standard progressive rates.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 5,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "Taxable Income 2,538,000"
+        },
+        {
+          "document": "data/ird/circulars/2025/SEC_2025_E_08_E.pdf",
+          "page": 5,
+          "sha256": "e4782c6e27e5a8be7a215a00ac68fa71ba157d41b54ea1fa1caac93ed40670a4",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2025_E_08_E.pdf",
+          "quote": "500,000 X 30% 150,000"
+        }
+      ]
+    },
+    "non_resident_non_citizen": {
+      "status": "unconfirmed",
+      "description": "Computation for a non-resident who is not a Sri Lankan citizen.",
+      "value": null,
+      "note": "SEC/2025/E/08 (p.3) treats any payment to such a person as a final withholding payment but gives no computation for business or employment income. Sections 3, 52 and 88 of the Act (crew 1) would settle it; the calculator refuses."
+    },
+    "credit_apit": {
+      "status": "confirmed",
+      "description": "APIT deducted by primary and secondary employers is a tax credit.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 25,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "entitled to claim tax credit on APIT deducted by the Primary Employer"
+        }
+      ]
+    },
+    "credit_ait_wht": {
+      "status": "confirmed",
+      "description": "AIT/WHT deducted by a withholding agent (non-final) is a tax credit.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 26,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Advance Income Tax Credit – AIT deducted by the withholding agent."
+        }
+      ]
+    },
+    "credit_instalments": {
+      "status": "confirmed",
+      "description": "Quarterly instalments and the final payment are credited against the total tax.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 26,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Enter instalment payments and final payment in the given rows."
+        }
+      ]
+    },
+    "refund_when_credits_exceed_tax": {
+      "status": "confirmed",
+      "description": "Balance payable when tax exceeds credits, refund claimed when credits exceed tax.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2025_2026_E.pdf",
+          "quote": "Refund Claimed (If 170< 180, Then 180 – 170)"
+        }
+      ]
+    },
+    "instalment_due_dates": {
+      "status": "confirmed",
+      "description": "Quarterly instalment due dates for the year.",
+      "value": [
+        "2025-08-15",
+        "2025-11-15",
+        "2026-02-15",
+        "2026-05-15"
+      ],
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "1 15th of August, 2025 25261"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 2,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "Fourth Instalment 15th May 2026 25264"
+        }
+      ]
+    },
+    "final_payment_due_date": {
+      "status": "confirmed",
+      "description": "Due date of the final payment of the year's tax.",
+      "value": "2026-09-30",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Final 30th of September, 2026 25260"
+        }
+      ]
+    },
+    "return_due_date": {
+      "status": "confirmed",
+      "description": "Due date for filing the return.",
+      "value": "2026-11-30",
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "electronically through the IRD e-Filing Portal on or before 30 November 2026"
+        }
+      ]
+    },
+    "instalment_method": {
+      "status": "confirmed",
+      "description": "Quarterly instalment for this year: E = (A - C) / B, A the estimated tax payable after foreign tax credit and APIT (SET cage 120), B the instalments remaining, C earlier instalments plus WHT/AIT withheld before the due date; investment-asset gains are left out.",
+      "value": {
+        "formula": "(A-C)/B",
+        "B": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "A": "estimated_tax_after_ftc_and_apit",
+        "C": "previous_instalments_plus_wht_ait_before_due_date",
+        "excludes_investment_asset_gains": true
+      },
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 7,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "Deduct foreign tax credit declared in cage 100 and Estimated APIT declared"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 8,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "Gain derived or expected to be derived from the realization of an investment asset"
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf",
+          "page": 8,
+          "sha256": "08add3f84a72e7bfcce7e90e48ad3651c801f4795a7087b187f17a524b9006a2",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf",
+          "quote": "any withholding tax (WHT) payments including Advanced Income Tax (AIT)"
+        }
+      ]
+    },
+    "senior_citizen_age": {
+      "status": "confirmed",
+      "description": "Age at which a resident citizen counts as a senior citizen for the quarterly AIT refund mechanism.",
+      "value": 60,
+      "note": "Defined in the refund circular; the Act's general definition is not in the corpus.",
+      "citations": [
+        {
+          "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
+          "page": 1,
+          "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06_E.pdf",
+          "quote": "60 years old or above at any time during the year of assessment"
+        }
+      ]
+    },
+    "senior_citizen_quarterly_ait_refund": {
+      "status": "confirmed",
+      "description": "Senior citizens with no tax payable may claim AIT deducted on interest quarterly, within these caps.",
+      "value": {
+        "max_per_quarter": "25000",
+        "max_per_year": "60000"
+      },
+      "citations": [
+        {
+          "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
+          "page": 1,
+          "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06_E.pdf",
+          "quote": "Refund claim for a quarter should not be more than Rs. 25,000/- subject to the"
+        }
+      ]
+    },
+    "senior_citizen_manual_filing": {
+      "status": "confirmed",
+      "description": "Senior citizens may file manually or electronically from 1 April 2025.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 2,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "senior citizens have option to file their Return either manually or electronically"
+        }
+      ]
+    },
+    "senior_citizen_annuity_exemption": {
+      "status": "confirmed",
+      "description": "A senior citizen's life annuity of at least ten years bought from a bank or registered insurer is exempt.",
+      "value": true,
+      "citations": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 32,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "source_url": "https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf",
+          "quote": "Any amount derived by a senior citizen from an annuity for life"
+        }
+      ]
+    }
+  }
+}
