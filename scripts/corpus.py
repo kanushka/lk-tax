@@ -1,4 +1,4 @@
-"""Read the IRD corpus manifests as a flat list of downloaded documents."""
+"""Read the corpus manifests (circulars, forms, legislation) as a flat list of downloaded documents."""
 
 from __future__ import annotations
 
@@ -60,3 +60,18 @@ def iter_documents(data_root: Path) -> Iterator[Document]:
                     title=item.get("title", ""),
                     assessment_year=year,
                 )
+
+    legislation_dir = data_root / "legislation"
+    legislation_manifest = legislation_dir / "manifest.json"
+    if legislation_manifest.exists():
+        for entry in _load(legislation_manifest).get("entries", []):
+            if entry.get("status") != "downloaded":
+                continue
+            yield Document(
+                collection="legislation",
+                local_path=entry["local_path"],
+                pdf_path=legislation_dir / entry["local_path"],
+                sha256=entry["sha256"],
+                source_url=entry["source_url"],
+                title=entry.get("title", ""),
+            )

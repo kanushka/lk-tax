@@ -182,7 +182,7 @@ def _status(item: dict, by_path: dict, manifest_sha: str | None) -> str:
     return "latest in corpus"
 
 
-def render_index(circulars: dict, metadata: dict, forms: dict) -> str:
+def render_index(circulars: dict, metadata: dict, forms: dict, legislation: dict | None = None) -> str:
     entries = circulars.get("entries", [])
     manifest_paths = {e["local_path"] for e in entries}
     lines = [
@@ -238,11 +238,38 @@ def render_index(circulars: dict, metadata: dict, forms: dict) -> str:
             relative = f"forms/individual/{year}/{doc['local_path']}"
             text, pdf, source = _doc_links(relative, doc["url"])
             lines.append(f"| {_cell(year)} | {_cell(doc.get('title', ''))} | {text} | {pdf} | {source} |")
+    lines += _legislation_section(legislation or {"entries": []})
     orphans = [p for p in metadata if p not in manifest_paths]
     if orphans:
         lines += ["", "## Orphaned metadata", "", "Metadata entries with no matching manifest document:", ""]
         lines += [f"- `{p}`" for p in orphans]
     return "\n".join(lines) + "\n"
+
+
+def _legislation_section(legislation: dict) -> list[str]:
+    entries = legislation.get("entries", [])
+    titles = {e["id"]: e.get("title", e["id"]) for e in entries if "id" in e}
+    lines = [
+        "",
+        "## Legislation",
+        "",
+        "Acts of Parliament from official sources. An Act is evidence only for the sections it enacts; "
+        "check later amending Acts (listed here or not yet in the corpus) before treating a section as in force.",
+        "",
+        "| Act | Certified | Amends | Text | PDF | Source |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for entry in entries:
+        amends = ", ".join(titles.get(a, a) for a in entry.get("amends", []))
+        if entry.get("status") != "downloaded":
+            lines.append(f"| {_cell(entry.get('title', ''))} | {_cell(entry.get('certified_date') or '')} | "
+                         f"{_cell(amends)} | download {_cell(entry.get('status', 'pending'))} |  | "
+                         f"{_link('source', entry['source_url'])} |")
+            continue
+        text, pdf, source = _doc_links(f"legislation/{entry['local_path']}", entry["source_url"])
+        row = [entry.get("title", ""), entry.get("certified_date") or "", amends]
+        lines.append("| " + " | ".join([*(_cell(c) for c in row), text, pdf, source]) + " |")
+    return lines
 
 
 def _load(path: Path, default):
@@ -264,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
     root: Path = args.data_root
     circulars = _load(root / "circulars" / "manifest.json", {"entries": []})
     forms = _load(root / "forms" / "individual" / "manifest.json", {"entries": []})
+    legislation = _load(root / "legislation" / "manifest.json", {"entries": []})
     metadata_path = root / "circulars" / "metadata.json"
     index_path = root / "INDEX.md"
 
@@ -276,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     for error in errors:
         print(f"INVALID {error}")
     metadata_text = _dump(metadata)
-    index_text = render_index(circulars, metadata, forms)
+    index_text = render_index(circulars, metadata, forms, legislation)
 
     outputs = ((metadata_path, metadata_text), (index_path, index_text))
     if args.check:

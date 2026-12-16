@@ -1,8 +1,8 @@
 # Sri Lanka Individual Tax Knowledge Base
 
 An open, source-traceable archive of official Sri Lanka **Inland Revenue Department
-(IRD)** circulars and individual income-tax forms, with checksummed manifests and
-scripts to refresh them. Built as an evidence base for AI tax-advisor agents and for
+(IRD)** circulars and individual income-tax forms, plus the Acts of Parliament those
+documents do not reproduce, with checksummed manifests and scripts to refresh them. Built as an evidence base for AI tax-advisor agents and for
 anyone who wants IRD material in one auditable place.
 
 > **Disclaimer:** Not legal or tax advice, and not affiliated with or endorsed by the
@@ -29,6 +29,7 @@ and the official material supporting it.
 | --- | --- | --- |
 | `data/ird/circulars/` | IRD circular PDFs, grouped by document year | `manifest.json` |
 | `data/ird/forms/individual/` | Individual filing forms grouped by assessment year | `manifest.json` |
+| `data/ird/legislation/` | Acts of Parliament grouped by year of the Act | `manifest.json` |
 | `research/` | Official-source inventories and retrieval notes | individual inventory files |
 | `scripts/` | Repeatable download/verification collectors | script help and manifests |
 
@@ -44,6 +45,10 @@ a historical rule remains in force.
 - 2026/2027 individual return forms: not yet published on the official forms page;
   the directory is deliberately marked pending rather than populated with prior-year
   forms.
+- Legislation: Colombo Port City Economic Commission Act, No. 11 of 2021 and its
+  (Amendment) Act, No. 1 of 2026 (from parliament.lk), and the Inland Revenue
+  (Amendment) Act, No. 11 of 2026 (from ird.gov.lk). The principal Inland Revenue
+  Act, No. 24 of 2017 and its earlier amendments are not yet in the corpus.
 
 ## Refreshing collections
 
@@ -53,7 +58,13 @@ Run from the repository root:
 python3 scripts/download_ird_circulars.py
 python3 scripts/download_ird_circulars.py --verify
 python3 scripts/download_ird_individual_forms.py
+python3 scripts/download_legislation.py
+python3 scripts/download_legislation.py --verify
 ```
+
+The legislation collection is a fixed list in `scripts/download_legislation.py`;
+add an Act there (official source only) and re-run. Existing files that still match
+the manifest are not fetched again.
 
 A GitHub Actions workflow (`.github/workflows/refresh-ird.yml`) runs this refresh
 weekly. When IRD publishes new or changed documents it opens a pull request from
@@ -91,6 +102,6 @@ assessment-year discipline, and safe hand-off rules for the future agent.
 
 ## License
 
-Scripts, manifests, and notes are [MIT-licensed](LICENSE). Files under `data/ird/`
-are official IRD publications, reproduced for reference, and are not covered by
-that license.
+Scripts, manifests, and notes are [MIT-licensed](LICENSE). PDFs under `data/ird/`
+are official IRD and Parliament of Sri Lanka publications, reproduced for reference,
+and are not covered by that license.

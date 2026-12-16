@@ -93,3 +93,13 @@ Tax types: `income_tax`, `apit`, `wht_ait`, `vat`, `svat`, `sscl`, `other`
 | 2025-2026 | Guide to estimated tax and quarterly instalments (SET-E 2025/2026) | [text](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf) |
 | 2025-2026 | APIT/T.10 Certificate of Income Tax Deductions (2025/2026, amended) | [text](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf.md) | [pdf](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2526_AMD_EST.pdf) |
 | 2026-2027 | not published on source page |  |  |  |
+
+## Legislation
+
+Acts of Parliament from official sources. An Act is evidence only for the sections it enacts; check later amending Acts (listed here or not yet in the corpus) before treating a section as in force.
+
+| Act | Certified | Amends | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Colombo Port City Economic Commission Act, No. 11 of 2021 | 2021-05-27 |  | [text](legislation/2021/Colombo_Port_City_Economic_Commission_Act_No_11_of_2021.pdf.md) | [pdf](legislation/2021/Colombo_Port_City_Economic_Commission_Act_No_11_of_2021.pdf) | [source](https://www.parliament.lk/uploads/acts/gbills/english/6218.pdf) |
+| Colombo Port City Economic Commission (Amendment) Act, No. 1 of 2026 | 2026-01-20 | Colombo Port City Economic Commission Act, No. 11 of 2021 | [text](legislation/2026/Colombo_Port_City_Economic_Commission_Amendment_Act_No_1_of_2026.pdf.md) | [pdf](legislation/2026/Colombo_Port_City_Economic_Commission_Amendment_Act_No_1_of_2026.pdf) | [source](https://www.parliament.lk/uploads/bills/gbills/english/6411.pdf) |
+| Inland Revenue (Amendment) Act, No. 11 of 2026 | 2026-06-03 | Inland Revenue Act, No. 24 of 2017 | [text](legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf.md) | [pdf](legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf) | [source](https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf) |
