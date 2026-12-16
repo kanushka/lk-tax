@@ -151,6 +151,28 @@ class ForeignTaxCreditActCap(unittest.TestCase):
         self.assertEqual(r["credits"]["foreign_tax_credit"]["total"], "73000.00")
         self.assertEqual([w[:30] for w in r["warnings"] if w.startswith("Foreign tax credit on")], ["Foreign tax credit on A: the I"])
 
+    def literal_reading_warnings(self, r):
+        return [w for w in r["warnings"] if "s.2(3)(c)" in w]
+
+    def test_other_credits_warn_that_the_literal_reading_could_lower_the_credit(self):
+        business = [{"label": "overseas", "amount": "1000000", "source": "foreign_remitted", "foreign_tax_paid": "200000"}]
+        without = self.compute(business)
+        with_apit = run(facts("2025/2026", income={"employment": [{"amount": "2800000", "tax_withheld": "60000"}],
+                                                   "business": business}))
+        self.assertEqual(without["credits"]["foreign_tax_credit"]["total"], "105000.00")
+        self.assertEqual(with_apit["credits"]["foreign_tax_credit"]["total"], "105000.00")
+        self.assertEqual(self.literal_reading_warnings(without), [])
+        [warning] = self.literal_reading_warnings(with_apit)
+        for text in ("overseas", "s.81(4)", "does not reduce it", "Confirm with IRD"):
+            self.assertIn(text, warning)
+        self.assertNotIn("Rs.", warning)
+
+    def test_no_literal_reading_warning_when_it_could_not_lower_the_credit(self):
+        r = run(facts("2025/2026", income={"employment": [{"amount": "2800000", "tax_withheld": "60000"}], "business": [
+            {"label": "overseas", "amount": "1000000", "source": "foreign_remitted", "foreign_tax_paid": "50000"}]}))
+        self.assertEqual(r["credits"]["foreign_tax_credit"]["total"], "50000.00")
+        self.assertEqual(self.literal_reading_warnings(r), [])
+
     def test_draft_cages_follow_the_capped_credit(self):
         import draft_return
         d = draft_return.build(facts("2025/2026", income={"employment": [{"amount": "2800000"}], "business": [

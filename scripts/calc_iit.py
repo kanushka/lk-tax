@@ -490,6 +490,7 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     # Credits
     ftc_total = ZERO
     ftc_detail = []
+    ftc_given: list[tuple[Item, Decimal]] = []
     foreign_gross = sum((i.amount for i in foreign_items), ZERO)
     payers = [i for i in foreign_items if i.foreign_tax_paid > 0]
     if payers:
@@ -509,6 +510,7 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             if credit != guide_credit:
                 diverging.append((it, guide_credit, credit))
             ftc_total += credit
+            ftc_given.append((it, credit))
             ftc_detail.append({"label": it.label, "foreign_tax_paid": out.m(it.foreign_tax_paid),
                                "sri_lanka_tax_attributable": out.m(attributable),
                                "act_average_rate_cap": out.m(act_cap), "credit": out.m(credit)})
@@ -542,6 +544,14 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
     if facts.instalments_paid > 0:
         rules.get("credit_instalments", "instalments credited")
     other_credits = apit + ait_total + terminal_paid + gains_paid + facts.instalments_paid
+    if ftc_given and other_credits > 0 and taxable_income > 0:
+        literal_rate = max(ZERO, tax_balance + gains_tax + tax_terminal - other_credits) / taxable_income
+        lowered = [it.label for it, credit in ftc_given if credit > 0 and literal_rate * it.amount < credit]
+        if lowered:
+            warnings.append(f"Foreign tax credit on {', '.join(lowered)}: the Inland Revenue Act does not settle whether the "
+                            f"other tax credits (APIT, AIT/WHT, instalments and tax paid, s.2(3)(c)) reduce the average rate "
+                            f"of s.81(4). The calculator does not reduce it; a literal reading could allow a lower credit. "
+                            f"Confirm with IRD or a qualified tax professional.")
     credits_total = ftc_total + other_credits
     balance = tax_total - credits_total
     rules.get("refund_when_credits_exceed_tax", "balance payable or refund")

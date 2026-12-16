@@ -342,7 +342,7 @@
           "final_withholding_payments"
         ]
       },
-      "note": "Gains and terminal benefits are in taxable income (s.3) and taxed under s.2(3)(a) at First Schedule rates, so they enter both the tax and the taxable income; final withholding payments are taxed under s.2(1)(b), not s.2(1)(a), and left out of both. Not settled: s.81(4) computes the tax 'under subsection (3) of section 2 without any deduction for any foreign tax credit', and s.2(3)(c) also deducts other tax credits (APIT, AIT/WHT, instalments); read literally the average rate would fall with those credits. The calculator uses the tax before any credit and warns whenever this cap lowers the credit.",
+      "note": "Gains and terminal benefits are in taxable income (s.3) and taxed under s.2(3)(a) at First Schedule rates, so they enter both the tax and the taxable income; final withholding payments are taxed under s.2(1)(b), not s.2(1)(a), and left out of both. Not settled: s.81(4) computes the tax 'under subsection (3) of section 2 without any deduction for any foreign tax credit', and s.2(3)(c) also deducts other tax credits (APIT, AIT/WHT, instalments); read literally the average rate would fall with those credits. The calculator uses the tax before any credit and warns whenever this cap lowers the credit, and also when other tax credits exist and the literal reading could give a lower credit than the one allowed (no figure is stated for that reading).",
       "citations": [
         {
           "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",

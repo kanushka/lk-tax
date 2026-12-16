@@ -35,6 +35,8 @@ Both apply from 1 April 2025; set `residency` accordingly.
   [Inland_Revenue_Act_No_24_of_2017 p.89 "without any deduction for any foreign tax credit)"]. With
   little local income this cap is lower than the guide's figure. The draft takes the lower and
   warns with both; the taxpayer confirms with IRD or a professional before claiming more.
+  With APIT, AIT/WHT or other credits as well, the Act leaves open whether they lower that
+  average rate; the draft does not lower it and warns, so confirm with IRD.
 
 ## Collect
 
