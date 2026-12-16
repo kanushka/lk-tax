@@ -1371,7 +1371,7 @@
     },
     "return_not_required_apit_employee_small_interest": {
       "status": "confirmed",
-      "description": "No return is required from an individual whose tax payable relates exclusively to employment income from which the employer deducted APIT (s.94(1)(c)) and whose interest income for the year does not exceed Rs. 5,000 (s.94(1)(d), from 1 April 2025).",
+      "description": "No return is required from an individual whose tax payable relates exclusively to employment income from which the employer deducted APIT and on whom no tax is payable by instalment or on assessment under s.82(2)(b) or (c) (s.94(1)(c)), and whose interest income for the year does not exceed Rs. 5,000 (s.94(1)(d), from 1 April 2025).",
       "value": {
         "interest_income_max": "5000",
         "tax_payable_exclusively_on": "employment_income_with_apit_deducted"
@@ -1397,6 +1397,20 @@
           "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
           "quote": "relates exclusively to income from employment where the employer has deducted"
+        },
+        {
+          "document": "data/ird/legislation/2022/Inland_Revenue_Amendment_Act_No_45_of_2022.pdf",
+          "page": 14,
+          "sha256": "23b1485cbf651508fd7ed93b3e80a61fb3e8816225b49abb75fc3caaa28a2a27",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._45_2022_E.pdf",
+          "quote": "no tax shall be payable under paragraph (b) or (c) of subsection (2)"
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 89,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_24_2017_E.pdf",
+          "quote": "in the case of tax payable on assessment"
         },
         {
           "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",

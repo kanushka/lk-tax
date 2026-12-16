@@ -109,6 +109,39 @@ class Act11Calculator(unittest.TestCase):
                                            "rent": [{"amount": "1000"}]}))
         self.assertFalse(any("s.94(1)(c),(d)" in n for n in r["notes"]))
 
+    def test_return_exemption_needs_no_tax_payable_on_assessment(self):
+        # Salary 3,000,000 less relief 1,800,000: 1,000,000 at 6% + 200,000 at 18% = 96,000.
+        def result(apit, interest=None):
+            income = {"employment": [{"amount": "3000000", "tax_withheld": apit}]}
+            if interest:
+                income["interest"] = [{"amount": interest, "tax_withheld": "0"}]
+            return run(facts("2025/2026", income=income))
+
+        def exempt(r):
+            return any(n.startswith("A return may not be required") for n in r["notes"])
+
+        def not_relied_on(r):
+            return [n for n in r["notes"] if "should not be relied on" in n]
+
+        underpaid = result("72000")
+        self.assertEqual(D(underpaid["balance_payable"]), D("24000"))
+        self.assertFalse(exempt(underpaid))
+        self.assertEqual(len(not_relied_on(underpaid)), 1)
+        self.assertNotIn("confirm with IRD", not_relied_on(underpaid)[0])
+
+        interest_only = result("96000", "4000")
+        self.assertEqual(D(interest_only["balance_payable"]), D("720"))
+        self.assertFalse(exempt(interest_only))
+        self.assertEqual(len(not_relied_on(interest_only)), 1)
+        self.assertIn("confirm with IRD", not_relied_on(interest_only)[0])
+
+        for apit in ("96000", "306000"):
+            with self.subTest(apit=apit):
+                r = result(apit)
+                self.assertEqual(D(r["balance_payable"]), 0)
+                self.assertTrue(exempt(r))
+                self.assertFalse(not_relied_on(r))
+
     def test_approved_charity_records_which_institutions_qualify(self):
         r = run(facts("2025/2026", income={"employment": [{"amount": "3000000"}]},
                       qualifying_payments={"approved_charity": "10000"}))

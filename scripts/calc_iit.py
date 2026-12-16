@@ -577,9 +577,21 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             and all(i.tax_withheld > 0 for i in employment_items) and not facts.instalments_paid):
         limit = rules.dec("return_not_required_apit_employee_small_interest",
                           "whether a return is required", "interest_income_max")
-        if interest_sum <= limit:
-            notes.append(f"A return may not be required: tax relates only to employment income with APIT deducted and "
-                         f"interest is not more than Rs. {limit:f} (s.94(1)(c),(d)). A refund is claimed only through a return.")
+        if interest_sum <= limit and balance_payable == 0:
+            notes.append(f"A return may not be required: tax relates only to employment income with APIT deducted, "
+                         f"interest is not more than Rs. {limit:f} and no tax is payable on assessment (s.94(1)(c),(d)). "
+                         f"A refund is claimed only through a return.")
+        elif interest_sum <= limit:
+            note = (f"The exemption from filing a return in s.94(1)(c),(d) should not be relied on: Rs. "
+                    f"{out.m(balance_payable)} is still payable on assessment (s.82(2)(c)), and s.94(1)(c) needs no tax "
+                    f"payable under s.82(2)(b) or (c). The return and payment dates apply.")
+            if interest_sum > 0:
+                without_interest = {**raw_facts, "income": {k: v for k, v in raw_facts["income"].items() if k != "interest"}}
+                if Decimal(compute(without_interest, rules_dir, validate_rules)["balance_payable"]) == 0:
+                    note += (" The balance arises only from interest within the Rs. "
+                             f"{limit:f} limit of s.94(1)(d), which refers to an individual in s.94(1)(c); how the two "
+                             f"fit is not settled, so confirm with IRD.")
+            notes.append(note)
 
     if facts.senior_citizen:
         rules.get("senior_citizen_manual_filing", "senior citizen filing option")
