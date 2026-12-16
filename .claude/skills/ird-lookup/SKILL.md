@@ -7,7 +7,8 @@ description: Use when answering a Sri Lanka tax question, producing a tax estima
 
 Find evidence through the index and text sidecars. The PDFs are the evidence; sidecars
 (`X.pdf` -> `X.pdf.md`) are for finding only. Boundaries and privacy rules are in
-[AGENTS.md](../../../AGENTS.md).
+[AGENTS.md](../../../AGENTS.md). Explaining the answer to a taxpayer is `tax-advisor`'s job;
+preparing their return is `tax-filing`'s.
 
 ## Steps
 
@@ -40,6 +41,19 @@ Find evidence through the index and text sidecars. The PDFs are the evidence; si
    sidecar as evidence.
 7. If the index and sidecars do not cover the question, say the corpus lacks it. Do
    not fall back to memory.
+
+## Already-curated evidence
+
+Start here before searching; each entry cites its page, which you still open to confirm.
+
+- Rates, reliefs, thresholds, credits, due dates: `data/rules/<YYYY-YYYY>.json`, each rule
+  cited to the enacted Act and the IRD guide; an `unconfirmed` rule names what would settle
+  it. Amounts of tax come from `scripts/calc_iit.py`, never from hand arithmetic.
+- Return cages, labels, printed formulas and supporting documents:
+  `data/forms/<YYYY-YYYY>/field_map.json`.
+- Payment and filing dates with payment codes: the IRD tax calendar,
+  `data/ird/forms/individual/general/tax-calendar/`, and page 4 of that year's return guide.
+- Provisions of the Act: `data/ird/legislation/SECTIONS.md` (step 3).
 
 ## Commands
 
