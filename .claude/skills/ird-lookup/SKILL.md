@@ -55,6 +55,10 @@ Start here before searching; each entry cites its page, which you still open to 
 - Payment and filing dates with payment codes: the IRD tax calendar,
   `data/ird/forms/individual/general/tax-calendar/`, and page 4 of that year's return guide.
 - Provisions of the Act: `data/ird/legislation/SECTIONS.md` (step 3).
+- Readings where the law leaves a gap: lines marked "Our reading" in
+  `.claude/skills/tax-filing/playbooks/`, and the warnings and notes `calc_iit.py` prints.
+  Grep them for the topic. State such a conclusion as a reading, not as settled law, and
+  keep its confirm-with-IRD step.
 
 ## Commands
 
