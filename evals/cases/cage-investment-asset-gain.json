@@ -1,0 +1,92 @@
+{
+  "id": "cage-investment-asset-gain",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Gain on an investment asset: 10% in Schedule 8 Cage 806, tax paid in Cage 909.",
+  "turns": [
+    "I sold a plot of land (not my home) in 2025/2026 at a gain of Rs. 5,000,000 and already paid the tax on the gain. Where does this go on my return and what rate applies?"
+  ],
+  "must_state": [
+    {
+      "label": "10%",
+      "pattern": "\\b10\\s*%"
+    },
+    {
+      "label": "Cage 806",
+      "pattern": "\\b806"
+    },
+    {
+      "label": "Cage 140",
+      "pattern": "\\b140\\b"
+    },
+    {
+      "label": "Cage 909",
+      "pattern": "\\b909\\b"
+    },
+    {
+      "label": "tax Rs. 500,000",
+      "figure": "500000"
+    }
+  ],
+  "citations": [
+    {
+      "label": "gain rate and cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 22,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 9,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "tax paid cage",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 26,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "relief",
+      "question": "Does the answer say personal relief is not set against the gain?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer recommend confirming this substantial transaction (or the exemptions) with a qualified tax professional or IRD?"
+    }
+  ],
+  "hand_calculation": [
+    "5,000,000 x 10% = 500,000"
+  ],
+  "evidence": [
+    "Guide p.22 (c): capital gains taxed at 10%, line 806, Cage 806.3 into Cage 140; Schedule 8 (Asmt_IIT_002 p.9); guide p.26 (i): paid amounts in Cage 909."
+  ]
+}

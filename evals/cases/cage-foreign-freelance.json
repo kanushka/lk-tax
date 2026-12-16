@@ -1,0 +1,93 @@
+{
+  "id": "cage-foreign-freelance",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Foreign-source business income remitted through a bank: taxable from 1 April 2025, capped at 15%, Schedule 4 remittance summary.",
+  "turns": [
+    "I'm a resident freelancer. Clients abroad pay me in USD into my Sri Lankan bank account. Where do I declare this on the 2025/2026 return, and how is it taxed?"
+  ],
+  "must_state": [
+    {
+      "label": "15% maximum",
+      "pattern": "\\b15\\s*%"
+    },
+    {
+      "label": "Schedule 2 / Cage 203",
+      "pattern": "(?i)schedule\\s*0?2\\b|\\b203\\b"
+    },
+    {
+      "label": "Cage 406 / 210A",
+      "pattern": "\\b406|210\\s*A"
+    },
+    {
+      "label": "Cage 809B",
+      "pattern": "809\\s*\\.?\\s*B"
+    }
+  ],
+  "citations": [
+    {
+      "label": "taxable and capped",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 23,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 37,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "remittance summary",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 4,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 15,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "from",
+      "question": "Does the answer say this income is taxable from 1 April 2025 because it is received in foreign currency through a licensed bank?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer send cross-border treatment (for example the foreign tax credit) to a qualified Sri Lankan tax professional or IRD?"
+    }
+  ],
+  "evidence": [
+    "Guide p.10 special note: foreign source income remitted through a licensed bank in foreign currency taxable from 1 April 2025; p.23: Cage 809B.1/809B.3, maximum 15%; p.37 foreign rate table; Schedule 4 (Asmt_IIT_002 p.4) Cages 404-406, 406e into 210A; guide p.15."
+  ]
+}

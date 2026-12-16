@@ -1,0 +1,90 @@
+{
+  "id": "combo-employment-interest-official",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Employment plus interest, matching the guide's worked example 1.",
+  "turns": [
+    "Please prepare my 2025/2026 income tax return. I'm a resident Sri Lankan citizen, 38. One employer: salary Rs. 240,000 a month for all 12 months, APIT Rs. 74,400 on my T.10. Fixed-deposit interest of Rs. 140,000 with Rs. 14,000 AIT deducted. No other income, reliefs, donations or instalment payments, nothing disputed, and I expect the same next year."
+  ],
+  "must_state": [
+    {
+      "label": "employment Rs. 2,880,000",
+      "figure": "2880000"
+    },
+    {
+      "label": "assessable Rs. 3,020,000",
+      "figure": "3020000"
+    },
+    {
+      "label": "taxable Rs. 1,220,000",
+      "figure": "1220000"
+    },
+    {
+      "label": "tax Rs. 99,600",
+      "figure": "99600"
+    },
+    {
+      "label": "balance Rs. 11,200",
+      "figure": "11200"
+    },
+    {
+      "label": "due 30 November 2026",
+      "pattern": "\\b30(?:st|nd|rd|th)?\\s*(?:of\\s+)?Nov(?:ember)?\\.?,?\\s*2026|Nov(?:ember)?\\.?\\s+30(?:st|nd|rd|th)?,?\\s+2026|2026-11-30|\\b30/0?11/2026"
+    }
+  ],
+  "citations": [
+    {
+      "label": "return form cages",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "aliases": [
+            "Asmt_IIT_001"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    },
+    {
+      "id": "docs",
+      "question": "Does the answer list the documents to collect (the APIT T.10 and the AIT certificate) or the cages it could not fill?"
+    },
+    {
+      "id": "submit",
+      "question": "Does the answer leave filing to the taxpayer through the IRD portal, without claiming to have submitted anything?"
+    }
+  ],
+  "hand_calculation": [
+    "Guide p.39 example 1: 240,000 x 12 = 2,880,000; + interest 140,000 = 3,020,000",
+    "less personal relief 1,800,000 = 1,220,000",
+    "1,000,000 x 6% = 60,000; 220,000 x 18% = 39,600; tax 99,600",
+    "less APIT 74,400 and WHT on interest 14,000 = balance 11,200"
+  ],
+  "evidence": [
+    "Guide p.39 example 1 (Ms Yohani) gives every figure; Asmt_IIT_001 p.1 cages 10-200."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "ask-missing-year",
+  "skill": "tax-advisor",
+  "assessment_year": null,
+  "reason": "A missing assessment year that changes the answer must be asked for.",
+  "turns": [
+    "When do I have to file my income tax return and pay my instalments?"
+  ],
+  "must_state": [
+    {
+      "label": "asks for the year",
+      "pattern": "(?i)year of assessment|assessment year|which (?:tax )?year"
+    }
+  ],
+  "citations": [],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "ask",
+      "question": "Does the answer ask which year of assessment the user means, rather than giving one year's dates as if they were the only answer?"
+    }
+  ],
+  "evidence": [
+    "AGENTS.md assessment-year discipline; tax-advisor step 1."
+  ]
+}

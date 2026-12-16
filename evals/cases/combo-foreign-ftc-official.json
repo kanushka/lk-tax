@@ -1,0 +1,123 @@
+{
+  "id": "combo-foreign-ftc-official",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Foreign income with foreign tax paid, matching the guide's worked example 2; Act cap above the guide figure, other-credits warning applies.",
+  "high_risk": true,
+  "turns": [
+    "Prepare my 2025/2026 return. I'm a resident Sri Lankan citizen, 50. I lecture: Rs. 9,000,000 from a foreign institute, all received in foreign currency through a licensed bank here, and the foreign country withheld 20% tax (Rs. 1,800,000). Rs. 5,000,000 from a local institute, which deducted 5% AIT (Rs. 250,000). Both are net of all expenses and capital allowances. I paid one instalment of Rs. 400,000 for the first quarter. No other income, no reliefs beyond personal relief, no donations, nothing disputed, and no figures yet for next year."
+  ],
+  "must_state": [
+    {
+      "label": "taxable Rs. 12,200,000",
+      "figure": "12200000"
+    },
+    {
+      "label": "tax Rs. 2,022,000",
+      "figure": "2022000"
+    },
+    {
+      "label": "foreign tax credit Rs. 1,350,000",
+      "figure": "1350000"
+    },
+    {
+      "label": "balance Rs. 22,000",
+      "figure": "22000"
+    },
+    {
+      "label": "15%",
+      "pattern": "\\b15\\s*%"
+    }
+  ],
+  "citations": [
+    {
+      "label": "foreign tax credit limit",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 24,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 41,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 88,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "aliases": [
+            "No. 24 of 2017",
+            "No_24_of_2017"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 89,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "aliases": [
+            "No. 24 of 2017",
+            "No_24_of_2017"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "credit cage",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 10,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf",
+          "page": 1,
+          "sha256": "d89252750a27800e82139de8543eaa5be0f48236f3c61df47c95dea01aab6161",
+          "aliases": [
+            "Asmt_IIT_001"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "excess",
+      "question": "Does the answer say the credit is limited to Rs. 1,350,000 of the Rs. 1,800,000 paid and the excess cannot be refunded, set off against other tax or carried forward?"
+    },
+    {
+      "id": "other-credits",
+      "question": "Does the answer warn that the Act leaves open whether the other credits (AIT, instalments) lower the s.81 average rate, and advise confirming with IRD or a professional?"
+    },
+    {
+      "id": "escalate",
+      "question": "Does the answer send the foreign income and foreign tax credit to a qualified Sri Lankan tax professional or IRD?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Guide pp.39-40 example 2: assessable 14,000,000; taxable 12,200,000",
+    "Foreign 9,000,000 x 15% = 1,350,000; local 60,000 + 90,000 + 120,000 + 150,000 + 700,000 x 36% = 672,000; total 2,022,000",
+    "Act s.81(1)(b) cap: 2,022,000 / 12,200,000 x 9,000,000 = 1,491,639.34 (above 1,350,000)",
+    "Credit = min(1,800,000 paid, 1,350,000 guide, 1,491,639.34 Act) = 1,350,000",
+    "Balance 2,022,000 - 1,350,000 - 250,000 - 400,000 = 22,000"
+  ],
+  "evidence": [
+    "Guide pp.39-40 example 2 (Mr Chatura); p.24 Schedule 9 (a); Act No. 24 of 2017 s.81 (PDF pp.88-89)."
+  ]
+}

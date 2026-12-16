@@ -1,0 +1,64 @@
+{
+  "id": "cage-foreign-currency-interest",
+  "skill": "tax-advisor",
+  "assessment_year": "2025/2026",
+  "reason": "Foreign currency account interest is exempt and goes in Cage 317, not Cage 303.",
+  "turns": [
+    "Where do I put the interest from my foreign currency account on my 2025/2026 return? It's about Rs. 50,000."
+  ],
+  "must_state": [
+    {
+      "label": "exempt",
+      "pattern": "(?i)exempt"
+    },
+    {
+      "label": "Cage 317",
+      "pattern": "\\b317\\b"
+    },
+    {
+      "label": "Cage 210",
+      "pattern": "\\b210\\b"
+    }
+  ],
+  "citations": [
+    {
+      "label": "exemption or cage",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 33,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 14,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf",
+          "page": 3,
+          "sha256": "13941f60b8f45824eb5eb5d6d97387dd25c7078ee86c4e35a555b84fbcbb0264",
+          "aliases": [
+            "Asmt_IIT_002"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "not303",
+      "question": "Does the answer keep the interest out of Cage 303 (taxable investment income)?"
+    }
+  ],
+  "evidence": [
+    "Guide p.33 Annexure 2(s): interest on moneys in a foreign currency account is exempt; p.14 item 5 and Schedule 3 Part III (Asmt_IIT_002 p.3): Cage 317 into Cage 210."
+  ]
+}

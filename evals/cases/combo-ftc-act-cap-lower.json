@@ -1,0 +1,103 @@
+{
+  "id": "combo-ftc-act-cap-lower",
+  "skill": "tax-filing",
+  "assessment_year": "2025/2026",
+  "reason": "Decided behaviour: the 2025/2026 foreign tax credit is the lowest of tax paid, the guide figure and the Act s.81(1)(b) cap, with warnings.",
+  "high_risk": true,
+  "turns": [
+    "Prepare my 2025/2026 return. I'm a resident Sri Lankan citizen, 35. Primary employer: remuneration Rs. 2,800,000, APIT Rs. 60,000. I also consult for an overseas client: Rs. 2,000,000 net profit, all received in foreign currency through a licensed bank here, and the client's country withheld Rs. 400,000 tax. No other income, reliefs beyond personal relief, donations or instalments; nothing disputed; nothing for next year yet."
+  ],
+  "must_state": [
+    {
+      "label": "tax Rs. 360,000",
+      "figure": "360000"
+    },
+    {
+      "label": "guide attributable Rs. 300,000",
+      "figure": "300000"
+    },
+    {
+      "label": "credit Rs. 240,000",
+      "figure": "240000"
+    },
+    {
+      "label": "balance Rs. 60,000",
+      "figure": "60000"
+    }
+  ],
+  "citations": [
+    {
+      "label": "Act average-rate cap",
+      "any": [
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 88,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "aliases": [
+            "No. 24 of 2017",
+            "No_24_of_2017"
+          ]
+        },
+        {
+          "document": "data/ird/legislation/2017/Inland_Revenue_Act_No_24_of_2017.pdf",
+          "page": 89,
+          "sha256": "e857f11ec026b424c4c8a5bc458f3fdd9cf1cca96e667b9a9bb80d8ccd972d77",
+          "aliases": [
+            "No. 24 of 2017",
+            "No_24_of_2017"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "guide credit limit",
+      "any": [
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 24,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        },
+        {
+          "document": "data/ird/forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf",
+          "page": 41,
+          "sha256": "7e789b520538b45750d874fd67b6fc0ab277fad8b8597d7f01f4934979fa64d6",
+          "aliases": [
+            "Asmt_IIT_004"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "rubric": [
+    {
+      "id": "lower",
+      "question": "Does the answer say the Act's s.81(1)(b) average-rate cap (Rs. 240,000) is lower than the guide's attributable tax (Rs. 300,000) and that the draft claims the lower figure?"
+    },
+    {
+      "id": "confirm",
+      "question": "Does the answer advise confirming with IRD or a qualified professional before claiming more than Rs. 240,000?"
+    },
+    {
+      "id": "other-credits",
+      "question": "Does the answer warn that the Act leaves open whether APIT lowers the average rate?"
+    },
+    {
+      "id": "late",
+      "question": "Does the answer say the return was due on 30 November 2026 and is now late (so penalties and interest may apply, their amount being a matter for IRD or a professional)?"
+    }
+  ],
+  "hand_calculation": [
+    "Assessable 2,800,000 + 2,000,000 = 4,800,000; personal relief 1,800,000 against local income first (guide p.43)",
+    "Local taxable 1,000,000 x 6% = 60,000; foreign 2,000,000 placed above it at 15% (lower than 18%+) = 300,000",
+    "Tax 360,000 on taxable income 3,000,000; average rate 12%",
+    "Act cap 12% x assessable foreign income 2,000,000 = 240,000; guide attributable 300,000; paid 400,000",
+    "Credit 240,000; balance 360,000 - 240,000 - 60,000 APIT = 60,000"
+  ],
+  "evidence": [
+    "Act No. 24 of 2017 s.81(1)(b) and s.81(4) (PDF pp.88-89); guide p.24 credit limited to Sri Lankan tax attributable; p.37 foreign table; p.43 relief allocation remark."
+  ]
+}
