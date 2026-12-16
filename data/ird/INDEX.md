@@ -82,17 +82,131 @@ Tax types: `income_tax`, `apit`, `wht_ait`, `vat`, `svat`, `sscl`, `other`
 
 ## Individual forms
 
-| Year | Document | Text | PDF | Source |
-| --- | --- | --- | --- | --- |
-| 2025-2026 | Return of Income (Asmt_IIT_001_E) | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2025_2026_E.pdf) |
-| 2025-2026 | Schedules to Return of Income (Asmt_IIT_002_E) | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2025_2026_E.pdf) |
-| 2025-2026 | Statement of Assets and Liabilities (Asmt_IIT_003_E) | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_003_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_003_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2025_2026_E.pdf) |
-| 2025-2026 | Guide to filling the Return and Schedules (Asmt_IIT_004_E) | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf) |
-| 2025-2026 | Statement of Estimated Income Tax Payable (SET_E) | [text](forms/individual/2025-2026/estimated-tax/SET_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_2025_2026_E.pdf) |
-| 2025-2026 | Statement of Estimated Tax - Credit Schedule | [text](forms/individual/2025-2026/estimated-tax/SET_Schedule_25_26%28Tax_Credit%29_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_Schedule_25_26%28Tax_Credit%29_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_Schedule_25_26%28Tax_Credit%29_E.pdf) |
-| 2025-2026 | Guide to estimated tax and quarterly instalments (SET-E 2025/2026) | [text](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf) |
-| 2025-2026 | APIT/T.10 Certificate of Income Tax Deductions (2025/2026, amended) | [text](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf.md) | [pdf](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2526_AMD_EST.pdf) |
-| 2026-2027 | not published on source page |  |  |  |
+Pick the assessment year first and use only that year's forms. Year-independent forms (registration, declarations, refunds, clearances, tax calendar) follow the year tables. "Missing from source" means IRD no longer lists the document; the copy is kept as evidence.
+
+### Y/A 2026/2027
+
+Return of income pack not published on source page yet; do not substitute an earlier year's return.
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Estimated tax and instalments | Declaration of Tax Amount Payable / Not Payable in Installments - [SEC/2026/SA/01] | listed | [text](forms/individual/2026-2027/estimated-tax/SEC_2026_SA_01_E.pdf.md) | [pdf](forms/individual/2026-2027/estimated-tax/SEC_2026_SA_01_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_2021_Doc/SEC_2026_SA_01_E.pdf) |
+| Estimated tax and instalments | Declaration of Tax Amount Payable / Not Payable in Installments - [SEC/2026/SA/02] | listed | [text](forms/individual/2026-2027/estimated-tax/SEC_2026_SA_02_E.pdf.md) | [pdf](forms/individual/2026-2027/estimated-tax/SEC_2026_SA_02_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_2021_Doc/SEC_2026_SA_02_E.pdf) |
+| Estimated tax and instalments | Statement of Tax Credit Schedule - [STCS_E_2026] | listed | [text](forms/individual/2026-2027/estimated-tax/STCS_2026_E.pdf.md) | [pdf](forms/individual/2026-2027/estimated-tax/STCS_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_2021_Doc/STCS_2026_E.pdf) |
+
+### Y/A 2025/2026
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Return of income pack | Return of Income - [Asmt_IIT_001_E] | listed | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_001_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2025_2026_E.pdf) |
+| Return of income pack | Schedules to Return of Income - [Asmt_IIT_002_E] | listed | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_002_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2025_2026_E.pdf) |
+| Return of income pack | Statement of Assets and Liabilities - [Asmt_IIT_003_E] | listed | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_003_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_003_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2025_2026_E.pdf) |
+| Return of income pack | Guide to filling the Return & Schedules - [Asmt_IIT_004_E] | listed | [text](forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IIT_004_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2025_2026_E.pdf) |
+| Return of income pack | Format for Affidavit under Section 135 of the IR Act -[Asmt/IT/2026_01] | listed | [text](forms/individual/2025-2026/return-pack/Asmt_IT_2026_01_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Asmt_IT_2026_01_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IT_2026_01_E.pdf) |
+| Return of income pack | Guide to File Individual Return of Income Online | listed | [text](forms/individual/2025-2026/return-pack/Guide_to_IIT_2526_E.pdf.md) | [pdf](forms/individual/2025-2026/return-pack/Guide_to_IIT_2526_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Guide_to_IIT_2526_E.pdf) |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2025/2026 (Amended) - A.P.I.T. /T. 10 (2026-Amended) | listed | [text](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf.md) | [pdf](forms/individual/2025-2026/employment-credit/APIT_T10_2526_AMD_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2526_AMD_EST.pdf) |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2025/2026 - (A.P.I.T/T.10/(2026)) | listed | [text](forms/individual/2025-2026/employment-credit/APIT_T10_2526_EST.pdf.md) | [pdf](forms/individual/2025-2026/employment-credit/APIT_T10_2526_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2526_EST.pdf) |
+| Estimated tax and instalments | Statement of Estimated Income Tax Payable [Set_E] | listed | [text](forms/individual/2025-2026/estimated-tax/SET_2025_2026_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_2025_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_2025_2026_E.pdf) |
+| Estimated tax and instalments | Instructions for completion The Statement of Estimated Tax Payable and Payment of Quarterly Instalments [SET- E 2025/2026] | listed | [text](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_25_26_Detail_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_25_26_Detail_Guide_E.pdf) |
+| Estimated tax and instalments | Statement of Estimated Tax (SET) - Credit Schedule | listed | [text](forms/individual/2025-2026/estimated-tax/SET_Schedule_25_26%28Tax_Credit%29_E.pdf.md) | [pdf](forms/individual/2025-2026/estimated-tax/SET_Schedule_25_26%28Tax_Credit%29_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_Schedule_25_26%28Tax_Credit%29_E.pdf) |
+
+### Y/A 2024/2025
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Return of income pack | Return of Income - [Asmt_IIT_001_E] | listed | [text](forms/individual/2024-2025/return-pack/Asmt_IIT_001_2024_2025_E.pdf.md) | [pdf](forms/individual/2024-2025/return-pack/Asmt_IIT_001_2024_2025_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2024_2025_E.pdf) |
+| Return of income pack | Schedules to Return of Income - [Asmt_IIT_002_E] | listed | [text](forms/individual/2024-2025/return-pack/Asmt_IIT_002_2024_2025_E.pdf.md) | [pdf](forms/individual/2024-2025/return-pack/Asmt_IIT_002_2024_2025_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2024_2025_E.pdf) |
+| Return of income pack | Statement of Assets and Liabilities - [Asmt_IIT_003_E] | listed | [text](forms/individual/2024-2025/return-pack/Asmt_IIT_003_2024_2025_E.pdf.md) | [pdf](forms/individual/2024-2025/return-pack/Asmt_IIT_003_2024_2025_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2024_2025_E.pdf) |
+| Return of income pack | Guide to filling the Return & Schedules - [Asmt_IIT_004_E] | listed | [text](forms/individual/2024-2025/return-pack/Asmt_IIT_004_2024_2025_E.pdf.md) | [pdf](forms/individual/2024-2025/return-pack/Asmt_IIT_004_2024_2025_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2024_2025_E.pdf) |
+| Return of income pack | Guide to File Individual Return of Income Online | listed | [text](forms/individual/2024-2025/return-pack/Guide_to_IIT_2425_E.pdf.md) | [pdf](forms/individual/2024-2025/return-pack/Guide_to_IIT_2425_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Guide_to_IIT_2425_E.pdf) |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2024/2025 - (A.P.I.T/T.10/D(New)) | listed | [text](forms/individual/2024-2025/employment-credit/APIT_T10_2425_EST.pdf.md) | [pdf](forms/individual/2024-2025/employment-credit/APIT_T10_2425_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2425_EST.pdf) |
+| Refunds | Application for Refund of Advance Income Tax Deducted on Interest (Senior Citizens) - 2024/2025 - RFN/WHT/02-E | listed | [text](forms/individual/2024-2025/refunds/RFN_WHT_02_2425_E.pdf.md) | [pdf](forms/individual/2024-2025/refunds/RFN_WHT_02_2425_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Se_Refund/RFN_WHT_02_2425_E.pdf) |
+| estimated tax statement | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+| estimated tax credit schedule | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+| estimated tax guide | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+
+### Y/A 2023/2024
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Return of income pack | Return of Income - [Asmt_IIT_001_E] | listed | [text](forms/individual/2023-2024/return-pack/Asmt_IIT_001_2023_2024_E.pdf.md) | [pdf](forms/individual/2023-2024/return-pack/Asmt_IIT_001_2023_2024_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2023_2024_E.pdf) |
+| Return of income pack | Schedules to Return of Income - [Asmt_IIT_002_E] | listed | [text](forms/individual/2023-2024/return-pack/Asmt_IIT_002_2023_2024_E.pdf.md) | [pdf](forms/individual/2023-2024/return-pack/Asmt_IIT_002_2023_2024_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2023_2024_E.pdf) |
+| Return of income pack | Statement of Assets and Liabilities - [Asmt_IIT_003_E] | listed | [text](forms/individual/2023-2024/return-pack/Asmt_IIT_003_2023_2024_E.pdf.md) | [pdf](forms/individual/2023-2024/return-pack/Asmt_IIT_003_2023_2024_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2023_2024_E.pdf) |
+| Return of income pack | Guide to filling the Return & Schedules - [Asmt_IIT_004_E] | listed | [text](forms/individual/2023-2024/return-pack/Asmt_IIT_004_2023_2024_E.pdf.md) | [pdf](forms/individual/2023-2024/return-pack/Asmt_IIT_004_2023_2024_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2023_2024_E.pdf) |
+| Return of income pack | Guide to File Individual Return of Income Online | listed | [text](forms/individual/2023-2024/return-pack/Guide_to_IIT_2324.pdf.md) | [pdf](forms/individual/2023-2024/return-pack/Guide_to_IIT_2324.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Guide_to_IIT_2324.pdf) |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2023/2024 - (A.P.I.T/T.10/D(New)) | listed | [text](forms/individual/2023-2024/employment-credit/APIT_T10_2324_EST.pdf.md) | [pdf](forms/individual/2023-2024/employment-credit/APIT_T10_2324_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2324_EST.pdf) |
+| Estimated tax and instalments | Statement of Estimated Income Tax Payable [SET_E] - 2023/2024 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2023-2024/estimated-tax/SET_2324_E.pdf.md) | [pdf](forms/individual/2023-2024/estimated-tax/SET_2324_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_2324_E.pdf) |
+| Estimated tax and instalments | Instructions for completion of the Statement of Estimated Tax Payable - 2023/2024 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2023-2024/estimated-tax/SET_23_24_Detail_Guide_E.pdf.md) | [pdf](forms/individual/2023-2024/estimated-tax/SET_23_24_Detail_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_23_24_Detail_Guide_E.pdf) |
+| Estimated tax and instalments | Statement of Estimated Tax (SET) - Credit Schedule - 2023/2024 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2023-2024/estimated-tax/SET_Schedule_23_24%28Tax_Credit%29_E.pdf.md) | [pdf](forms/individual/2023-2024/estimated-tax/SET_Schedule_23_24%28Tax_Credit%29_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_Schedule_23_24%28Tax_Credit%29_E.pdf) |
+| Refunds | Application for Refund of Advance Income Tax Deducted on Interest (Senior Citizens) - 2023/2024 - RFN/WHT/02 – E | listed | [text](forms/individual/2023-2024/refunds/RFN_WHT_02_E.pdf.md) | [pdf](forms/individual/2023-2024/refunds/RFN_WHT_02_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Se_Refund/RFN_WHT_02_E.pdf) |
+
+### Y/A 2022/2023
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Return of income pack | Return of Income - [Asmt_IIT_001_E] | listed | [text](forms/individual/2022-2023/return-pack/Asmt_IIT_001_2022_2023_E.pdf.md) | [pdf](forms/individual/2022-2023/return-pack/Asmt_IIT_001_2022_2023_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2022_2023_E.pdf) |
+| Return of income pack | Schedules to Return of Income - [Asmt_IIT_002_E] | listed | [text](forms/individual/2022-2023/return-pack/Asmt_IIT_002_2022_2023_E.pdf.md) | [pdf](forms/individual/2022-2023/return-pack/Asmt_IIT_002_2022_2023_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2022_2023_E.pdf) |
+| Return of income pack | Statement of Assets and Liabilities - [Asmt_IIT_003_E] | listed | [text](forms/individual/2022-2023/return-pack/Asmt_IIT_003_2022_2023_E.pdf.md) | [pdf](forms/individual/2022-2023/return-pack/Asmt_IIT_003_2022_2023_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2022_2023_E.pdf) |
+| Return of income pack | Guide to filling the Return & Schedules - [Asmt_IIT_004_E] | listed | [text](forms/individual/2022-2023/return-pack/Asmt_IIT_004_2022_2023_E.pdf.md) | [pdf](forms/individual/2022-2023/return-pack/Asmt_IIT_004_2022_2023_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2022_2023_E.pdf) |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2022/2023 - (A.P.I.T/T.10/D(New)) | listed | [text](forms/individual/2022-2023/employment-credit/APIT_T10_2223_EST.pdf.md) | [pdf](forms/individual/2022-2023/employment-credit/APIT_T10_2223_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2223_EST.pdf) |
+| estimated tax statement | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+| estimated tax credit schedule | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+| estimated tax guide | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+| online filing guide | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+
+### Y/A 2021/2022
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Return of income pack | Return of Income - [Asmt_IIT_001_E] | listed | [text](forms/individual/2021-2022/return-pack/Asmt_IIT_001_2021_2022_E.pdf.md) | [pdf](forms/individual/2021-2022/return-pack/Asmt_IIT_001_2021_2022_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_001_2021_2022_E.pdf) |
+| Return of income pack | Schedules to Return of Income - [Asmt_IIT_002_E] | listed | [text](forms/individual/2021-2022/return-pack/Asmt_IIT_002_2021_2022_E.pdf.md) | [pdf](forms/individual/2021-2022/return-pack/Asmt_IIT_002_2021_2022_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_002_2021_2022_E.pdf) |
+| Return of income pack | Statement of Assets and Liabilities - [Asmt_IIT_003_E] | listed | [text](forms/individual/2021-2022/return-pack/Asmt_IIT_003_2021_2022_E.pdf.md) | [pdf](forms/individual/2021-2022/return-pack/Asmt_IIT_003_2021_2022_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_003_2021_2022_E.pdf) |
+| Return of income pack | Guide to filling the Return & Schedules - [Asmt_IIT_004_E] | listed | [text](forms/individual/2021-2022/return-pack/Asmt_IIT_004_2021_2022_E.pdf.md) | [pdf](forms/individual/2021-2022/return-pack/Asmt_IIT_004_2021_2022_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_Individuals_Doc/Asmt_IIT_004_2021_2022_E.pdf) |
+| Estimated tax and instalments | Instructions for completion of the Statement of Estimated Tax Payable - 2021/2022 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2021-2022/estimated-tax/SET_21_22_Detail_Guide_E.pdf.md) | [pdf](forms/individual/2021-2022/estimated-tax/SET_21_22_Detail_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_21_22_Detail_Guide_E.pdf) |
+| Estimated tax and instalments | Statement of Estimated Income Tax Payable [SET_E] - 2021/2022 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2021-2022/estimated-tax/SET_21_22_E.pdf.md) | [pdf](forms/individual/2021-2022/estimated-tax/SET_21_22_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_21_22_E.pdf) |
+| Estimated tax and instalments | Statement of Estimated Tax (SET) - Credit Schedule - 2021/2022 (not linked on the Forms page) | served by IRD, not linked on page | [text](forms/individual/2021-2022/estimated-tax/SET_Schedule_21_22%28Tax_Credit%29_E.pdf.md) | [pdf](forms/individual/2021-2022/estimated-tax/SET_Schedule_21_22%28Tax_Credit%29_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/IT_SET_Doc/SET_Schedule_21_22%28Tax_Credit%29_E.pdf) |
+| online filing guide | not served by ird.gov.lk at the URLs tried |  |  |  |  |
+
+### Y/A 2020/2021
+
+No return of income pack listed on the source page for this year.
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2020/2021 - (A.P.I.T/T.10/D) | listed | [text](forms/individual/2020-2021/employment-credit/APIT_T10_2021.pdf.md) | [pdf](forms/individual/2020-2021/employment-credit/APIT_T10_2021.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_T10_2021.pdf) |
+
+### Y/A 2019/2020
+
+No return of income pack listed on the source page for this year.
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| APIT deduction certificate (T.10) | Certificate of Income Tax Deductions - 2019/2020 - (P.A.Y.E./T.10 (new)) | listed | [text](forms/individual/2019-2020/employment-credit/PAYE_T10_New_1920.pdf.md) | [pdf](forms/individual/2019-2020/employment-credit/PAYE_T10_New_1920.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/PAYE_T10_New_1920.pdf) |
+
+### Year-independent forms
+
+| Purpose | Document | Status | Text | PDF | Source |
+| --- | --- | --- | --- | --- | --- |
+| Clearances and residency | Application For Tax Residency Certificate (TRC) | listed | [text](forms/individual/general/clearances/CLR_TRC_2026_E.pdf.md) | [pdf](forms/individual/general/clearances/CLR_TRC_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Clearances/CLR_TRC_2026_E.pdf) |
+| Clearances and residency | Application for Income Tax Clearance Certificate for Migration Allowances | listed | [text](forms/individual/general/clearances/Form_App_Clearance_Certificate.pdf.md) | [pdf](forms/individual/general/clearances/Form_App_Clearance_Certificate.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Clearances/Form_App_Clearance_Certificate.pdf) |
+| Clearances and residency | Application Form for Tax Clearance (Outward Remittances) | listed | [text](forms/individual/general/clearances/Form_App_Clearance_Outward.pdf.md) | [pdf](forms/individual/general/clearances/Form_App_Clearance_Outward.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Clearances/Form_App_Clearance_Outward.pdf) |
+| Administrative review and appeal | Application form for an Appeal | listed | [text](forms/individual/general/disputes/APL_001_E.pdf.md) | [pdf](forms/individual/general/disputes/APL_001_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Apl_Obj_Docs/APL_001_E.pdf) |
+| Administrative review and appeal | Application form for Administrative Review Request to Commissioner General of Inland Revenue | listed | [text](forms/individual/general/disputes/AR_001_E.pdf.md) | [pdf](forms/individual/general/disputes/AR_001_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Apl_Obj_Docs/AR_001_E.pdf) |
+| Administrative review and appeal | Application form Objection for Tax in Default / Demanding Payment | listed | [text](forms/individual/general/disputes/OBJ_001_E.pdf.md) | [pdf](forms/individual/general/disputes/OBJ_001_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Apl_Obj_Docs/OBJ_001_E.pdf) |
+| APIT employee declarations | Primary Employment Declaration - (APIT_001_EST) | listed | [text](forms/individual/general/employment/APIT_001_EST.pdf.md) | [pdf](forms/individual/general/employment/APIT_001_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_001_EST.pdf) |
+| APIT employee declarations | Secondary Employment Declaration - Resident - (APIT_002_EST) | listed | [text](forms/individual/general/employment/APIT_002_EST.pdf.md) | [pdf](forms/individual/general/employment/APIT_002_EST.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_APIT_Doc/APIT_002_EST.pdf) |
+| Refunds | Application form for Bank Information Registration for Refunds | listed | [text](forms/individual/general/refunds/RFN_Bank_Infor_Reg_01_E.pdf.md) | [pdf](forms/individual/general/refunds/RFN_Bank_Infor_Reg_01_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Rfn/RFN_Bank_Infor_Reg_01_E.pdf) |
+| Refunds | Registration Form for Senior Citizen Refunds on Interest - RFN/WHT/01 – E | listed | [text](forms/individual/general/refunds/RFN_WHT_01_E.pdf.md) | [pdf](forms/individual/general/refunds/RFN_WHT_01_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Se_Refund/RFN_WHT_01_E.pdf) |
+| Taxpayer registration | Application Form for Taxpayer Registration (For Individual) | listed | [text](forms/individual/general/registration/TPR_002_E-R2.0.pdf.md) | [pdf](forms/individual/general/registration/TPR_002_E-R2.0.pdf) | [source](https://www.ird.gov.lk/en/Downloads/TaxpayerRegistrationDocs/TPR_002_E-R2.0.pdf) |
+| Taxpayer registration | Application for Tax Type Registration | listed | [text](forms/individual/general/registration/TPR_005_E.pdf.md) | [pdf](forms/individual/general/registration/TPR_005_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/TaxpayerRegistrationDocs/TPR_005_E.pdf) |
+| Taxpayer registration | Application Form for Change Taxpayer Registration Details (For Individual and Proprietorship) | listed | [text](forms/individual/general/registration/TPR_009_E.pdf.md) | [pdf](forms/individual/general/registration/TPR_009_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/TaxpayerRegistrationDocs/TPR_009_E.pdf) |
+| Tax calendar | Tax Calendar 2026 | listed | [text](forms/individual/general/tax-calendar/Tax_Calendar_2026_E.pdf.md) | [pdf](forms/individual/general/tax-calendar/Tax_Calendar_2026_E.pdf) | [source](https://www.ird.gov.lk/en/publications/Tax%20Calendar_Documents/Tax_Calendar_2026_E.pdf) |
+| Terminal benefits | Application for Release of Terminal Benefits | listed | [text](forms/individual/general/terminal-benefits/PAYE_Term_Ben_E.pdf.md) | [pdf](forms/individual/general/terminal-benefits/PAYE_Term_Ben_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Directions/PAYE_Term_Ben_E.pdf) |
+| Terminal benefits | Guide to Release of Terminal Benefits | listed | [text](forms/individual/general/terminal-benefits/PAYE_Term_Ben_Guide_E.pdf.md) | [pdf](forms/individual/general/terminal-benefits/PAYE_Term_Ben_Guide_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_Directions/PAYE_Term_Ben_Guide_E.pdf) |
+| Voluntary disclosure (historical) | Tax on Voluntary Disclosure Form - Individual | listed | [text](forms/individual/general/voluntary-disclosure/TVD_IND_E.pdf.md) | [pdf](forms/individual/general/voluntary-disclosure/TVD_IND_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_TVD/TVD_IND_E.pdf) |
+| WHT/AIT declarations | Declaration of Non-Taxable Status by a Resident Individual - (ISD/WHT/01-E) | listed | [text](forms/individual/general/withholding/ISD_WHT_01-E.pdf.md) | [pdf](forms/individual/general/withholding/ISD_WHT_01-E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_WHT_AIT/ISD_WHT_01-E.pdf) |
+| WHT/AIT declarations | Declaration of Non-Taxable Status by a Resident Individual - 2026 - (ISD/WHT/02-E) | listed | [text](forms/individual/general/withholding/ISD_WHT_02_2026_E.pdf.md) | [pdf](forms/individual/general/withholding/ISD_WHT_02_2026_E.pdf) | [source](https://www.ird.gov.lk/en/Downloads/Forms_WHT_AIT/ISD_WHT_02_2026_E.pdf) |
+| WHT/AIT declarations | Form for Declaration by Senior Citizens to the Financial Institutions | listed | [text](forms/individual/general/withholding/WHT_Senior_Citizens_Deaclaration_E.pdf.md) | [pdf](forms/individual/general/withholding/WHT_Senior_Citizens_Deaclaration_E.pdf) | [source](https://www.ird.gov.lk/en/publications/Unit%20Profiles_Tax%20Payer%20Service%20Unit/WHT_Senior_Citizens_Deaclaration_E.pdf) |
 
 ## Legislation
 
