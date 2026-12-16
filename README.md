@@ -70,8 +70,9 @@ official material behind it.
 | `data/ird/legislation/` | Acts of Parliament grouped by year of the Act | `manifest.json` |
 | `data/rules/` | Cited rules per year of assessment | `check_rules.py` against the manifests |
 | `data/forms/` | Cage-by-cage map of each year's return and schedules | `check_field_map.py` against the manifests |
+| `evals/` | Test cases and results for the skills | `evals.py validate` |
 | `research/` | Notes on the official source pages and retrieval | individual notes |
-| `scripts/` | Collectors, text extraction, index, rules check, calculator | script help |
+| `scripts/` | Collectors, text extraction, index, checks, calculator, draft generator, eval scorer | script help |
 | `.claude/skills/` | `tax-filing`, `tax-advisor` and `ird-lookup` agent skills | `SKILL.md` |
 
 The original official URL, retrieval timestamp, file size, and SHA-256 digest are
@@ -96,9 +97,24 @@ a historical rule remains in force.
   with its (Amendment) Act, No. 1 of 2026. `data/ird/legislation/SECTIONS.md` maps each
   section and schedule to its pages in the Act, the consolidated text and every
   amending Act. The Act governs; circulars explain it.
-- Rules: 2025/2026 (50 rules, 47 confirmed) and 2026/2027 (14 rules, 13 confirmed),
-  each confirmed value cited to the enacted Act and to the IRD guide or circular that
-  applies it.
+- Rules: 2025/2026 (64 rules, 60 confirmed) and 2026/2027 (64 rules, 55 confirmed).
+  Each confirmed value is cited to a page of an enacted Act, an IRD guide or a circular.
+- Form field map and draft return: 2025/2026 only.
+- Evals: 29 cases for the three skills ([evals/RESULTS.md](evals/RESULTS.md)).
+
+### Known limits
+
+The calculator stops instead of guessing when a rule is unconfirmed or a case is not built:
+
+- both years: salary arrears from earlier years, income taxed at the special 45% rate, and
+  qualifying payments that exceed ordinary income when there are gains on investment assets;
+- both years: a foreign tax credit on foreign income that was not remitted to Sri Lanka;
+- 2026/2027: foreign income remitted to Sri Lanka, the foreign tax credit, and interest of a
+  non-resident citizen.
+
+For 2025/2026 the foreign tax credit is the lower of the limits in the Act and the return
+guide, with a warning when they differ; confirm it with IRD. The draft leaves losses,
+partnership and trust income, turnover, and assets and liabilities for the taxpayer to fill.
 
 ## Refreshing collections
 
