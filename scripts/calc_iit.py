@@ -566,10 +566,10 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
             if caps.get("available") is False:
                 notes.append(f"Senior citizen: the quarterly AIT refund route is not available for this year (Act No. 11 of 2026 s.27). {through_return}")
             else:
-                notes.append(f"Senior citizen: AIT on interest could be claimed quarterly (up to Rs. {caps['max_per_quarter']} a quarter, "
-                             f"Rs. {caps['max_per_year']} a year), but Act No. 11 of 2026 s.27 replaced that route from "
-                             f"{caps['replaced_from']}; on this reading it is closed for claims lodged from then, and IRD settles "
-                             f"claims lodged earlier. Do not claim the same AIT twice. {through_return}")
+                notes.append(f"Senior citizen: claim the AIT on interest back through the return. {through_return} "
+                             f"Act No. 11 of 2026 s.27 replaced the quarterly-refund proviso from {caps['proviso_replaced_from']}; "
+                             f"on this reading no quarterly claim is open for this year from that date. For a quarterly claim "
+                             f"lodged before then, confirm with IRD how it is treated; do not claim the same AIT twice.")
 
     special = {"investment_asset_gains": gains_tax, "terminal_benefits": tax_terminal,
                "final_wht_not_subject_to_withholding": final_wht_unpaid}

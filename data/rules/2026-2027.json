@@ -1265,12 +1265,14 @@
     },
     "ait_deposit_interest_self_declaration": {
       "status": "confirmed",
-      "description": "No AIT is withheld on deposit interest paid by a financial institution to a resident individual who has no taxable income for the year and gives the institution a self-declaration (s.84(3)(f), from the year of assessment 2025/2026). A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A(3)).",
+      "description": "No AIT is withheld on interest or discount a financial institution pays to an individual resident in Sri Lanka on a deposit maintained with it, for a year of assessment from 1 April 2025, if the individual has no taxable income for the year and provides a self-declaration to the institution as specified by the Commissioner-General (s.84(3)(f)). A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A(3)).",
       "value": {
+        "payer": "financial_institution",
+        "payment": "interest_or_discount_on_deposit",
         "conditions": [
-          "resident_individual",
+          "individual_resident_in_sri_lanka",
           "no_taxable_income_for_the_year",
-          "self_declaration_given"
+          "self_declaration_as_specified_by_commissioner_general"
         ],
         "false_declaration_penalty_max": "200000"
       },
@@ -1487,18 +1489,34 @@
     },
     "refund_within_three_months_cap": {
       "status": "confirmed",
-      "description": "A resident individual's refund claim up to this amount for the year is paid within three months of the claim, before a tax audit (s.150(2A)(a)).",
+      "description": "A resident individual's refund claim up to this amount for a year of assessment from 1 April 2025 is paid by the Commissioner-General within three months of the claim, before a tax audit (s.150(2A)(a), inserted by Act No. 4 of 2023 and amended by Act No. 2 of 2025).",
       "value": {
         "max_per_year": "180000",
-        "paid_within_months": 3
+        "paid_within_months": 3,
+        "who": "resident_individual",
+        "before_tax_audit": true
       },
       "citations": [
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 10,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "is a resident individual and the"
+        },
         {
           "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
           "page": 11,
           "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
           "quote": "pay the refund amount due, within three months"
+        },
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 11,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "resident individual, prior to a tax audit:"
         },
         {
           "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",

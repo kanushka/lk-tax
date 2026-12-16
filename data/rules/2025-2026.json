@@ -1266,13 +1266,13 @@
     },
     "senior_citizen_quarterly_ait_refund": {
       "status": "confirmed",
-      "description": "A senior citizen who is not an instalment payer may claim AIT back quarterly, paid within three months, within these caps (s.150(2A)(a) proviso as amended by Act No. 2 of 2025 from 1 April 2025).",
+      "description": "Caps on a senior citizen's quarterly AIT refund claim (s.150(2A)(a) proviso as amended by Act No. 2 of 2025 from 1 April 2025), and the date Act No. 11 of 2026 s.27 replaced that proviso.",
       "value": {
         "max_per_quarter": "45000",
         "max_per_year": "180000",
-        "replaced_from": "2026-06-03"
+        "proviso_replaced_from": "2026-06-03"
       },
-      "note": "Act No. 2 of 2025 raised the caps of SEC/2023/E/06 (Rs. 25,000 a quarter) to Rs. 45,000 a quarter and Rs. 180,000 a year from 1 April 2025. Act No. 11 of 2026 s.27, in operation from 3 June 2026, replaced the proviso with one covering only refund claims prior to 1 April 2025 made before 30 June 2025. Our reading, not stated by IRD: the quarterly route is closed for 2025/2026 claims lodged from 3 June 2026; claims lodged earlier go to IRD.",
+      "note": "Divergence: circular SEC/2023/E/06 caps a quarter at Rs. 25,000, and SEC/2023/E/06-1 (11 April 2025) amends only its paragraph 6 and leaves the rest unchanged; the Act governs. Act No. 11 of 2026 s.27 is not in that Act's s.1(3) table, so it operates from 3 June 2026; the substituted proviso covers only refund claims prior to 1 April 2025 made before 30 June 2025. Our reading, not stated by the Act or IRD: from 3 June 2026 no quarterly claim is open for 2025/2026, and the refund is claimed through the return. The Act does not say how a claim lodged before 3 June 2026 is treated: confirm with IRD.",
       "citations": [
         {
           "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
@@ -1301,6 +1301,27 @@
           "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
           "quote": "April 1, 2025 is not exceeding sixty thousand"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 27,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "made prior to June 30, 2025, shall be paid"
+        },
+        {
+          "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
+          "page": 1,
+          "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06_E.pdf",
+          "quote": "Refund claim for a quarter should not be more than Rs. 25,000/- subject to the"
+        },
+        {
+          "document": "data/ird/circulars/2023/SEC_2023_E_06-1_E.pdf",
+          "page": 1,
+          "sha256": "eef351600ac51056bcf3ec8774587ceeb07a16d9b8b5ca12442477069bb1d88e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06-1_E.pdf",
+          "quote": "All other matters referred to in SEC/2023/E/06 dated September 25, 2023 remain unchanged"
         }
       ]
     },
@@ -1504,12 +1525,14 @@
     },
     "ait_deposit_interest_self_declaration": {
       "status": "confirmed",
-      "description": "No AIT is withheld on deposit interest paid by a financial institution to a resident individual who has no taxable income for the year and gives the institution a self-declaration (s.84(3)(f), from the year of assessment 2025/2026). A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A(3)).",
+      "description": "No AIT is withheld on interest or discount a financial institution pays to an individual resident in Sri Lanka on a deposit maintained with it, for a year of assessment from 1 April 2025, if the individual has no taxable income for the year and provides a self-declaration to the institution as specified by the Commissioner-General (s.84(3)(f)). A false or misleading self-declaration carries a penalty of up to Rs. 200,000 (s.178A(3)).",
       "value": {
+        "payer": "financial_institution",
+        "payment": "interest_or_discount_on_deposit",
         "conditions": [
-          "resident_individual",
+          "individual_resident_in_sri_lanka",
           "no_taxable_income_for_the_year",
-          "self_declaration_given"
+          "self_declaration_as_specified_by_commissioner_general"
         ],
         "false_declaration_penalty_max": "200000"
       },
@@ -1743,18 +1766,34 @@
     },
     "refund_within_three_months_cap": {
       "status": "confirmed",
-      "description": "A resident individual's refund claim up to this amount for the year is paid within three months of the claim, before a tax audit (s.150(2A)(a)).",
+      "description": "A resident individual's refund claim up to this amount for a year of assessment from 1 April 2025 is paid by the Commissioner-General within three months of the claim, before a tax audit (s.150(2A)(a), inserted by Act No. 4 of 2023 and amended by Act No. 2 of 2025).",
       "value": {
         "max_per_year": "180000",
-        "paid_within_months": 3
+        "paid_within_months": 3,
+        "who": "resident_individual",
+        "before_tax_audit": true
       },
       "citations": [
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 10,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "is a resident individual and the"
+        },
         {
           "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
           "page": 11,
           "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
           "quote": "pay the refund amount due, within three months"
+        },
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 11,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "resident individual, prior to a tax audit:"
         },
         {
           "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",

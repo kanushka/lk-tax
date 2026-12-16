@@ -118,14 +118,30 @@ class Act11Calculator(unittest.TestCase):
 class SeniorCitizenRefund(unittest.TestCase):
     SENIOR = {"senior_citizen": True, "income": {"interest": [{"amount": "1000000", "tax_withheld": "100000"}]}}
 
-    def test_2025_2026_caps_follow_act_2_of_2025_and_the_route_closes_from_3_june_2026(self):
+    def test_2025_2026_caps_follow_act_2_of_2025_with_the_replacement_date(self):
         rule = RULES["2025/2026"]["senior_citizen_quarterly_ait_refund"]
-        self.assertEqual(rule["value"], {"max_per_quarter": "45000", "max_per_year": "180000", "replaced_from": "2026-06-03"})
-        self.assertTrue(any(c["document"] == ACT11 and c["page"] == 27 for c in rule["citations"]))
-        note = next(n for n in run(facts("2025/2026", **self.SENIOR))["notes"] if "quarterly" in n)
-        self.assertIn("Rs. 45000 a quarter", note)
-        self.assertIn("2026-06-03", note)
+        self.assertEqual(rule["value"], {"max_per_quarter": "45000", "max_per_year": "180000",
+                                         "proviso_replaced_from": "2026-06-03"})
+        docs = {(c["document"].split("/")[-1], c["page"]) for c in rule["citations"]}
+        self.assertTrue({("Inland_Revenue_Amendment_Act_No_2_of_2025.pdf", 3), ("Inland_Revenue_Amendment_Act_No_11_of_2026.pdf", 27),
+                         ("SEC_2023_E_06_E.pdf", 1), ("SEC_2023_E_06-1_E.pdf", 1)} <= docs)
+        self.assertIn("Our reading", rule["note"])
+
+    def test_2025_2026_note_points_to_the_return_and_to_ird_for_earlier_claims(self):
+        note = next(n for n in run(facts("2025/2026", **self.SENIOR))["notes"] if "Senior citizen: claim" in n)
+        self.assertIn("through the return", note)
         self.assertIn("Rs. 180000", note)
+        self.assertIn("2026-06-03", note)
+        self.assertIn("confirm with IRD", note)
+        self.assertNotIn("45000", note)
+
+    def test_three_month_refund_rule_cites_the_enacted_text(self):
+        for rules in RULES.values():
+            rule = rules["refund_within_three_months_cap"]
+            self.assertEqual(rule["value"]["max_per_year"], "180000")
+            pages = {(c["document"].split("/")[-1], c["page"]) for c in rule["citations"]}
+            self.assertTrue({("Inland_Revenue_Amendment_Act_No_4_of_2023.pdf", 10), ("Inland_Revenue_Amendment_Act_No_4_of_2023.pdf", 11),
+                             ("Inland_Revenue_Amendment_Act_No_2_of_2025.pdf", 2)} <= pages)
 
     def test_2026_2027_has_no_quarterly_route(self):
         self.assertEqual(RULES["2026/2027"]["senior_citizen_quarterly_ait_refund"]["value"], {"available": False})
