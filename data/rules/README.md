@@ -7,6 +7,7 @@ tool, not a binding opinion; [AGENTS.md](../../AGENTS.md) still governs its use.
 - `data/rules/<YYYY-YYYY>.json`: rules for one year of assessment.
 - `scripts/check_rules.py`: validates every rules file against the corpus (CI runs it).
 - `scripts/calc_iit.py`: computes tax from a facts file.
+- `scripts/draft_return.py`: turns the same facts into a cage-by-cage draft return.
 - `examples/facts-2025-2026.json`: placeholder facts (round numbers, no real taxpayer).
 
 ```sh
@@ -119,6 +120,15 @@ the calculator needs, so the calculator still refuses 2026/2027 returns.
   when actual expenses are claimed and give the net amount).
 - Give amounts net of exempt amounts and allowable expenses; list exempt amounts under
   `exempt` (reported in Cage 210 only).
+- Form placement (optional; the calculator validates them but they do not change the tax;
+  `scripts/draft_return.py` uses them to place figures on the return):
+  - `employment_type`: `primary` or `secondary` on `employment` and `terminal_benefits` items
+    (Schedule 1 rows A/B, APIT in Cage 903 or 904). Without it the first employment is
+    taken as primary.
+  - `remitted_amount`: on `foreign_remitted` items, the amount remitted through a licensed
+    bank in the year (Schedule 4 Cage 406, return Cage 210A).
+  - `category`: on `exempt` items, `employment`, `business`, `investment` or `other`
+    (Cages 115, 216, 317, 407). Without it on every exempt item only Cage 210 is filled.
 - `investment_asset_gains`: taxable gains after the exemptions in Annexure 2.
 - `terminal_benefits`: only those in Annexure 5 (concessionary rates); others go in
   `employment`.
@@ -177,3 +187,25 @@ exceeding other income when there are investment-asset gains. It exits 1
 ("not implemented") for a non-resident who is not a citizen (which payments were final
 withholding payments is a question of fact) and for a foreign tax credit on foreign
 income not remitted.
+
+## Draft return
+
+```sh
+python3 scripts/draft_return.py private/2025-2026/facts.json
+```
+
+Runs the calculator, then fills the cages of `Asmt_IIT_001` and every schedule of
+`Asmt_IIT_002` the facts touch, using the field map in
+[data/forms/](../forms/README.md): leaf figures from the facts or the calculator, totals from
+the formulas printed on the form. It fails (exit 3) unless every cage the calculator reports in
+`return_cages` matches and every printed formula holds. `instalments_paid` as a list fills
+Cages 927-931 in order (1st-4th instalment, final payment); a single total fills Cage 932.
+
+Writes `draft.json` and `draft.md` to `private/<YYYY-YYYY>/` (or `--out-dir`) and refuses a
+path git would track. The draft lists each cage with its label, value, the input or formula
+that produced it and the form page; cages it could not fill and why; the supporting
+documents to collect; due dates, next year's instalments, and the calculator's warnings,
+notes and assumptions.
+
+Exit codes: 0 written; 1 invalid input, no field map for the year, or a refused path; 2 the
+calculator needs an unconfirmed rule (same stderr as the calculator); 3 does not reconcile.

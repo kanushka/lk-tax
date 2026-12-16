@@ -112,17 +112,29 @@ def evaluate(terms: list[Term], values: dict[str, Decimal], fields: dict[str, di
                 total += t.sign * values[t.ref]
                 present = True
         elif t.kind == "sum":
-            for row in fields[t.ref].get("rows", []):
-                key = f"{t.ref}{row}"
-                if key in values:
-                    total += t.sign * values[key]
-                    present = True
+            for key in row_keys(t.ref, values):
+                total += t.sign * values[key]
+                present = True
         else:
             inner, inner_present = evaluate(t.ref, values, fields)
             if inner_present:
                 total += t.sign * max(Decimal(0), inner)
                 present = True
     return total, present
+
+
+def row_keys(column: str, values: dict) -> list[str]:
+    """Filled rows of a column: the printed rows and any rows added when the form has too few."""
+    return [k for k in values if k.startswith(column + ".")]
+
+
+def field_for(key: str, fields: dict[str, dict]) -> dict | None:
+    """The field map entry for a filled key: the field itself, or the column a row belongs to."""
+    if key in fields:
+        return fields[key]
+    column = key.rsplit(".", 1)[0]
+    field = fields.get(column)
+    return field if field and field["kind"] in {"column", "text_column", "loss_table"} else None
 
 
 def by_id(field_map: dict) -> dict[str, dict]:

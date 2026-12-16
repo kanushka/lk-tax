@@ -5,7 +5,7 @@
   "senior_citizen": false,
   "income": {
     "employment": [
-      {"label": "primary employer", "amount": "6000000", "tax_withheld": "700000"}
+      {"label": "primary employer", "amount": "6000000", "tax_withheld": "700000", "employment_type": "primary"}
     ],
     "interest": [
       {"label": "fixed deposit", "amount": "1000000", "tax_withheld": "100000"}
@@ -14,13 +14,13 @@
       {"label": "house", "amount": "1200000", "tax_withheld": "0"}
     ],
     "business": [
-      {"label": "overseas consulting", "amount": "2000000", "source": "foreign_remitted", "foreign_tax_paid": "100000"}
+      {"label": "overseas consulting", "amount": "2000000", "source": "foreign_remitted", "foreign_tax_paid": "100000", "remitted_amount": "2000000"}
     ],
     "dividends": [
       {"label": "listed company", "amount": "100000", "tax_withheld": "15000"}
     ],
     "exempt": [
-      {"label": "foreign currency account interest", "amount": "50000"}
+      {"label": "foreign currency account interest", "amount": "50000", "category": "investment"}
     ]
   },
   "reliefs": {"solar_panel_unrelieved_cost": "0"},
