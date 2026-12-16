@@ -22,7 +22,11 @@ outside this advisor and point to a qualified tax professional or IRD.
 ## Steps
 
 1. Fix the assessment year and the filing task. Ask when either is missing.
-2. Run `ird-lookup` for the rules, forms, and figures.
+2. Run `ird-lookup` for the rules, forms, and figures. For a 2025/2026 question about an
+   income in [the tax-filing playbooks](../tax-filing/playbooks/README.md) (employment and
+   interest, rent, foreign income, dividends, investment-asset gains, senior citizens with
+   interest), read that playbook too and use its cages, documents, mistakes to avoid and
+   escalations: name every cage the income passes through, not only the return total.
 3. For any amount of tax, relief, credit or instalment, write the facts to
    `private/<YYYY-YYYY>/facts.json` (shape in
    [data/rules/README.md](../../../data/rules/README.md)) and run
