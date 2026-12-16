@@ -80,6 +80,9 @@ employment abroad, ship crew), no AIT on deposit interest under a self-declarati
 approved-charity definition, no return for APIT employees with interest up to Rs. 5,000,
 the salary-arrears credit (its "C" stays unconfirmed, so the calculator refuses arrears),
 acceptance of a return declaring 120% of the preceding year's tax, and gem-auction proceeds.
+The senior citizens' quarterly AIT refund caps follow Act No. 2 of 2025 (Rs. 45,000 a
+quarter, Rs. 180,000 a year), and the rule records that Act No. 11 of 2026 s.27 replaced
+that route from 3 June 2026 (closed for 2026/2027).
 
 2026/2027 has no published return pack, so its rules cite the enacted Acts as amended for
 that year (and IRD circulars), never the 2025/2026 forms. The file carries

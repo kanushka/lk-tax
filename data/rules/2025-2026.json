@@ -1266,18 +1266,41 @@
     },
     "senior_citizen_quarterly_ait_refund": {
       "status": "confirmed",
-      "description": "Senior citizens with no tax payable may claim AIT deducted on interest quarterly, within these caps.",
+      "description": "A senior citizen who is not an instalment payer may claim AIT back quarterly, paid within three months, within these caps (s.150(2A)(a) proviso as amended by Act No. 2 of 2025 from 1 April 2025).",
       "value": {
-        "max_per_quarter": "25000",
-        "max_per_year": "60000"
+        "max_per_quarter": "45000",
+        "max_per_year": "180000",
+        "replaced_from": "2026-06-03"
       },
+      "note": "Act No. 2 of 2025 raised the caps of SEC/2023/E/06 (Rs. 25,000 a quarter) to Rs. 45,000 a quarter and Rs. 180,000 a year from 1 April 2025. Act No. 11 of 2026 s.27, in operation from 3 June 2026, replaced the proviso with one covering only refund claims prior to 1 April 2025 made before 30 June 2025. Our reading, not stated by IRD: the quarterly route is closed for 2025/2026 claims lodged from 3 June 2026; claims lodged earlier go to IRD.",
       "citations": [
         {
-          "document": "data/ird/circulars/2023/SEC_2023_E_06_E.pdf",
-          "page": 1,
-          "sha256": "787b567b68aa6b1a530a5c01860756f4421ce71b64e8de7ac988c9e58af707a6",
-          "source_url": "https://www.ird.gov.lk/en/publications/Circulars_Circulars/SEC_2023_E_06_E.pdf",
-          "quote": "Refund claim for a quarter should not be more than Rs. 25,000/- subject to the"
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 3,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "for a year of assessment or forty five"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 2,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "(2) The provisions of this Act shall come into operation"
+        },
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 11,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "senior citizen who is not an instalment payer"
+        },
+        {
+          "document": "data/ird/legislation/2026/Inland_Revenue_Amendment_Act_No_11_of_2026.pdf",
+          "page": 27,
+          "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
+          "quote": "April 1, 2025 is not exceeding sixty thousand"
         }
       ]
     },
@@ -1715,6 +1738,37 @@
           "sha256": "25c44cdd1e93e39e62ad254d1c32624b6a4f99d4d119bd98bb81930db6d5270e",
           "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_11-2026_E.pdf",
           "quote": "38 Paragraphs (i)(ii), (s) and (ttt) of"
+        }
+      ]
+    },
+    "refund_within_three_months_cap": {
+      "status": "confirmed",
+      "description": "A resident individual's refund claim up to this amount for the year is paid within three months of the claim, before a tax audit (s.150(2A)(a)).",
+      "value": {
+        "max_per_year": "180000",
+        "paid_within_months": 3
+      },
+      "citations": [
+        {
+          "document": "data/ird/legislation/2023/Inland_Revenue_Amendment_Act_No_4_of_2023.pdf",
+          "page": 11,
+          "sha256": "66e2bef45624e3c5f50b8ca449ba61a99b8c93873c5bdac5fcd746beb744c8c0",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No._04_2023_E.pdf",
+          "quote": "pay the refund amount due, within three months"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 2,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "not exceeding one hundred and eighty"
+        },
+        {
+          "document": "data/ird/legislation/2025/Inland_Revenue_Amendment_Act_No_2_of_2025.pdf",
+          "page": 2,
+          "sha256": "0dff13924d408a621ce6dd01c2069c652c6a55be5740b897d145589454e5f7f8",
+          "source_url": "https://www.ird.gov.lk/en/publications/Acts_Income%20Tax_2017/IR_Act_No_02-2025_E.pdf",
+          "quote": "(2) The provisions of this Act shall come into operation"
         }
       ]
     }

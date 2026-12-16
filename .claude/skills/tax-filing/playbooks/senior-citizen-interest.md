@@ -13,9 +13,19 @@ tick Senior Citizen in the return header and set `senior_citizen: true`.
   Cage 200.
 - A senior citizen may file on paper or online
   [Asmt_IIT_004_2025_2026_E p.2 "senior citizens have option to file their Return either"].
-- AIT on interest can instead be refunded quarterly under SEC/2023/E/06, within limits
-  [SEC_2023_E_06_E p.1 "Refund claim for a quarter should not be more than Rs. 25,000/-"];
-  the draft notes it when a refund arises. Do not claim the same AIT twice.
+- The quarterly AIT refund of SEC/2023/E/06 rose to Rs. 45,000 a quarter and Rs. 180,000 a
+  year from 1 April 2025
+  [Inland_Revenue_Amendment_Act_No_2_of_2025 p.3 "for a year of assessment or forty five"], then
+  Act No. 11 of 2026 replaced that proviso from 3 June 2026 with one for claims before
+  1 April 2025 only
+  [Inland_Revenue_Amendment_Act_No_11_of_2026 p.27 "April 1, 2025 is not exceeding sixty thousand"].
+  Our reading: the quarterly route is closed for 2025/2026 claims lodged from then; ask IRD
+  about claims lodged earlier. Through the return, a refund up to Rs. 180,000 is paid within
+  three months [Inland_Revenue_Amendment_Act_No_4_of_2023 p.11 "pay the refund amount due, within three months"].
+  Do not claim the same AIT twice.
+- With no taxable income, the senior can give the bank a self-declaration so no AIT is
+  deducted at all [Inland_Revenue_Amendment_Act_No_11_of_2026 p.14 "provides a self-declaration"];
+  see [employment-interest.md](employment-interest.md).
 
 ## Collect
 

@@ -560,7 +560,16 @@ def compute(raw_facts: dict, rules_dir: Path = check_rules.RULES_DIR, validate_r
         notes.append("Senior citizen: may file the return manually or electronically.")
         if refund > 0 and ait["interest"] > 0:
             caps = rules.get("senior_citizen_quarterly_ait_refund", "senior citizen quarterly AIT refund")
-            notes.append(f"Senior citizen with no tax payable: AIT on interest may be claimed quarterly (up to Rs. {caps['max_per_quarter']} a quarter, Rs. {caps['max_per_year']} a year) under SEC/2023/E/06; otherwise through the return.")
+            fast = rules.get("refund_within_three_months_cap", "refund paid within three months")
+            through_return = (f"A refund through the return of up to Rs. {fast['max_per_year']} is paid within "
+                              f"{fast['paid_within_months']} months (s.150(2A)(a)).")
+            if caps.get("available") is False:
+                notes.append(f"Senior citizen: the quarterly AIT refund route is not available for this year (Act No. 11 of 2026 s.27). {through_return}")
+            else:
+                notes.append(f"Senior citizen: AIT on interest could be claimed quarterly (up to Rs. {caps['max_per_quarter']} a quarter, "
+                             f"Rs. {caps['max_per_year']} a year), but Act No. 11 of 2026 s.27 replaced that route from "
+                             f"{caps['replaced_from']}; on this reading it is closed for claims lodged from then, and IRD settles "
+                             f"claims lodged earlier. Do not claim the same AIT twice. {through_return}")
 
     special = {"investment_asset_gains": gains_tax, "terminal_benefits": tax_terminal,
                "final_wht_not_subject_to_withholding": final_wht_unpaid}

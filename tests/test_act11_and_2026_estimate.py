@@ -115,6 +115,25 @@ class Act11Calculator(unittest.TestCase):
         self.assertIn("qp_approved_charity_institution", {t["rule"] for t in r["trace"]})
 
 
+class SeniorCitizenRefund(unittest.TestCase):
+    SENIOR = {"senior_citizen": True, "income": {"interest": [{"amount": "1000000", "tax_withheld": "100000"}]}}
+
+    def test_2025_2026_caps_follow_act_2_of_2025_and_the_route_closes_from_3_june_2026(self):
+        rule = RULES["2025/2026"]["senior_citizen_quarterly_ait_refund"]
+        self.assertEqual(rule["value"], {"max_per_quarter": "45000", "max_per_year": "180000", "replaced_from": "2026-06-03"})
+        self.assertTrue(any(c["document"] == ACT11 and c["page"] == 27 for c in rule["citations"]))
+        note = next(n for n in run(facts("2025/2026", **self.SENIOR))["notes"] if "quarterly" in n)
+        self.assertIn("Rs. 45000 a quarter", note)
+        self.assertIn("2026-06-03", note)
+        self.assertIn("Rs. 180000", note)
+
+    def test_2026_2027_has_no_quarterly_route(self):
+        self.assertEqual(RULES["2026/2027"]["senior_citizen_quarterly_ait_refund"]["value"], {"available": False})
+        note = next(n for n in run(facts("2026/2027", **self.SENIOR))["notes"] if "quarterly" in n)
+        self.assertIn("not available", note)
+        self.assertEqual(RULES["2026/2027"]["refund_within_three_months_cap"]["value"]["max_per_year"], "180000")
+
+
 class Estimate2026(unittest.TestCase):
     """Hand-checked against the Acts as amended for 2026/2027 (Act No. 2 of 2025 slabs and relief, Act No. 11 of 2026 gain rates).
 
